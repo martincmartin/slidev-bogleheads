@@ -1,7 +1,7 @@
 import assert from 'node:assert/strict'
 import { test } from 'node:test'
 import { TALKS } from '../lib/survey-form.ts'
-import { agreement, permutationShare, seededRandom, type Respondent } from './level-differences.ts'
+import { agreement, permutationShare, seededRandom, unrelatedShare, type Respondent } from './level-differences.ts'
 
 test('seededRandom is the exact generator x -> (1103515245 x + 12345) mod 2^31', () => {
   const random = seededRandom(12345)
@@ -36,4 +36,11 @@ test('permutationShare is small when two groups differ, and near 1 when they are
   assert.ok(permutationShare(low, high, meanGap, 2000, seededRandom(1)) < 0.01)
   const mixed = Array.from({ length: 16 }, (_item, index) => respondent(index % 2, index % 4 === 0 ? 3 : 0))
   assert.ok(permutationShare(mixed.slice(0, 8), mixed.slice(8), meanGap, 2000, seededRandom(1)) > 0.5)
+})
+
+test('a test with no answer gives NaN, not a small p value', () => {
+  const group = Array.from({ length: 4 }, () => respondent(0, 1))
+  assert.ok(Number.isNaN(permutationShare(group, [], meanGap, 100, seededRandom(1))))
+  // The same mean for each talk: no correlation.
+  assert.ok(Number.isNaN(unrelatedShare([1, 1, 1], [1, 2, 3], 100, seededRandom(1))))
 })

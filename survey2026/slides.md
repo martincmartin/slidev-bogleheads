@@ -147,7 +147,7 @@ These are the six most wanted talks overall, and Boglehead Basics. Each dot is t
 
 [click] Foundations plus intermediate, 11 people, land close to them.
 
-[click] Advanced, 11 people, agree on the top three. They rate withdrawal rates and AI a bit lower.
+[click] Advanced, 11 people, agree on the top two. They rate withdrawal rates and AI a bit lower.
 
 [click] So the three larger groups, nine in ten of us, want much the same talks. Only five people asked for the most foundational level, too few to say much about their order. But they do differ from the advanced members, most of all on the Boglehead basics and withdrawal rates.
 

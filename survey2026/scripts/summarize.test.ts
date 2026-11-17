@@ -81,15 +81,28 @@ test('summarize rejects a CSV without the other-topics column', () => {
   )
 })
 
-test('summarize rejects an unknown approach answer', () => {
+/** Checks that `run` throws an error that names response 1 and `column`, but not `answer`: a cell can hold personal data. */
+function rejectsAnswer(run: () => unknown, column: string, answer: string): void {
   assert.throws(
+    run,
+    (error: unknown) =>
+      error instanceof Error &&
+      error.message.startsWith('Response 1:') &&
+      error.message.includes(column) &&
+      !error.message.includes(answer),
+  )
+}
+
+test('summarize rejects an unknown approach answer, and does not print it', () => {
+  rejectsAnswer(
     () => summarize([{ ...row(0, ''), [APPROACH_QUESTION]: 'Expert' }], COLUMNS),
-    /Response 1: unknown approach/,
+    APPROACH_QUESTION,
+    'Expert',
   )
 })
 
-test('summarize rejects an unknown interest answer', () => {
-  assert.throws(() => summarize([row(0, 'Maybe')], COLUMNS), /Response 1: unknown answer "Maybe"/)
+test('summarize rejects an unknown interest answer, and does not print it', () => {
+  rejectsAnswer(() => summarize([row(0, 'Maybe')], COLUMNS), interestColumn(FIRST_TALK), 'Maybe')
 })
 
 test('summarize rejects a talk column that the form does not declare', () => {
@@ -138,5 +151,5 @@ test('summarize counts each set of format options, and the write-ins', () => {
 test('summarize counts each answer to the presenting question, and rejects an unknown one', () => {
   const answer = (text: string): Row => ({ ...row(0, ''), [PRESENTING_QUESTION]: text })
   assert.deepEqual(summarize([answer('Yes'), answer('No'), answer('No'), answer('')], COLUMNS).presenting, [1, 0, 2])
-  assert.throws(() => summarize([answer('Perhaps')], COLUMNS), /Response 1: unknown answer "Perhaps"/)
+  rejectsAnswer(() => summarize([answer('Perhaps')], COLUMNS), PRESENTING_QUESTION, 'Perhaps')
 })

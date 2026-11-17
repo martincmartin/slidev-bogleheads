@@ -41,6 +41,7 @@ export type Row = Readonly<Record<string, string | undefined>>
 export function summarize(rows: readonly Row[], columns: readonly string[]): Summary {
   checkInterestColumns(columns)
   for (const [question, name] of [
+    [APPROACH_QUESTION, 'APPROACH_QUESTION'],
     [OTHER_TOPICS_QUESTION, 'OTHER_TOPICS_QUESTION'],
     [STRUGGLE_QUESTION, 'STRUGGLE_QUESTION'],
     [COMMENTS_QUESTION, 'COMMENTS_QUESTION'],
@@ -82,7 +83,7 @@ function countAnswers(rows: readonly Row[], question: string, answers: readonly 
     if (answer === '') return
     const index = answers.findIndex((choice) => choice.answer === answer)
     if (index < 0) {
-      throw new Error(`Response ${String(rowIndex + 1)}: unknown answer ${JSON.stringify(answer)} in ${question}.`)
+      throw unknownAnswer(rowIndex, question)
     }
     counts[index] = (counts[index] ?? 0) + 1
   })
@@ -121,7 +122,8 @@ function countChoices(sets: readonly (readonly number[])[]): FormatChoiceSummary
     entry.count += 1
     counts.set(key, entry)
   }
-  return [...counts.entries()].sort(([left], [right]) => left.localeCompare(right)).map(([, entry]) => entry)
+  // By code unit, not localeCompare: the file must be the same on every machine.
+  return [...counts.entries()].sort(([left], [right]) => (left < right ? -1 : 1)).map(([, entry]) => entry)
 }
 
 /** Each interest column must be a talk of the form, and each talk must have its column. */
@@ -138,24 +140,37 @@ function checkInterestColumns(columns: readonly string[]): void {
   }
 }
 
-function approachIndexOf(row: Row, rowIndex: number): number {
-  const answer = row[APPROACH_QUESTION] ?? ''
-  const index = APPROACH_ANSWERS.indexOf(answer)
-  if (index < 0) {
-    throw new Error(`Response ${String(rowIndex + 1)}: unknown approach answer ${JSON.stringify(answer)}.`)
-  }
+/**
+ * The error for an answer that the form does not declare. It names the
+ * response and the column, not the answer: a misplaced cell can hold a name,
+ * an email or free text, and terminal output can reach an agent's log.
+ */
+function unknownAnswer(rowIndex: number, column: string): Error {
+  return new Error(
+    `Response ${String(rowIndex + 1)}: an answer that lib/survey-form.ts does not declare, in ${column}.`,
+  )
+}
+
+/** The index in APPROACH_ANSWERS of a response's approach. Throws if the form does not declare it. */
+export function approachIndexOf(row: Row, rowIndex: number): number {
+  const index = APPROACH_ANSWERS.indexOf(row[APPROACH_QUESTION] ?? '')
+  if (index < 0) throw unknownAnswer(rowIndex, APPROACH_QUESTION)
+  return index
+}
+
+/** The index in INTEREST_LEVELS of a response's answer in an interest column. Throws if the form does not declare it. */
+export function levelIndexOf(row: Row, column: string, rowIndex: number): number {
+  const index = INTEREST_LEVELS.findIndex((level) => level.answer === (row[column] ?? ''))
+  if (index < 0) throw unknownAnswer(rowIndex, column)
   return index
 }
 
 function countLevels(rows: readonly Row[], approachIndexes: readonly number[], column: string): number[][] {
   const counts = APPROACH_ANSWERS.map(() => INTEREST_LEVELS.map(() => 0))
   rows.forEach((row, rowIndex) => {
-    const answer = row[column] ?? ''
-    const levelIndex = INTEREST_LEVELS.findIndex((level) => level.answer === answer)
+    const levelIndex = levelIndexOf(row, column, rowIndex)
     const approachCounts = counts[approachIndexes[rowIndex] ?? -1]
-    if (levelIndex < 0 || approachCounts === undefined) {
-      throw new Error(`Response ${String(rowIndex + 1)}: unknown answer ${JSON.stringify(answer)} in ${column}.`)
-    }
+    if (approachCounts === undefined) throw unknownAnswer(rowIndex, APPROACH_QUESTION)
     approachCounts[levelIndex] = (approachCounts[levelIndex] ?? 0) + 1
   })
   return counts

@@ -52,6 +52,7 @@ HTML build, for example on GitHub Pages.
   different talks, or the same talks. Aggregates only.
 - `pnpm browsers <dir>`: after `pnpm build`, saves each click in Chromium,
   Firefox and WebKit, offline, and lists page errors and outside requests.
+  Before each screenshot it waits for the slide's animations to end.
   `pnpm install` installs Chromium only. Install the other two once with
   `pnpm exec playwright install firefox webkit`.
 

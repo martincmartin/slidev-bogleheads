@@ -19,8 +19,8 @@ change a chart, a chart component or a chart token. Tasks:
 - Colours and text sizes are CSS variables (`--chart-*`) in
   `styles/index.css`, set for light mode on `:root` and for dark mode on
   `html.dark`. A component never writes a colour or a text size as a literal.
-  When the deck gets its own theme, set the variables from it. The seriph
-  theme in the headmatter is a placeholder (`docs/venue.md`).
+  When the deck gets its own theme, set the variables from it. The
+  headmatter's theme is a placeholder (`docs/venue.md`, "Theme").
 - An entity keeps its colour in every chart. Each approach has its colour on
   the `Approach` object (`lib/survey.ts`), and the colour of text on it
   (`textColor`): of white and a near-black, the one with the higher contrast.
@@ -46,8 +46,9 @@ change a chart, a chart component or a chart token. Tasks:
   wedges show at once. Each item's label and percentage have a `v-click`, so
   each click shows one more, in the order of the items. The percentage is in
   the wedge, in the item's `textColor`, if `layoutPie` finds that its text
-  fits. If not, it is just outside the rim, and the leader line starts at it. Each label is in the left or
-  right column, with its heading level with the middle of its wedge's edge,
+  fits. If not, it is just outside the rim, and the leader line starts at
+  it. Each label is in the left or right column, with its heading level with
+  the middle of its wedge's edge,
   and a leader line to the wedge. `layoutPie` moves labels apart when they
   would overlap: its `labelHeight` is the height of the longest label. If you
   change the text sizes, check that labels do not overlap.

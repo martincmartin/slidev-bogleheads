@@ -11,9 +11,6 @@ const props = defineProps<{ phrases: readonly string[] }>()
 // In seconds: the time between two phrases, and the time one takes to appear.
 const STAGGER = 0.35
 const APPEAR = 0.5
-// In rem: the font size of the shortest and the longest phrase.
-const LARGEST = 2.5
-const SMALLEST = 1.5
 // For each phrase in turn: a small tilt in degrees, and a shift up or down in
 // CSS px, so that the phrases do not line up in rows.
 const TILTS = [-3, 2, -1.5, 3, -2, 1]
@@ -33,10 +30,9 @@ onSlideEnter((to, from) => {
 
 const lengths = props.phrases.map((phrase) => phrase.length)
 const [shortest, longest] = [Math.min(...lengths), Math.max(...lengths)]
-const fontSize = (phrase: string): string => {
-  const fraction = longest > shortest ? (phrase.length - shortest) / (longest - shortest) : 0
-  return `${String(LARGEST - fraction * (LARGEST - SMALLEST))}rem`
-}
+// From 0 for the shortest phrase (--chart-cloud-largest-size) to 1 for the
+// longest (--chart-cloud-smallest-size).
+const shrink = (phrase: string): number => (longest > shortest ? (phrase.length - shortest) / (longest - shortest) : 0)
 </script>
 
 <template>
@@ -46,7 +42,7 @@ const fontSize = (phrase: string): string => {
       :key="phrase"
       class="phrase"
       :style="{
-        fontSize: fontSize(phrase),
+        '--phrase-shrink': shrink(phrase),
         rotate: `${String(TILTS[index % TILTS.length] ?? 0)}deg`,
         translate: `0 ${String(SHIFTS[index % SHIFTS.length] ?? 0)}px`,
         animationDelay: `${String(index * STAGGER)}s`,
@@ -69,6 +65,10 @@ const fontSize = (phrase: string): string => {
   padding: 1rem 2rem;
 }
 .phrase {
+  font-size: calc(
+    var(--chart-cloud-largest-size) - var(--phrase-shrink) *
+      (var(--chart-cloud-largest-size) - var(--chart-cloud-smallest-size))
+  );
   padding: 0.35em 0.8em;
   border-radius: 1.2em;
   background: var(--chart-box);

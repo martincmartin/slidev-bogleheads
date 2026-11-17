@@ -334,3 +334,13 @@ The user decided these on 2026-11-16:
   pixel-identical). `scaleFraction` holds the value-to-position rule of
   BarChart, DotPlot and ChartRuler, and `layoutPie` returns each value's
   text. Every exported click was pixel-identical before and after.
+- 2026-11-17: a code review of the whole repository. `summarize.ts` errors
+  name the response and the column, not the cell text (a rule in
+  `docs/survey-data.md`); it requires the approach column, and sorts the
+  format sets by code unit, not `localeCompare`, so the JSON is the same on
+  every machine (byte-identical here). `.gitignore` ignores every `*.csv`,
+  so a fresh export under its download name is ignored too. `pnpm browsers`
+  waits for animations (the cloud's screenshot was half drawn), stops with
+  a message if there is no build, and survives a bad request.
+  `scalePercent` replaces two copies of a helper, and the cloud's font
+  sizes are tokens. Every exported click is pixel-identical.

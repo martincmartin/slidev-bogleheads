@@ -8,10 +8,15 @@
 import { readFileSync } from 'node:fs'
 import { parseArgs } from 'node:util'
 import { csvParse } from 'd3-dsv'
-import { APPROACH_ANSWERS, APPROACH_QUESTION, INTEREST_LEVELS, TALKS, interestColumn } from '../lib/survey-form.ts'
+import { splitLabel } from '../lib/labels.ts'
+import { APPROACH_ANSWERS, INTEREST_LEVELS, TALKS, interestColumn } from '../lib/survey-form.ts'
+import { approachIndexOf, levelIndexOf, type Row } from './summarize.ts'
 
 const USAGE = 'usage: node scripts/level-differences.ts <survey.csv> [--rounds N]'
-const GROUP_NAMES = ['Foundational', 'Found.+inter.', 'Mostly inter.', 'Advanced']
+// The group names, as on the slides: the headings of the approach answers.
+const GROUP_NAMES = APPROACH_ANSWERS.map((answer) => splitLabel(answer).heading)
+// The width of a group's column in the table of means.
+const COLUMN_WIDTH = Math.max(16, ...GROUP_NAMES.map((name) => name.length + 2))
 const TOP = 5
 
 /** One respondent: the index of their approach, and their score for each talk in TALKS order. */
@@ -20,17 +25,12 @@ export interface Respondent {
   readonly scores: readonly number[]
 }
 
-export function respondents(rows: readonly Readonly<Record<string, string | undefined>>[]): Respondent[] {
-  return rows.map((row, rowIndex) => {
-    const group = APPROACH_ANSWERS.indexOf(row[APPROACH_QUESTION] ?? '')
-    if (group < 0) throw new Error(`Response ${String(rowIndex + 1)}: unknown approach`)
-    const scores = TALKS.map((talk) => {
-      const level = INTEREST_LEVELS.find((candidate) => candidate.answer === (row[interestColumn(talk.topic)] ?? ''))
-      if (level === undefined) throw new Error(`Response ${String(rowIndex + 1)}: unknown interest answer`)
-      return level.score
-    })
-    return { group, scores }
-  })
+/** The respondents of the CSV's rows. Throws, as summarize.ts does, on an answer that the form does not declare. */
+export function respondents(rows: readonly Row[]): Respondent[] {
+  return rows.map((row, rowIndex) => ({
+    group: approachIndexOf(row, rowIndex),
+    scores: TALKS.map((talk) => INTEREST_LEVELS[levelIndexOf(row, interestColumn(talk.topic), rowIndex)]?.score ?? 0),
+  }))
 }
 
 /** The mean score of each talk over `members`. */
@@ -59,7 +59,7 @@ export function levelDifference(left: readonly number[], right: readonly number[
 /**
  * The share of random relabellings of the two groups' members that give a
  * difference at least as large as the real one (a permutation test).
- * `random` returns numbers in [0, 1).
+ * `random` returns numbers in [0, 1). NaN if a group is empty.
  */
 export function permutationShare(
   first: readonly Respondent[],
@@ -69,6 +69,8 @@ export function permutationShare(
   random: () => number,
 ): number {
   const observed = difference(talkMeans(first), talkMeans(second))
+  // An empty group has no means: no round could count, and 1 / (rounds + 1) would look like a strong result.
+  if (Number.isNaN(observed)) return Number.NaN
   const pool = [...first, ...second]
   let atLeast = 0
   for (let round = 0; round < rounds; round++) {
@@ -95,7 +97,11 @@ export function agreement(left: readonly number[], right: readonly number[]): nu
   return product / Math.sqrt(leftSquares * rightSquares)
 }
 
-/** The share of random shuffles of `left`'s talks whose agreement with `right` is at least the real one: unrelated tastes. */
+/**
+ * The share of random shuffles of `left`'s talks whose agreement with `right`
+ * is at least the real one: unrelated tastes. NaN if a group gives each talk
+ * the same mean.
+ */
 export function unrelatedShare(
   left: readonly number[],
   right: readonly number[],
@@ -103,6 +109,8 @@ export function unrelatedShare(
   random: () => number,
 ): number {
   const observed = agreement(left, right)
+  // A group that gives each talk the same mean has no correlation.
+  if (Number.isNaN(observed)) return Number.NaN
   const shuffled = [...left]
   let atLeast = 0
   for (let round = 0; round < rounds; round++) {
@@ -144,8 +152,9 @@ function shuffle(items: unknown[], random: () => number): void {
   }
 }
 
-/** A share as a p value for the report, for example "0.004" or "< 0.001". */
+/** A share as a p value for the report, for example "0.004" or "< 0.001". NaN: the test has no answer. */
 function formatP(share: number): string {
+  if (Number.isNaN(share)) return 'not defined (a group is empty, or gives each talk the same score)'
   return share < 0.001 ? '< 0.001' : `= ${share.toFixed(3)}`
 }
 
@@ -190,13 +199,13 @@ function main(): number {
     `Respondents: ${String(people.length)}. Groups: ${groups.map((_group, index) => name(index)).join(', ')}.`,
   )
   console.log(`\nMean score of each talk (0 Unlikely or no answer … 3 Definitely), and its rank in the group:`)
-  console.log(['Talk'.padEnd(24), ...groups.map((_group, index) => (GROUP_NAMES[index] ?? '').padEnd(16))].join(''))
+  console.log(['Talk'.padEnd(24), ...GROUP_NAMES.map((groupName) => groupName.padEnd(COLUMN_WIDTH))].join(''))
   const ranks = means.map((groupMeans) =>
     groupMeans.map((value) => 1 + groupMeans.filter((other) => other > value).length),
   )
   TALKS.forEach((talk, talkIndex) => {
     const cells = means.map((groupMeans, groupIndex) =>
-      `${(groupMeans[talkIndex] ?? 0).toFixed(2)} #${String(ranks[groupIndex]?.[talkIndex] ?? 0)}`.padEnd(16),
+      `${(groupMeans[talkIndex] ?? 0).toFixed(2)} #${String(ranks[groupIndex]?.[talkIndex] ?? 0)}`.padEnd(COLUMN_WIDTH),
     )
     console.log([talk.shortName.padEnd(24), ...cells].join(''))
   })

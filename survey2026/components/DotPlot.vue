@@ -4,7 +4,7 @@
 // Each series (its dots and its legend entry) appears on a click of its own,
 // in the reveal order. See docs/charts.md.
 import { computed } from 'vue'
-import { clicksFromOrder, scaleFraction, type DotRow, type DotSeries, type Tick } from '../lib/charts.ts'
+import { clicksFromOrder, scalePercent, type DotRow, type DotSeries, type Tick } from '../lib/charts.ts'
 import { peopleText } from '../lib/labels.ts'
 import ChartLabel from './ChartLabel.vue'
 import ChartRuler from './ChartRuler.vue'
@@ -31,8 +31,6 @@ const clickOf = (item: DotSeries): number => {
 
 // In CSS px: the height of a row of dots.
 const ROW_HEIGHT = 16
-
-const left = (value: number): string => `${String(scaleFraction(value, props.max) * 100)}%`
 </script>
 
 <template>
@@ -45,7 +43,12 @@ const left = (value: number): string => `${String(scaleFraction(value, props.max
       </div>
     </div>
     <div class="dot-grid" :style="{ gridRow: `2 / span ${rows.length}` }">
-      <div v-for="tick in ticks" :key="tick.value" class="dot-grid-line" :style="{ left: left(tick.value) }" />
+      <div
+        v-for="tick in ticks"
+        :key="tick.value"
+        class="dot-grid-line"
+        :style="{ left: scalePercent(tick.value, max) }"
+      />
     </div>
     <!-- Each row has an explicit grid row: the grid lines share its cells. -->
     <template v-for="(row, rowIndex) in rows" :key="row.label">
@@ -56,7 +59,7 @@ const left = (value: number): string => `${String(scaleFraction(value, props.max
           :key="point.series.label"
           v-click="clickOf(point.series)"
           class="dot"
-          :style="{ left: left(point.value), background: point.series.color }"
+          :style="{ left: scalePercent(point.value, max), background: point.series.color }"
         />
       </div>
     </template>

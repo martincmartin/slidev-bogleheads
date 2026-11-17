@@ -2,15 +2,14 @@
 // A horizontal ruler: a line across the parent's width, with a tick and a
 // label centred on it at each value. 0 is at the left, `max` at the right.
 // See docs/charts.md.
-import { scaleFraction, type Tick } from '../lib/charts.ts'
+import { scalePercent, type Tick } from '../lib/charts.ts'
 
-const props = defineProps<{ ticks: readonly Tick[]; max: number }>()
-const left = (value: number): string => `${String(scaleFraction(value, props.max) * 100)}%`
+defineProps<{ ticks: readonly Tick[]; max: number }>()
 </script>
 
 <template>
   <div class="chart-ruler">
-    <div v-for="tick in ticks" :key="tick.value" class="chart-tick" :style="{ left: left(tick.value) }">
+    <div v-for="tick in ticks" :key="tick.value" class="chart-tick" :style="{ left: scalePercent(tick.value, max) }">
       <div class="chart-tick-label">{{ tick.label }}</div>
     </div>
   </div>

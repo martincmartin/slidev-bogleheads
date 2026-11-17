@@ -31,6 +31,11 @@ export function scaleFraction(value: number, max: number): number {
   return max > 0 ? value / max : 0
 }
 
+/** Where `value` is on a scale from 0 to `max`, as a CSS percentage, for example "50%". */
+export function scalePercent(value: number, max: number): string {
+  return `${String(scaleFraction(value, max) * 100)}%`
+}
+
 /** A value as a whole percentage of `total`, for example "23%". */
 export function formatShare(value: number, total: number): string {
   return `${String(Math.round((100 * value) / total))}%`

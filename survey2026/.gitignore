@@ -10,9 +10,11 @@ components.d.ts
 *~
 
 # Survey responses: names, email addresses and free text. Never commit.
-# The pattern also matches copies, such as survey-2.csv.
+# Every CSV, so that a fresh export under any name is ignored too. If the
+# project ever needs a CSV in git, add an exception for that file only.
 # See docs/survey-data.md.
-survey*.csv*
+*.csv
+*.csv~
 
 # Exports: `pnpm pdf` and `pnpm export`.
 survey2026.pdf

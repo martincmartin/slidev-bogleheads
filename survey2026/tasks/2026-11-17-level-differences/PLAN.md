@@ -237,3 +237,11 @@ narration above and adds Medicare as an answer to a question only.
   approaches, and a tie keeps the form's order: every caller passed the same
   list as the group and as "everyone", so the second tie-break could never
   act.
+- 2026-11-17: a code review found that an empty group, or a group with the
+  same mean for each talk, made a statistic NaN, so no round counted and
+  the report printed "p < 0.001". The tests now return NaN, and the report
+  says "not defined". The group names come from the form (`splitLabel`),
+  and the CSV parsing is shared with `summarize.ts`. On the 53-respondent
+  CSV every number is the same. The level slide's notes said that Advanced
+  "agree on the top three", but their third is Medicare: the notes now say
+  "the top two", and `lib/claims.test.ts` checks it.

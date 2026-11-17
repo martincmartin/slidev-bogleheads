@@ -2,8 +2,9 @@
 
 This doc covers the room and the projector that the deck is shown with, and
 what they require of the slides: the aspect ratio, the room light, the
-contrast that each colour needs, and the placeholder theme. Read it before you change the aspect ratio,
-a colour, a text size, the colour scheme or the theme. Tasks:
+contrast that each colour needs, and the placeholder theme. Read it before
+you change the aspect ratio, a colour, a text size, the colour scheme or the
+theme. Tasks:
 `tasks/2026-11-17-venue/`.
 
 ## The venue
@@ -44,13 +45,18 @@ design flare. Until the room is measured, the design flare is 0.15, an
 assumption for a lit room with daylight (see the task). At 0.15, text needs
 at least 9.0:1 on white, and a data mark at least 4.2:1.
 
+The current colours do not all meet these floors yet: among others, the
+slide titles, the subtitles, `--chart-ink-muted`, `--chart-bar` and the two
+lighter approach colours fail. The fix waits for the measurement (see the
+task). Check a colour against the floors before you use it in a new place.
+
 To measure $F$ at the venue: with a phone light meter held at the screen,
 read the light with the projector showing black ($E_b$) and white ($E_w$).
 Then $F = E_b / (E_w - E_b)$.
 
 ## Theme
 
-The headmatter's theme, seriph, is a placeholder. The deck gets its own
+The headmatter's theme (`slides.md`) is a placeholder. The deck gets its own
 theme after the room light is measured: its text and data colours must meet
 the floors above at the measured flare. Until then, keep changes to the
 theme small.

@@ -17,8 +17,10 @@ const ENGINES: readonly BrowserType[] = [chromium, firefox, webkit]
 // The Slidev canvas at the deck's aspect ratio, 16:10 (980 × 612.5, see
 // docs/venue.md), at 2 device pixels for each CSS px.
 const VIEWPORT = { width: 980, height: 613 }
-// Longer than a slide transition.
+// Longer than a slide transition. After it, a step also waits for running
+// animations (the phrase cloud's takes about 4 s), up to ANIMATION_LIMIT_MS.
 const SETTLE_MS = 800
+const ANIMATION_LIMIT_MS = 15_000
 // A deck with more steps than this does not stop: an error.
 const MAX_STEPS = 500
 
@@ -52,11 +54,21 @@ export interface EngineResult {
 /** Serves `root` as a single-page app: a path that is not a file gets index.html. */
 function serve(root: string): Promise<Server> {
   const server = createServer((request, response) => {
-    const path = normalize(decodeURIComponent(new URL(request.url ?? '/', 'http://localhost').pathname))
+    let path: string
+    try {
+      path = normalize(decodeURIComponent(new URL(request.url ?? '/', 'http://localhost').pathname))
+    } catch {
+      response.writeHead(400).end()
+      return
+    }
     const file = join(root, path)
     const send = (target: string): void => {
       response.setHeader('Content-Type', CONTENT_TYPES[extname(target)] ?? 'application/octet-stream')
-      createReadStream(target).pipe(response)
+      createReadStream(target)
+        .on('error', () => {
+          response.writeHead(404).end()
+        })
+        .pipe(response)
     }
     stat(file).then(
       (info) => {
@@ -72,6 +84,16 @@ function serve(root: string): Promise<Server> {
       resolve(server)
     })
   })
+}
+
+/** Waits for a step to settle: the slide transition, then each running animation. */
+async function settle(page: Page): Promise<void> {
+  await page.waitForTimeout(SETTLE_MS)
+  await page.waitForFunction(
+    () => document.getAnimations().every((animation) => animation.playState !== 'running'),
+    undefined,
+    { timeout: ANIMATION_LIMIT_MS },
+  )
 }
 
 /** The slide and click in the page's URL, for example "2-3" for /2?clicks=3. */
@@ -97,7 +119,7 @@ async function stepThrough(engine: BrowserType, origin: string, outputDir: strin
       if (!HEADLESS_ERRORS.some((pattern) => pattern.test(error.message))) pageErrors.push(error.message)
     })
     await page.goto(`${origin}/1`)
-    await page.waitForTimeout(SETTLE_MS)
+    await settle(page)
     let previous = ''
     for (let step = 0; step < MAX_STEPS; step++) {
       const current = position(page)
@@ -107,7 +129,7 @@ async function stepThrough(engine: BrowserType, origin: string, outputDir: strin
       screenshots.push(file)
       previous = current
       await page.keyboard.press('ArrowRight')
-      await page.waitForTimeout(SETTLE_MS)
+      await settle(page)
     }
     if (position(page) !== previous) pageErrors.push(`the deck did not stop after ${String(MAX_STEPS)} steps`)
   } finally {
@@ -126,6 +148,12 @@ async function main(): Promise<number> {
   } catch {
     console.error('usage: node scripts/browsers.ts <output-dir>')
     return 2
+  }
+  try {
+    await stat(join(DIST, 'index.html'))
+  } catch {
+    console.error('dist/index.html is missing: run pnpm build first.')
+    return 1
   }
   await mkdir(outputDir, { recursive: true })
   const server = await serve(DIST)

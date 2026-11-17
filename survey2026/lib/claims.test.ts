@@ -9,7 +9,7 @@ import { OTHER_TOPICS } from './free-text.ts'
 import { featuredTalks, formatAnswered, formatDiscussionCount, formatOptionCount, respondentCount } from './slides.ts'
 import { TALK_FORMAT } from './survey-form.ts'
 import { survey } from './survey-data.ts'
-import { rankTalks } from './survey.ts'
+import { meanScore, rankTalks } from './survey.ts'
 
 // The SHA-256 of data/summary.json for which someone last checked each
 // number in the titles and the notes, and ran pnpm level-differences.
@@ -37,6 +37,22 @@ test('"Taxes and Open Discussion Top the List"', () => {
     ranked.slice(0, 2).map((entry) => entry.talk.shortName),
     ['Taxes', 'Open Discussion'],
   )
+})
+
+test("the level slide's notes: Advanced agree on the top two, and rate withdrawal rates and AI lower", () => {
+  const advanced = survey.approaches.at(-1)
+  assert.ok(advanced)
+  const topTwo = (approaches: typeof survey.approaches): string[] =>
+    rankTalks(survey.talks, approaches)
+      .slice(0, 2)
+      .map((entry) => entry.talk.shortName)
+      .sort()
+  assert.deepEqual(topTwo([advanced]), topTwo(survey.approaches))
+  for (const name of ['Withdrawal Rates', 'AI vs. Indexing']) {
+    const talk = survey.talks.find((candidate) => candidate.shortName === name)
+    assert.ok(talk)
+    assert.ok(meanScore(talk, [advanced]) < meanScore(talk, survey.approaches))
+  }
 })
 
 test('the level slide shows Medicare sixth and Boglehead Basics as its contrast, as its frontmatter and notes say', () => {

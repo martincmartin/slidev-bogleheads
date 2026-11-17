@@ -69,8 +69,9 @@ prints aggregates only.
 ## Free-text answers
 
 A slide or its notes show free-text answers as a summary in our own words
-(themes with counts, or short phrases), not as answer text. `lib/free-text.ts` holds
-each summary, made by hand, and the number of answers that it covers.
+(themes with counts, or short phrases), not as answer text.
+`lib/free-text.ts` holds each summary, made by hand, and the number of
+answers that it covers.
 `data/summary.json` holds the number of answers from the CSV
 (`otherTopicsAnswered`, `struggleAnswered`, `commentsAnswered`,
 `formatWriteIns`). When a new CSV changes one of
@@ -117,6 +118,9 @@ identify a person.
   SHA-256 instead.
 - A chart gets counts only. If a slide must quote a free-text answer, ask the
   user first.
+- A script that reads the CSV prints no cell text, also not in an error: an
+  error names the response and the column. A misplaced cell can hold a name
+  or an email, and an agent's terminal output goes into its session log.
 - The speaker notes are in the built deck, so they are public too. The
   free-text rules apply to them. Do not retell the answer of one person, or
   a detail (a life event, a plan, a circumstance) that a member could
