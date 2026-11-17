@@ -111,7 +111,6 @@ test('otherTopicItems gives a bar for each theme, with its name and description'
       { name: 'Wills', description: 'And trusts', count: 2 },
       { name: 'Bonds', description: 'Ladders', count: 1 },
     ],
-    singleTopics: 1,
   })
   assert.deepEqual(items, [
     { label: 'Wills — And trusts', value: 2 },

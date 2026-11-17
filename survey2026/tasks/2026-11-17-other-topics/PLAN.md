@@ -76,3 +76,10 @@ the slide: it asks a different question.
   taken off the 2026 form because a recent two-part talk of five hours
   covered it. "Not covered by any of the 25 talks" above is true of the
   form only. The speaker notes now say why it is not on the form.
+- 2026-11-17: the user asked to name the three single topics on the slide
+  instead of counting them. The line is now "Also climate risk, early
+  retirement, and the order of withdrawals, once each." (our words).
+- 2026-11-17: then the user asked to show the three as bars like the
+  others, each with "1". They are now themes with a count of 1, and the
+  line under the chart is gone. The slide uses smaller text and rows to
+  fit eight rows.

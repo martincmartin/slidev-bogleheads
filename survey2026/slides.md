@@ -34,7 +34,7 @@ import { MAX_INTEREST_SCORE, interestTicks, noAnswerEquivalent, respondentCount,
 const talks = talkExtremes(survey, $frontmatter.top)
 </script>
 
-Mean interest of all {{ respondentCount(survey) }}. No answer counts as {{ noAnswerEquivalent() }}.
+Average interest of all {{ respondentCount(survey) }}. No answer counts as {{ noAnswerEquivalent() }}.
 
 <div class="talk-extremes">
   <BarChart :items="talks.top" :max="MAX_INTEREST_SCORE" value-format="none" :ticks="interestTicks()">
@@ -89,7 +89,7 @@ import { peopleText } from './lib/labels.ts'
 import { MAX_INTEREST_SCORE, contrastNames, interestByLevel, interestTicks } from './lib/slides.ts'
 </script>
 
-Mean interest of each group in the most wanted talks, and in {{ contrastNames(survey, $frontmatter.top, $frontmatter.contrasts) }}.
+Average interest of each group in the most wanted talks, and in {{ contrastNames(survey, $frontmatter.top, $frontmatter.contrasts) }}.
 
 <DotPlot
   v-bind="interestByLevel(survey, $frontmatter.top, $frontmatter.contrasts)"
@@ -132,17 +132,16 @@ import { OTHER_TOPICS } from './lib/free-text.ts'
 import { otherTopicItems, respondentCount } from './lib/slides.ts'
 </script>
 
-Number of people who named each theme. {{ survey.otherTopicsAnswered }} of the {{ respondentCount(survey) }} respondents wrote in topics.
+Number of people who named each theme. {{ survey.otherTopicsAnswered }} of {{ respondentCount(survey) }} wrote in topics.
 
-<BarChart :items="otherTopicItems(OTHER_TOPICS)" />
-
-<p class="topics-note">Also {{ OTHER_TOPICS.singleTopics }} topics that one person each named.</p>
+<BarChart class="topics-chart" :items="otherTopicItems(OTHER_TOPICS)" />
 
 <style>
-.topics-note {
-  margin-top: 1.5rem;
-  font-size: var(--chart-description-size);
-  color: var(--chart-ink-muted);
+.topics-chart {
+  --chart-heading-size: 18px;
+  --chart-description-size: 14px;
+  --chart-bar-row-gap: 0.45rem;
+  --chart-bar-height: 1.1rem;
 }
 </style>
 
@@ -191,7 +190,7 @@ Share of the {{ formatAnswered(survey) }} people who answered. Each could choose
 <!--
 Nine in ten of us want the talk with a Q&A. That stays the core of the meeting.
 
-[click] But six in ten also want time where members talk with each other: a group discussion of our own situations, or an open roundtable.
+[click] But six in ten also want time where members talk with each other: a group discussion of situations you send in anonymously, or an open roundtable.
 
 [click] And the write-ins point the same way. Two of them ask for 30 minutes of Q&A or discussion, not 15: after a 45-minute talk, or after a 1-hour video or talk. The third asks for discussions built on scenarios. So one idea: a talk of 45 to 60 minutes, then 30 minutes of discussion.
 
@@ -358,7 +357,7 @@ import { survey } from './lib/survey-data.ts'
 import { MAX_INTEREST_SCORE, interestTicks, levelStrips } from './lib/slides.ts'
 </script>
 
-Each dot is one talk: the mean interest of the group in it.
+Each dot is one talk: the average interest of the group in it.
 
 <StripPlot
   v-bind="levelStrips(survey, $frontmatter.top, $frontmatter.contrasts)"

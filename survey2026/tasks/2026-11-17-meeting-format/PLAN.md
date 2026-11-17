@@ -153,3 +153,17 @@ the struggle answers and the volunteers.
   of the 13 would also present; 16 would do one or both. "Volunteers" now
   shows two figures side by side, both out of 53 like the rest of the deck.
   The 13 with ideas are in the speaker notes.
+- 2026-11-17: the user: the option "Group discussion of personal situations
+  or topics submitted anonymously" means that members send in a situation
+  anonymously, and the group discusses it. The other way is that a member
+  presents their own situation to the group. The notes now say "a group
+  discussion of situations you send in anonymously". The struggle question
+  has the same two readings: "share with the group" can mean "write it in
+  this survey" or "say it at a meeting". The contact question names
+  presenting, leading a discussion and program planning, not the struggle
+  question. Aggregates from this CSV: 0 of the 8 who wrote a question but
+  did not say yes or maybe to presenting or planning gave contact details,
+  against 9 of the 16 who said yes or maybe to one of them (hypergeometric
+  $p \approx 0.009$, a comparison chosen after the data was seen, so
+  suggestive only). 5 of the 10 planning "Maybe -- I'd like to learn more"
+  gave no contact details.

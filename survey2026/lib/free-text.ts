@@ -3,7 +3,7 @@
 // data/summary.json changes, a test fails: summarise the answers again. See
 // docs/survey-data.md.
 
-/** A theme of OTHER_TOPICS_QUESTION that two or more respondents named. */
+/** A theme of OTHER_TOPICS_QUESTION, and the number of respondents who named it. */
 export interface TopicTheme {
   readonly name: string
   readonly description: string
@@ -16,8 +16,6 @@ export interface OtherTopics {
   readonly answered: number
   /** Most named first. */
   readonly themes: readonly TopicTheme[]
-  /** The number of topics that only one respondent named. */
-  readonly singleTopics: number
 }
 
 // Grouped from the CSV with SHA-256 52a3dad4…, in task tasks/2026-11-17-other-topics/.
@@ -29,8 +27,10 @@ export const OTHER_TOPICS: OtherTopics = {
     { name: 'State taxes', description: 'Moving to a state with lower taxes', count: 2 },
     { name: 'Health and ageing', description: 'Cognitive decline, health and wealth', count: 2 },
     { name: 'Real estate', description: 'Rental properties, selling a house', count: 2 },
+    { name: 'Climate risk', description: 'Its effect on a portfolio, and how to hedge it', count: 1 },
+    { name: 'Early retirement', description: 'FIRE, and topics for those still saving', count: 1 },
+    { name: 'Order of withdrawals', description: 'Which accounts first, with ACA subsidies and IRMAA', count: 1 },
   ],
-  singleTopics: 3,
 }
 
 /** The answers to STRUGGLE_QUESTION, judged by hand. The answers themselves stay off the slides. */
