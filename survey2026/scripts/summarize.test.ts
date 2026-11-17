@@ -6,7 +6,6 @@ import {
   FORMAT_OPTIONS,
   FORMAT_QUESTION,
   INTEREST_LEVELS,
-  KNOW_SOMEONE_QUESTION,
   OTHER_TOPICS_QUESTION,
   PRESENTING_QUESTION,
   STRUGGLE_QUESTION,
@@ -15,7 +14,7 @@ import {
 } from '../lib/survey-form.ts'
 import { formatSummary, parseFormat, summarize, type Row } from './summarize.ts'
 
-const COLUMNS = ['Timestamp', APPROACH_QUESTION, ...TALKS.map((talk) => interestColumn(talk.topic)), OTHER_TOPICS_QUESTION, STRUGGLE_QUESTION, FORMAT_QUESTION, PRESENTING_QUESTION, KNOW_SOMEONE_QUESTION, 'Name']
+const COLUMNS = ['Timestamp', APPROACH_QUESTION, ...TALKS.map((talk) => interestColumn(talk.topic)), OTHER_TOPICS_QUESTION, STRUGGLE_QUESTION, FORMAT_QUESTION, PRESENTING_QUESTION, 'Name']
 const FIRST_TALK = TALKS[0]?.topic ?? ''
 
 function row(approachIndex: number, firstTalkAnswer: string): Row {

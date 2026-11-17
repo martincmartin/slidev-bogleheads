@@ -39,10 +39,14 @@ export interface Struggles {
   readonly answered: number
   /** The answers that offer a real topic or question (not "not right now", for example). */
   readonly questions: number
+  /** The respondents who would present or lead a discussion (yes or maybe) when this was judged. It must equal the survey's count. */
+  readonly volunteers: number
+  /** The respondents who offered a real question, or would present or lead a discussion, or both. */
+  readonly offering: number
 }
 
 // Judged from the CSV with SHA-256 52a3dad4…, in task tasks/2026-11-17-meeting-format/.
-export const STRUGGLES: Struggles = { answered: 14, questions: 11 }
+export const STRUGGLES: Struggles = { answered: 14, questions: 11, volunteers: 9, offering: 17 }
 
 /** The formats that respondents wrote in for FORMAT_QUESTION, summarised. */
 export interface FormatWriteIns {

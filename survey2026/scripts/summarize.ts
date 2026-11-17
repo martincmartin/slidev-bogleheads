@@ -13,8 +13,6 @@ import {
   FORMAT_OPTIONS,
   FORMAT_QUESTION,
   INTEREST_LEVELS,
-  KNOW_SOMEONE_ANSWERS,
-  KNOW_SOMEONE_QUESTION,
   PRESENTING_ANSWERS,
   PRESENTING_QUESTION,
   type Choice,
@@ -44,7 +42,6 @@ export function summarize(rows: readonly Row[], columns: readonly string[]): Sum
     [STRUGGLE_QUESTION, 'STRUGGLE_QUESTION'],
     [FORMAT_QUESTION, 'FORMAT_QUESTION'],
     [PRESENTING_QUESTION, 'PRESENTING_QUESTION'],
-    [KNOW_SOMEONE_QUESTION, 'KNOW_SOMEONE_QUESTION'],
   ] as const) {
     if (!columns.includes(question)) {
       throw new Error(`The CSV has no column ${JSON.stringify(question)} (${name} in lib/survey-form.ts).`)
@@ -67,7 +64,6 @@ export function summarize(rows: readonly Row[], columns: readonly string[]): Sum
     formatChoices: countChoices(formats.map((format) => format.options)),
     formatWriteIns: formats.filter((format) => format.writeIn).length,
     presenting: countAnswers(rows, PRESENTING_QUESTION, PRESENTING_ANSWERS),
-    knowSomeone: countAnswers(rows, KNOW_SOMEONE_QUESTION, KNOW_SOMEONE_ANSWERS),
   }
 }
 

@@ -111,3 +111,28 @@ interested in presenting …?": 50 no, 3 no answer.
   answers: a book discussion, and the former "personal insights" sessions
   where members shared their portfolios (from someone who did not
   volunteer).
+- 2026-11-17: the user removed the line that no one knew an outside
+  speaker ("not interesting enough"). The know-someone question is no
+  longer counted.
+
+## What We Heard, 2026-11-17
+
+The user asked for the insight over the free-text, format and presenting
+questions. Answer: members want to learn from each other, not only from a
+speaker, and the group has what it needs. 17 of 53 offered a real question
+or to present (11 questions, 9 volunteers, 3 both); 37 of 53 offered
+something or chose a member-discussion format. Open Discussion is the
+second most wanted talk. Caution: the respondents are probably the more
+engaged members, and this is a reading of several answers, not a test.
+
+A closing slide, "What We Heard", before "Questions?": one line for each
+point, one click each. The user removed a fourth line, "One gap: estate
+planning". Estate planning was on the list of talks before, and was taken
+off because a recent two-part talk of five hours covered it; the topics
+slide discusses it. The 17 is a judgement (which struggle answers are real
+questions), so it is in `STRUGGLES` in `lib/free-text.ts`, checked against
+the struggle answers and the volunteers.
+
+- Correction: earlier notes and this task called estate planning a need
+  that no talk covers. It is not on the 2026 form, but the group covered it
+  recently. The speaker notes now say so.

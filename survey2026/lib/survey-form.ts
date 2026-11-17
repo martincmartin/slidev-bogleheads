@@ -23,16 +23,6 @@ export const PRESENTING_ANSWERS: readonly Choice[] = [
   { answer: 'No', shortName: 'no', positive: false },
 ]
 
-export const KNOW_SOMEONE_QUESTION =
-  'Do you know someone who might be interested in presenting or leading a discussion on a financial topic?'
-
-/**
- * The answers to KNOW_SOMEONE_QUESTION. Only "No" is in the 2026 data, and
- * the form's other answers are not known: if a new CSV has one, summarize
- * stops with an error, and the answer goes here.
- */
-export const KNOW_SOMEONE_ANSWERS: readonly Choice[] = [{ answer: 'No', shortName: 'no', positive: false }]
-
 /** A multi-select question: a respondent can tick several options, and write in another. */
 export const FORMAT_QUESTION = 'Format: How would you prefer our meetings to be structured?\nSelect all you prefer, you can select more than one.'
 

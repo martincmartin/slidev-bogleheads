@@ -72,3 +72,7 @@ the slide: it asks a different question.
   struggling-with question. Across both questions it is 6 different people
   (one named it in both). The topics slide's speaker notes say so; the
   slide still shows the 5 of this question only.
+- 2026-11-17: estate planning was on the list of talks before. It was
+  taken off the 2026 form because a recent two-part talk of five hours
+  covered it. "Not covered by any of the 25 talks" above is true of the
+  form only. The speaker notes now say why it is not on the form.

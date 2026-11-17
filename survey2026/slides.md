@@ -163,7 +163,7 @@ Number of people who named each theme. {{ survey.otherTopicsAnswered }} of the {
 </style>
 
 <!--
-16 people wrote in other topics. One theme stands out: estate planning, from five people. Wills, trusts and passing on wealth are not one of the talks on the form, so estate planning is a candidate for a future talk. It came up again among the questions people are struggling with: 6 people in all.
+16 people wrote in other topics. One theme stands out: estate planning, from five people. It was not on the form because we covered it recently, in a two-part talk of five hours. Still, it came up again among the questions people are struggling with: 6 people in all.
 -->
 
 ---
@@ -211,7 +211,7 @@ Nine in ten of us want the talk with a Q&A. That stays the core of the meeting.
 
 [click] And the write-ins point the same way. Two of them ask for 30 minutes of Q&A or discussion, not 15: after a 45-minute talk, or after a 1-hour video or talk. The third asks for discussions built on scenarios. So one idea: a talk of 45 to 60 minutes, then 30 minutes of discussion.
 
-[click] About one in five of us offered a question of their own to share with the group, and most of them also chose the group discussion. That is enough for an anonymous discussion session. Most of the questions match talks already on the list: asset allocation, Medicare, withdrawals and when to retire, and taxes. Several start from a change in life. The one need that no talk covers is estate planning.
+[click] About one in five of us offered a question of their own to share with the group, and most of them also chose the group discussion. That is enough for an anonymous discussion session. Most of the questions match talks already on the list: asset allocation, Medicare, withdrawals and when to retire, and taxes. Several start from a change in life.
 -->
 
 ---
@@ -230,11 +230,6 @@ import { positiveCount, positiveText, respondentCount } from './lib/slides.ts'
     <span class="volunteer-detail">({{ positiveText(survey.presenting) }})</span>
   </div>
 </div>
-
-<p v-click class="volunteer-note">
-  <template v-if="positiveCount(survey.knowSomeone) === 0">No one knew an outside speaker to invite.</template>
-  <template v-else>{{ positiveCount(survey.knowSomeone) }} knew someone outside who might present.</template>
-</p>
 
 <style>
 .volunteer {
@@ -258,17 +253,51 @@ import { positiveCount, positiveText, respondentCount } from './lib/slides.ts'
   display: block;
   color: var(--chart-ink-muted);
 }
-.volunteer-note {
-  margin-top: 3rem;
-  font-size: var(--chart-heading-size);
+</style>
+
+<!--
+Thank you to everyone who said yes or maybe. The organisers will follow up with each of you. If you said no, but would try a short talk or lead one discussion, tell us.
+-->
+
+---
+
+# What We Heard
+
+<script setup lang="ts">
+import { survey } from './lib/survey-data.ts'
+import { STRUGGLES } from './lib/free-text.ts'
+import { formatShare } from './lib/charts.ts'
+import { featuredTalks, formatAnswered, formatDiscussionShare, formatItems, respondentCount } from './lib/slides.ts'
+</script>
+
+<ol class="heard">
+  <li v-click>Three of the four levels want the same talks, with {{ featuredTalks(survey, 2, 0).map((talk) => talk.shortName).join(' and ') }} at the top.</li>
+  <li v-click>Keep the talk ({{ formatShare(formatItems(survey)[0]?.value ?? 0, formatAnswered(survey)) }}), and add time to talk with each other ({{ formatDiscussionShare(survey) }}).</li>
+  <li v-click>{{ STRUGGLES.offering }} of the {{ respondentCount(survey) }} respondents offered a question or a talk: the group is its own best resource.</li>
+</ol>
+
+<style>
+.heard {
+  margin-top: 2.5rem;
+  padding-left: 2rem;
+  list-style: decimal;
+  font-size: 1.6rem;
   color: var(--chart-ink);
+}
+.heard li {
+  line-height: 1.35;
+}
+.heard li + li {
+  margin-top: 1.6rem;
 }
 </style>
 
 <!--
-Thank you to everyone who said yes or maybe. The organisers will follow up with each of you.
+[click] First, what to talk about. Three of the four levels want the same talks, with taxes and the open discussion at the top.
 
-[click] We can't count on outside speakers, so the talks come from us. If you said no, but would try a short talk or lead one discussion, tell us.
+[click] Second, how to meet. Nine in ten want the talk to stay, and six in ten also want time to talk with each other. The write-ins suggest a shorter talk and 30 minutes of discussion.
+
+[click] Third, who. One in three offered a question of their own, or to present or lead a discussion. We have the questions and the people in this room.
 -->
 
 ---

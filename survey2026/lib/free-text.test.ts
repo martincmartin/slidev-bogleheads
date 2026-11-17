@@ -1,6 +1,7 @@
 import assert from 'node:assert/strict'
 import { test } from 'node:test'
 import { FORMAT_WRITE_INS, OTHER_TOPICS, STRUGGLES } from './free-text.ts'
+import { positiveCount } from './slides.ts'
 import { survey } from './survey-data.ts'
 
 // If one of these fails, the CSV has new answers: summarise them again (docs/survey-data.md).
@@ -13,6 +14,7 @@ test('the format write-in summary covers the write-ins in data/summary.json', ()
   assert.equal(FORMAT_WRITE_INS.count, survey.formatWriteIns)
 })
 
-test('the judgement of the struggle answers covers the answers in data/summary.json', () => {
+test('the judgement of the struggle answers covers the answers and the volunteers in data/summary.json', () => {
   assert.equal(STRUGGLES.answered, survey.struggleAnswered)
+  assert.equal(STRUGGLES.volunteers, positiveCount(survey.presenting))
 })
