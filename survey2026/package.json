@@ -9,23 +9,32 @@
     "export": "node scripts/summarize.ts --if-present && slidev export --with-clicks",
     "pdf": "node scripts/summarize.ts --if-present && slidev export --output survey2026.pdf",
     "test": "node --test 'lib/**/*.test.ts' 'scripts/**/*.test.ts'",
-    "typecheck": "tsc -p .",
+    "typecheck": "tsc -p . && vue-tsc -p tsconfig.components.json",
     "browsers": "node scripts/browsers.ts",
     "level-differences": "node scripts/level-differences.ts survey.csv",
-    "validate": "node scripts/summarize.ts --check --if-present && tsc -p . && pnpm test && slidev build"
+    "validate": "node scripts/summarize.ts --check --if-present && prettier --check . && pnpm typecheck && pnpm lint && pnpm test && slidev build",
+    "lint": "eslint --max-warnings 0 .",
+    "format": "prettier --write ."
   },
   "dependencies": {
+    "@fontsource/pt-serif": "^5.3.0",
     "@slidev/cli": "^53.1.0",
-    "@slidev/theme-default": "latest",
-    "@slidev/theme-seriph": "latest",
+    "@slidev/theme-default": "0.25.0",
+    "@slidev/theme-seriph": "0.25.0",
     "vue": "^3.5.33"
   },
   "devDependencies": {
     "@types/d3-dsv": "^3.0.7",
     "@types/node": "^26.6.6",
+    "@typescript/native": "npm:typescript@^7.0.2",
     "d3-dsv": "3.0.2",
+    "eslint": "^10.15.0",
     "playwright": "1.65.1",
     "playwright-chromium": "^1.65.1",
-    "typescript": "^7.0.2"
+    "prettier": "^3.10.1",
+    "prettier-plugin-slidev": "^1.0.5",
+    "typescript": "npm:@typescript/typescript6@^6.0.2",
+    "typescript-eslint": "^8.73.0",
+    "vue-tsc": "^3.3.14"
   }
 }

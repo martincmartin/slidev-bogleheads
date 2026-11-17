@@ -1,0 +1,5 @@
+# Task directories are records: their evidence is never changed later.
+tasks/
+dist/
+pnpm-lock.yaml
+data/summary.json

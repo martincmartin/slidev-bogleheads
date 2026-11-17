@@ -23,7 +23,7 @@ const props = withDefaults(
     /** The marks of the ruler. No ruler if there are none. */
     ticks?: readonly Tick[]
   }>(),
-  { max: undefined, valueFormat: 'number', total: undefined, digits: 0, ticks: () => [] },
+  { valueFormat: 'number', digits: 0, ticks: () => [] },
 )
 
 // The width of the value text after the longest bar, in CSS px.

@@ -216,3 +216,17 @@ narration above and adds Medicare as an answer to a question only.
 - 2026-11-17: the backup slide "How Each Level Rates All 25 Talks" has
   `hide: true`, so it is not in the presentation or the PDF. To show it,
   remove `hide` while `pnpm dev` runs.
+- 2026-11-17: a review found that `seededRandom` lost precision: the product
+  `state * 1103515245` passes $2^{53}$, so the generator repeated after about
+  10,000 values, and "20,000 rounds" used about half as many different
+  shuffles. `scripts/level-differences.ts` now uses `Math.imul`, with tests
+  (`scripts/level-differences.test.ts`). A new run on the 53-respondent CSV
+  changes each $p$ by 0.013 or less. Foundational vs Advanced on which talks
+  stays at $p = 0.004$, below 0.0083, and no claim changes side. The copies
+  in `evidence/` (also `trend.ts`, with the Medicare and basics trends) keep
+  the old generator. Its error probably moves those $p$ values by about
+  0.01, as in the run above; they were not run again.
+- 2026-11-17: the narration said "almost 90%" for the three larger groups.
+  That was 47 of 53, a count from the 52-respondent CSV; with 53 it is 48
+  (91%). The notes now say "nine in ten". `lib/claims.test.ts` now fails
+  when `data/summary.json` changes, so that the notes are checked again.

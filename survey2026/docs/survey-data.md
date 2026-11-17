@@ -26,6 +26,12 @@ survey data, or add an analysis for a chart. Tasks:
   JSON is out of date.
 - `lib/survey.ts` makes objects from the JSON and the form, and computes the
   scores and the rankings. `lib/slides.ts` makes each chart's input from them.
+- The slide titles and the speaker notes state results as text, so a new CSV
+  can make them false. `lib/claims.test.ts` holds the SHA-256 of the
+  `data/summary.json` for which they were last checked, and fails when it
+  changes. Then check each number and claim, run `pnpm level-differences`,
+  and update the hash. The same file tests each title claim that code can
+  compute. When you write a claim in a title or a note, add its test there.
 
 To add an analysis: declare its question in `lib/survey-form.ts`, add its
 counts to `summarize` and `Summary`, and compute from the counts in
@@ -63,8 +69,8 @@ prints aggregates only.
 
 ## Free-text answers
 
-A slide shows free-text answers as a summary in our own words (themes with
-counts, or short phrases), not as answer text. `lib/free-text.ts` holds
+A slide or its notes show free-text answers as a summary in our own words
+(themes with counts, or short phrases), not as answer text. `lib/free-text.ts` holds
 each summary, made by hand, and the number of answers that it covers.
 `data/summary.json` holds the number of answers from the CSV
 (`otherTopicsAnswered`, `struggleAnswered`, `commentsAnswered`,
@@ -112,6 +118,11 @@ identify a person.
   SHA-256 instead.
 - A chart gets counts only. If a slide must quote a free-text answer, ask the
   user first.
+- The speaker notes are in the built deck, so they are public too. The
+  free-text rules apply to them. Do not retell the answer of one person, or
+  a detail (a life event, a plan, a circumstance) that a member could
+  recognise. Give a theme that several people share, with a count or "some"
+  or "several".
 
 ## Answer order
 

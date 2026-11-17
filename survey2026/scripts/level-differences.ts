@@ -35,7 +35,9 @@ export function respondents(rows: readonly Readonly<Record<string, string | unde
 
 /** The mean score of each talk over `members`. */
 export function talkMeans(members: readonly Respondent[]): number[] {
-  return TALKS.map((_talk, index) => members.reduce((sum, member) => sum + (member.scores[index] ?? 0), 0) / members.length)
+  return TALKS.map(
+    (_talk, index) => members.reduce((sum, member) => sum + (member.scores[index] ?? 0), 0) / members.length,
+  )
 }
 
 function mean(values: readonly number[]): number {
@@ -94,7 +96,12 @@ export function agreement(left: readonly number[], right: readonly number[]): nu
 }
 
 /** The share of random shuffles of `left`'s talks whose agreement with `right` is at least the real one: unrelated tastes. */
-export function unrelatedShare(left: readonly number[], right: readonly number[], rounds: number, random: () => number): number {
+export function unrelatedShare(
+  left: readonly number[],
+  right: readonly number[],
+  rounds: number,
+  random: () => number,
+): number {
   const observed = agreement(left, right)
   const shuffled = [...left]
   let atLeast = 0
@@ -142,11 +149,16 @@ function formatP(share: number): string {
   return share < 0.001 ? '< 0.001' : `= ${share.toFixed(3)}`
 }
 
-/** A seeded generator, so that a run gives the same output each time. */
-function seededRandom(seed: number): () => number {
+/**
+ * A seeded generator, so that a run gives the same output each time: the
+ * linear congruential generator x -> (1103515245 x + 12345) mod 2^31, with a
+ * period of 2^31. Math.imul keeps the product exact: a plain product passes
+ * 2^53 and loses its low bits, which shortens the period to some thousands.
+ */
+export function seededRandom(seed: number): () => number {
   let state = seed
   return () => {
-    state = (state * 1103515245 + 12345) % 2147483648
+    state = (Math.imul(state, 1103515245) + 12345) & 0x7fffffff
     return state / 2147483648
   }
 }
@@ -155,10 +167,14 @@ function main(): number {
   let csvPath: string
   let rounds: number
   try {
-    const { values, positionals } = parseArgs({ options: { rounds: { type: 'string', default: '20000' } }, allowPositionals: true })
+    const { values, positionals } = parseArgs({
+      options: { rounds: { type: 'string', default: '20000' } },
+      allowPositionals: true,
+    })
     const [path] = positionals
     rounds = Number(values.rounds)
-    if (path === undefined || positionals.length !== 1 || !Number.isInteger(rounds) || rounds < 1) throw new Error('bad arguments')
+    if (path === undefined || positionals.length !== 1 || !Number.isInteger(rounds) || rounds < 1)
+      throw new Error('bad arguments')
     csvPath = path
   } catch {
     console.error(USAGE)
@@ -170,21 +186,24 @@ function main(): number {
   const means = groups.map(talkMeans)
   const name = (index: number): string => `${GROUP_NAMES[index] ?? ''} (${String(groups[index]?.length ?? 0)})`
 
-  console.log(`Respondents: ${String(people.length)}. Groups: ${groups.map((_group, index) => name(index)).join(', ')}.`)
+  console.log(
+    `Respondents: ${String(people.length)}. Groups: ${groups.map((_group, index) => name(index)).join(', ')}.`,
+  )
   console.log(`\nMean score of each talk (0 Unlikely or no answer … 3 Definitely), and its rank in the group:`)
   console.log(['Talk'.padEnd(24), ...groups.map((_group, index) => (GROUP_NAMES[index] ?? '').padEnd(16))].join(''))
   const ranks = means.map((groupMeans) =>
     groupMeans.map((value) => 1 + groupMeans.filter((other) => other > value).length),
   )
   TALKS.forEach((talk, talkIndex) => {
-    const cells = means.map(
-      (groupMeans, groupIndex) =>
-        `${(groupMeans[talkIndex] ?? 0).toFixed(2)} #${String(ranks[groupIndex]?.[talkIndex] ?? 0)}`.padEnd(16),
+    const cells = means.map((groupMeans, groupIndex) =>
+      `${(groupMeans[talkIndex] ?? 0).toFixed(2)} #${String(ranks[groupIndex]?.[talkIndex] ?? 0)}`.padEnd(16),
     )
     console.log([talk.shortName.padEnd(24), ...cells].join(''))
   })
 
-  console.log(`\nShared top ${String(TOP)} (ties at the cut counted in), and permutation tests (${String(rounds)} rounds):`)
+  console.log(
+    `\nShared top ${String(TOP)} (ties at the cut counted in), and permutation tests (${String(rounds)} rounds):`,
+  )
   const topSet = (groupMeans: readonly number[]): Set<number> => {
     const cut = [...groupMeans].sort((a, b) => b - a)[TOP - 1] ?? 0
     return new Set(groupMeans.flatMap((value, index) => (value >= cut ? [index] : [])))
@@ -205,7 +224,7 @@ function main(): number {
     }
   }
 
-  const largest = groups.reduce((best, group) => (group.length > best.length ? group : best), [] as Respondent[])
+  const largest = groups.reduce<Respondent[]>((best, group) => (group.length > best.length ? group : best), [])
   console.log(
     `\nAgreement of each pair (1: same order of interest, 0: unrelated), how often unrelated tastes reach it ` +
       `(${String(rounds)} shuffles), and what identical tastes give with groups of the same sizes ` +

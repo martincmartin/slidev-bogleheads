@@ -3,18 +3,17 @@
 // click shows one more label and its percentage, in the order of the items.
 // See docs/charts.md.
 import { computed } from 'vue'
-import { formatShare, layoutPie, type PieItem } from '../lib/charts.ts'
+import { CONTENT_WIDTH, formatShare, layoutPie, type PieItem } from '../lib/charts.ts'
 import ChartLabel from './ChartLabel.vue'
 
 const props = defineProps<{ items: readonly PieItem[] }>()
 
-// In CSS px of the Slidev canvas: the content width of a default layout.
-// labelHeight fits a heading and 4 lines of description; headingCenter is
+// In CSS px of the Slidev canvas. labelHeight fits a heading and 4 lines of description; headingCenter is
 // half the heading's line height (--chart-heading-size × 1.25). valueText is
 // for bold text at --chart-heading-size: each character (a digit or "%") is
 // at most 15 px wide, and the line is 20 px high (line-height 1).
 const GEOMETRY = {
-  width: 868,
+  width: CONTENT_WIDTH,
   height: 390,
   radius: 118,
   labelWidth: 290,
@@ -23,7 +22,12 @@ const GEOMETRY = {
   valueText: { charWidth: 15, height: 20 },
 }
 
-const slices = computed(() => layoutPie(props.items.map((item) => item.value), GEOMETRY))
+const slices = computed(() =>
+  layoutPie(
+    props.items.map((item) => item.value),
+    GEOMETRY,
+  ),
+)
 const total = computed(() => props.items.reduce((sum, item) => sum + item.value, 0))
 const callouts = computed(() =>
   props.items.map((item, index) => {

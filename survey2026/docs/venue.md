@@ -29,9 +29,11 @@ relative luminance $L$ on a white background is then
 
 $$\frac{1.05 + F}{L + 0.05 + F}$$
 
-So the room puts a ceiling on any design: $1.05 / (0.05 + F)$, for example
-5.3:1 at $F = 0.15$ and 3:1 at $F = 0.3$. The model and the name $F_{max}$
-come from the STEM talks' `docs/legibility.md` (`~/Develop/slidev/stem`).
+So the room puts a ceiling on any design, the contrast of black ($L = 0$):
+$(1.05 + F) / (0.05 + F)$, for example 6.0:1 at $F = 0.15$ and 3.9:1 at
+$F = 0.3$. No design reaches 3:1 above $F = 0.45$. The model and the name
+$F_{max}$ come from the STEM talks' `docs/legibility.md`
+(`~/Develop/slidev/stem`).
 
 $F_{max}$ of a colour is the flare at which it falls through its floor: 4.5:1
 for text, 3:1 for a mark that carries data (a wedge, a bar, a dot, a line).
@@ -40,7 +42,7 @@ A colour that only separates areas (a box background) has no floor.
 The rule: each text colour and each data mark has $F_{max}$ at least the
 design flare. Until the room is measured, the design flare is 0.15, an
 assumption for a lit room with daylight (see the task). At 0.15, text needs
-at least 9.2:1 on white, and a data mark at least 4.2:1.
+at least 9.0:1 on white, and a data mark at least 4.2:1.
 
 To measure $F$ at the venue: with a phone light meter held at the screen,
 read the light with the projector showing black ($E_b$) and white ($E_w$).

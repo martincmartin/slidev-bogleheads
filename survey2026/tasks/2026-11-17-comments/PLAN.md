@@ -55,3 +55,8 @@ them); no other answer text is copied here.
 - 2026-11-17: the user asked the fourth "What We Heard" line to say also
   that the slides are good reference later, on one line: "Keep posting
   slides and notes: for those who can't come, and for later."
+- 2026-11-17: the speaker notes are in the built deck, which is public when
+  it is deployed. So the notes no longer retell single answers: four
+  places now give a theme of several answers instead (for example "some of
+  you wrote that the Boglehead approach has worked for you"). `docs/survey-data.md` now applies the
+  free-text rules to the notes.

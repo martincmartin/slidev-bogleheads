@@ -1,28 +1,8 @@
 import assert from 'node:assert/strict'
 import { test } from 'node:test'
 import { splitLabel } from './labels.ts'
-import type { Summary } from './summary.ts'
-import { APPROACH_ANSWERS, INTEREST_LEVELS, TALKS } from './survey-form.ts'
+import { makeSummary } from './summary-fixture.ts'
 import { loadSurvey, meanScore, rankTalks } from './survey.ts'
-
-/** A summary in which talk `index` has `levelCounts(index, approachIndex)`. */
-function makeSummary(levelCounts: (talkIndex: number, approachIndex: number) => number[]): Summary {
-  return {
-    approaches: APPROACH_ANSWERS.map((answer) => ({ answer, count: 0 })),
-    interestLevels: INTEREST_LEVELS.map((level) => level.answer),
-    otherTopicsAnswered: 0,
-    struggleAnswered: 0,
-    commentsAnswered: 0,
-    formatChoices: [],
-    formatWriteIns: 0,
-    presenting: [0, 0, 0],
-    planning: [0, 0, 0, 0],
-    talks: TALKS.map((talk, talkIndex) => ({
-      topic: talk.topic,
-      levelCounts: APPROACH_ANSWERS.map((_answer, approachIndex) => levelCounts(talkIndex, approachIndex)),
-    })),
-  }
-}
 
 const NONE = [0, 0, 0, 0, 0]
 
@@ -69,6 +49,14 @@ test('rankTalks breaks a tie by the score of everyone, then by the form order', 
 test('loadSurvey rejects a summary that does not match the form', () => {
   const summary = makeSummary(() => NONE)
   assert.throws(() => loadSurvey({ ...summary, talks: summary.talks.slice(1) }), /Run pnpm summarize/)
+  // A level-count row that is too short, and an approach row that is missing.
+  assert.throws(() => loadSurvey(makeSummary(() => [0, 0, 0, 0])), /level counts/)
+  const [first, ...others] = summary.talks
+  assert.ok(first)
+  assert.throws(
+    () => loadSurvey({ ...summary, talks: [{ ...first, levelCounts: first.levelCounts.slice(1) }, ...others] }),
+    /level counts/,
+  )
 })
 
 test('splitLabel splits at the first " — ", else at the first ": "', () => {

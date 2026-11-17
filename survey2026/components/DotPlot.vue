@@ -46,10 +46,7 @@ const left = (value: number): string => `${String(props.max > 0 ? (value / props
     <!-- Each row has an explicit grid row: the grid lines share its cells. -->
     <template v-for="(row, rowIndex) in rows" :key="row.label">
       <ChartLabel :text="row.label" :style="{ gridColumn: 1, gridRow: rowIndex + 2 }" />
-      <div
-        class="dot-row"
-        :style="{ gridColumn: 2, gridRow: rowIndex + 2, height: `${String(ROW_HEIGHT)}px` }"
-      >
+      <div class="dot-row" :style="{ gridColumn: 2, gridRow: rowIndex + 2, height: `${String(ROW_HEIGHT)}px` }">
         <div
           v-for="point in row.points"
           :key="point.series.label"

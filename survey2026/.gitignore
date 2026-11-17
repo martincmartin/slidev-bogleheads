@@ -13,3 +13,7 @@ components.d.ts
 # The pattern also matches copies, such as survey-2.csv.
 # See docs/survey-data.md.
 survey*.csv*
+
+# Exports: `pnpm pdf` and `pnpm export`.
+survey2026.pdf
+slides-export.pdf

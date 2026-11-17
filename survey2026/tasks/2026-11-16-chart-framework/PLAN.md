@@ -320,3 +320,9 @@ The user decided these on 2026-11-16:
   `4ea59e4970420bdc44cb26b0ae675240e5dc410c138989af3ec4cb37314cee24`.
 - 2026-11-17: `survey.csv` was updated again (53 respondents), SHA-256
   `52a3dad4ffe980fe7e5f91dcfa943a7e4aa4c58980b064f4d18300bfc0302418`.
+- 2026-11-17: after a review, `pnpm validate` also runs Prettier, `vue-tsc`
+  on the components and typescript-eslint's strict type-checked rules. Both
+  tools need the TypeScript 6 API, so `typescript` is an alias of
+  `@typescript/typescript6`, and `@typescript/native` (TypeScript 7) gives
+  `tsc`. The fonts are bundled (`@fontsource/pt-serif`), so the deck makes
+  no outside request; `pnpm browsers` passes in all three engines.

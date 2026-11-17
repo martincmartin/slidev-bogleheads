@@ -93,3 +93,15 @@ same two colours work, because the wedges are large and touch each other.
 The two colours differ by 1.7:1 in luminance. Decide with the theme and the
 colours, when the talk is more complete: a 12 px dot needs a larger step
 than a wedge, or a second cue (an outline, a shape).
+
+- 2026-11-17: a review found two errors in the arithmetic, copied from the
+  STEM talks' doc. The ceiling of a design is $(1.05 + F) / (0.05 + F)$, not
+  $1.05 / (0.05 + F)$: 6.0:1 at $F = 0.15$, 3.9:1 at $F = 0.3$, and 3:1 is
+  reachable up to $F = 0.45$. The text floor at $F = 0.15$ is 9.0:1 on white,
+  not 9.2:1 (option 1 above). `docs/venue.md` is corrected.
+- 2026-11-17: the title slide had no background image: seriph's `cover`
+  layout loads an Unsplash Source URL, a service that now answers 503. So
+  the slide was the layout's dark overlay on white, with white text at about
+  3:1. The headmatter now sets `background: ""`, so the title slide is the
+  normal ink on the normal surface. The fonts now come from
+  `@fontsource/pt-serif`, not from Google.

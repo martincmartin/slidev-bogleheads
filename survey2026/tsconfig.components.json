@@ -1,0 +1,12 @@
+{
+  // The .vue components, for vue-tsc. Vite bundles them, so they resolve
+  // imports as a bundler does, not as Node does (tsconfig.json).
+  "extends": "./tsconfig.json",
+  "compilerOptions": {
+    "module": "esnext",
+    "moduleResolution": "bundler",
+    "types": [],
+    "paths": { "@slidev/client": ["./types/slidev-client.d.ts"] }
+  },
+  "include": ["components/**/*.vue", "types/**/*.d.ts"]
+}

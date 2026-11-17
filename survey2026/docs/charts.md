@@ -22,7 +22,8 @@ change a chart, a chart component or a chart token. Tasks:
   When the deck gets a theme, set the variables from it.
 - An entity keeps its colour in every chart. Each approach has its colour on
   the `Approach` object (`lib/survey.ts`), and the colour of text on it
-  (`textColor`): of the ink and white, the one with the higher contrast.
+  (`textColor`): of white and a near-black, the one with the higher contrast.
+  The near-black is the ink in light mode and the surface in dark mode.
 - A component takes its data as props (the types are in `lib/charts.ts`). A
   slide makes the props with a function in `lib/slides.ts`. A number that the
   user tunes for one slide (for example `top`, the number of talks) is in that
@@ -37,8 +38,9 @@ change a chart, a chart component or a chart token. Tasks:
 ## The components
 
 - `ChartLabel.vue`: a label in two parts, split by `splitLabel`
-  (`lib/labels.ts`): the text before the first ` — ` (or else the first `: `)
-  is a bold heading, and the rest is the description. The full text shows.
+  (`lib/labels.ts`): the text before the first `" — "` (or else the first
+  `": "`) is a bold heading, and the rest is the description. The full text
+  shows.
 - `PieChart.vue`: a pie with the first wedge at 12 o'clock, clockwise. All
   wedges show at once. Each item's label and percentage have a `v-click`, so
   each click shows one more, in the order of the items. The percentage is in

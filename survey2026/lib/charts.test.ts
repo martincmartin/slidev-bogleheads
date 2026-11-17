@@ -44,7 +44,7 @@ test('stackLabels moves labels apart as little as it can, and keeps them in boun
   assert.deepEqual(stackLabels([-20], 50, 350), [0])
 })
 
-test('layoutPie starts the first wedge at 12 o\'clock and goes clockwise', () => {
+test("layoutPie starts the first wedge at 12 o'clock and goes clockwise", () => {
   const [first] = layoutPie([1, 3], GEOMETRY)
   // Centre (400, 200), radius 100: from 12 o'clock (400, 100) to 3 o'clock (500, 200).
   assert.equal(first?.path, 'M 400.00 200.00 L 400.00 100.00 A 100 100 0 0 1 500.00 200.00 Z')
@@ -70,7 +70,10 @@ test('layoutPie puts a value inside its wedge if the value box fits, else outsid
   assert.ok(thin)
   const reach = Math.hypot(20, 20) / 2
   assert.equal(thin.value.inside, false)
-  assert.equal(Math.round(Math.hypot(thin.value.center.x - 400, thin.value.center.y - 200)), Math.round(100 + 6 + reach))
+  assert.equal(
+    Math.round(Math.hypot(thin.value.center.x - 400, thin.value.center.y - 200)),
+    Math.round(100 + 6 + reach),
+  )
   // The leader starts outside the value box, on the line from the value to the label.
   const { leaderStart, leaderEnd, value } = thin
   const along = { x: leaderStart.x - value.center.x, y: leaderStart.y - value.center.y }

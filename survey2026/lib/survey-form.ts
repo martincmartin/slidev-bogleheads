@@ -14,7 +14,8 @@ export interface Choice {
   readonly positive: boolean
 }
 
-export const PRESENTING_QUESTION = 'Would you be interested in presenting on or leading a discussion about a financial topic?'
+export const PRESENTING_QUESTION =
+  'Would you be interested in presenting on or leading a discussion about a financial topic?'
 
 /** The answers to PRESENTING_QUESTION, in the form's order. */
 export const PRESENTING_ANSWERS: readonly Choice[] = [
@@ -23,7 +24,8 @@ export const PRESENTING_ANSWERS: readonly Choice[] = [
   { answer: 'No', shortName: 'no', positive: false },
 ]
 
-export const PLANNING_QUESTION = "Would you be willing to help plan Boston Bogleheads' quarterly financial education programs?"
+export const PLANNING_QUESTION =
+  "Would you be willing to help plan Boston Bogleheads' quarterly financial education programs?"
 
 /** The answers to PLANNING_QUESTION, in the form's order. */
 export const PLANNING_ANSWERS: readonly Choice[] = [
@@ -34,7 +36,8 @@ export const PLANNING_ANSWERS: readonly Choice[] = [
 ]
 
 /** A multi-select question: a respondent can tick several options, and write in another. */
-export const FORMAT_QUESTION = 'Format: How would you prefer our meetings to be structured?\nSelect all you prefer, you can select more than one.'
+export const FORMAT_QUESTION =
+  'Format: How would you prefer our meetings to be structured?\nSelect all you prefer, you can select more than one.'
 
 export interface FormatOption {
   /** The option text, as in the CSV. */
@@ -43,9 +46,12 @@ export interface FormatOption {
   readonly discussion: boolean
 }
 
+/** The talk with Q&A: the format that the slides call "the talk". */
+export const TALK_FORMAT: FormatOption = { answer: '60 to 90-minute presentation + 15-minute Q&A', discussion: false }
+
 /** The options of FORMAT_QUESTION, in the form's order. */
 export const FORMAT_OPTIONS: readonly FormatOption[] = [
-  { answer: '60 to 90-minute presentation + 15-minute Q&A', discussion: false },
+  TALK_FORMAT,
   { answer: 'Panel discussion with multiple speakers', discussion: false },
   { answer: 'Group discussion of personal situations or topics submitted anonymously', discussion: true },
   { answer: 'Informal member discussion / Open roundtable', discussion: true },

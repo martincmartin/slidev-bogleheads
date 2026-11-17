@@ -7,7 +7,6 @@
 import { createReadStream } from 'node:fs'
 import { mkdir, stat } from 'node:fs/promises'
 import { createServer, type Server } from 'node:http'
-import type { AddressInfo } from 'node:net'
 import { extname, join, normalize } from 'node:path'
 import { fileURLToPath } from 'node:url'
 import { parseArgs } from 'node:util'
@@ -15,8 +14,9 @@ import { chromium, firefox, webkit, type BrowserType, type Page } from 'playwrig
 
 const DIST = fileURLToPath(new URL('../dist/', import.meta.url))
 const ENGINES: readonly BrowserType[] = [chromium, firefox, webkit]
-// The Slidev canvas, at 2 device pixels for each CSS px.
-const VIEWPORT = { width: 980, height: 552 }
+// The Slidev canvas at the deck's aspect ratio, 16:10 (980 × 612.5, see
+// docs/venue.md), at 2 device pixels for each CSS px.
+const VIEWPORT = { width: 980, height: 613 }
 // Longer than a slide transition.
 const SETTLE_MS = 800
 // A deck with more steps than this does not stop: an error.
@@ -25,7 +25,10 @@ const MAX_STEPS = 500
 // Page errors that come from the headless browser, not from the deck: Slidev
 // asks for a screen wake lock in play mode, and headless Chromium and WebKit
 // deny it.
-const HEADLESS_ERRORS: readonly RegExp[] = [/^Wake Lock permission request denied$/, /^NotAllowedError: Permission was denied/]
+const HEADLESS_ERRORS: readonly RegExp[] = [
+  /^Wake Lock permission request denied$/,
+  /^NotAllowedError: Permission was denied/,
+]
 
 const CONTENT_TYPES: Readonly<Record<string, string>> = {
   '.html': 'text/html',
@@ -34,6 +37,7 @@ const CONTENT_TYPES: Readonly<Record<string, string>> = {
   '.svg': 'image/svg+xml',
   '.png': 'image/png',
   '.woff2': 'font/woff2',
+  '.woff': 'font/woff',
   '.json': 'application/json',
 }
 
@@ -63,7 +67,11 @@ function serve(root: string): Promise<Server> {
       },
     )
   })
-  return new Promise((resolve) => server.listen(0, '127.0.0.1', () => resolve(server)))
+  return new Promise((resolve) => {
+    server.listen(0, '127.0.0.1', () => {
+      resolve(server)
+    })
+  })
 }
 
 /** The slide and click in the page's URL, for example "2-3" for /2?clicks=3. */
@@ -109,9 +117,13 @@ async function stepThrough(engine: BrowserType, origin: string, outputDir: strin
 }
 
 async function main(): Promise<number> {
-  const { positionals } = parseArgs({ allowPositionals: true })
-  const [outputDir] = positionals
-  if (outputDir === undefined || positionals.length !== 1) {
+  let outputDir: string
+  try {
+    const { positionals } = parseArgs({ allowPositionals: true })
+    const [path] = positionals
+    if (path === undefined || positionals.length !== 1) throw new Error('bad arguments')
+    outputDir = path
+  } catch {
     console.error('usage: node scripts/browsers.ts <output-dir>')
     return 2
   }
@@ -119,7 +131,9 @@ async function main(): Promise<number> {
   const server = await serve(DIST)
   let failed = false
   try {
-    const origin = `http://127.0.0.1:${String((server.address() as AddressInfo).port)}`
+    const address = server.address()
+    if (address === null || typeof address === 'string') throw new Error('the server has no TCP port')
+    const origin = `http://127.0.0.1:${String(address.port)}`
     for (const engine of ENGINES) {
       try {
         const result = await stepThrough(engine, origin, outputDir)

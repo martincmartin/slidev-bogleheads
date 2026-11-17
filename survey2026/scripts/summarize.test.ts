@@ -16,7 +16,18 @@ import {
 } from '../lib/survey-form.ts'
 import { formatSummary, parseFormat, summarize, type Row } from './summarize.ts'
 
-const COLUMNS = ['Timestamp', APPROACH_QUESTION, ...TALKS.map((talk) => interestColumn(talk.topic)), OTHER_TOPICS_QUESTION, STRUGGLE_QUESTION, FORMAT_QUESTION, PRESENTING_QUESTION, PLANNING_QUESTION, COMMENTS_QUESTION, 'Name']
+const COLUMNS = [
+  'Timestamp',
+  APPROACH_QUESTION,
+  ...TALKS.map((talk) => interestColumn(talk.topic)),
+  OTHER_TOPICS_QUESTION,
+  STRUGGLE_QUESTION,
+  FORMAT_QUESTION,
+  PRESENTING_QUESTION,
+  PLANNING_QUESTION,
+  COMMENTS_QUESTION,
+  'Name',
+]
 const FIRST_TALK = TALKS[0]?.topic ?? ''
 
 function row(approachIndex: number, firstTalkAnswer: string): Row {
@@ -51,16 +62,30 @@ test('summarize holds no answer text from a respondent', () => {
 })
 
 test('summarize counts the answers to the other-topics question, not blank ones', () => {
-  const rows = [row(0, ''), { ...row(0, ''), [OTHER_TOPICS_QUESTION]: 'Wills' }, { ...row(0, ''), [OTHER_TOPICS_QUESTION]: '  ' }]
+  const rows = [
+    row(0, ''),
+    { ...row(0, ''), [OTHER_TOPICS_QUESTION]: 'Wills' },
+    { ...row(0, ''), [OTHER_TOPICS_QUESTION]: '  ' },
+  ]
   assert.equal(summarize(rows, COLUMNS).otherTopicsAnswered, 1)
 })
 
 test('summarize rejects a CSV without the other-topics column', () => {
-  assert.throws(() => summarize([], COLUMNS.filter((column) => column !== OTHER_TOPICS_QUESTION)), /no column/)
+  assert.throws(
+    () =>
+      summarize(
+        [],
+        COLUMNS.filter((column) => column !== OTHER_TOPICS_QUESTION),
+      ),
+    /no column/,
+  )
 })
 
 test('summarize rejects an unknown approach answer', () => {
-  assert.throws(() => summarize([{ ...row(0, ''), [APPROACH_QUESTION]: 'Expert' }], COLUMNS), /Response 1: unknown approach/)
+  assert.throws(
+    () => summarize([{ ...row(0, ''), [APPROACH_QUESTION]: 'Expert' }], COLUMNS),
+    /Response 1: unknown approach/,
+  )
 })
 
 test('summarize rejects an unknown interest answer', () => {
@@ -72,7 +97,14 @@ test('summarize rejects a talk column that the form does not declare', () => {
 })
 
 test('summarize rejects a declared talk that has no column', () => {
-  assert.throws(() => summarize([], COLUMNS.filter((column) => column !== interestColumn(FIRST_TALK))), /Not in the CSV: \[".+"\]/)
+  assert.throws(
+    () =>
+      summarize(
+        [],
+        COLUMNS.filter((column) => column !== interestColumn(FIRST_TALK)),
+      ),
+    /Not in the CSV: \[".+"\]/,
+  )
 })
 
 test('formatSummary puts each array of numbers on one line', () => {
@@ -92,7 +124,10 @@ test('parseFormat finds each ticked option by its text, and a write-in with comm
 test('summarize counts each set of format options, and the write-ins', () => {
   const first = FORMAT_OPTIONS[0]?.answer ?? ''
   const withFormat = (format: string): Row => ({ ...row(0, ''), [FORMAT_QUESTION]: format })
-  const summary = summarize([withFormat(first), withFormat(`${first}, Shorter talks`), withFormat(''), withFormat('Video')], COLUMNS)
+  const summary = summarize(
+    [withFormat(first), withFormat(`${first}, Shorter talks`), withFormat(''), withFormat('Video')],
+    COLUMNS,
+  )
   assert.deepEqual(summary.formatChoices, [
     { options: [], count: 1 },
     { options: [0], count: 2 },

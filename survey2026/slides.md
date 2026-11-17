@@ -3,6 +3,18 @@ theme: seriph
 title: Boston Bogleheads 2026 Survey Results
 # The venue's projector is 1920 × 1200: see docs/venue.md.
 aspectRatio: 16/10
+# Offline: PT Serif comes from @fontsource/pt-serif (styles/index.css), not
+# from Google. The deck has no monospaced text; Courier New is on macOS and
+# Windows.
+fonts:
+  sans: PT Serif
+  serif: PT Serif
+  mono: Courier New
+  provider: none
+favicon: "data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Crect width='16' height='16' rx='3' fill='%231c5cab'/%3E%3C/svg%3E"
+# The cover layout's default background is an Unsplash Source URL, a
+# service that no longer exists. An empty background gives the normal slide.
+background: ''
 ---
 
 # Keep the Talk, Add the Conversation
@@ -137,7 +149,7 @@ These are the six most wanted talks overall, and Boglehead Basics. Each dot is t
 
 [click] Advanced, 11 people, agree on the top three. They rate withdrawal rates and AI a bit lower.
 
-[click] So the three larger groups, almost 90% of us, want much the same talks. Only five people asked for the most foundational level, too few to say much about their order. But they do differ from the advanced members, most of all on the Boglehead basics and withdrawal rates.
+[click] So the three larger groups, nine in ten of us, want much the same talks. Only five people asked for the most foundational level, too few to say much about their order. But they do differ from the advanced members, most of all on the Boglehead basics and withdrawal rates.
 
 If asked about Medicare: its dots rise with the level, but a pattern that strong comes about one time in six by chance.
 -->
@@ -225,12 +237,13 @@ Nine in ten of us want the talk with a Q&A. That stays the core of the meeting.
 import { survey } from './lib/survey-data.ts'
 import { STRUGGLES } from './lib/free-text.ts'
 import { formatShare } from './lib/charts.ts'
-import { featuredTalks, formatAnswered, formatDiscussionShare, formatItems, respondentCount } from './lib/slides.ts'
+import { featuredTalks, formatAnswered, formatDiscussionShare, formatOptionCount, respondentCount } from './lib/slides.ts'
+import { TALK_FORMAT } from './lib/survey-form.ts'
 </script>
 
 <ol class="heard">
   <li v-click>Three of the four levels want the same talks, with {{ featuredTalks(survey, 2, 0).map((talk) => talk.shortName).join(' and ') }} at the top.</li>
-  <li v-click>Keep the talk ({{ formatShare(formatItems(survey)[0]?.value ?? 0, formatAnswered(survey)) }}), and add time to talk with each other ({{ formatDiscussionShare(survey) }}).</li>
+  <li v-click>Keep the talk ({{ formatShare(formatOptionCount(survey, TALK_FORMAT), formatAnswered(survey)) }}), and add time to talk with each other ({{ formatDiscussionShare(survey) }}).</li>
   <li v-click>{{ STRUGGLES.offering }} of {{ respondentCount(survey) }} offered a question or a talk. We're our own best resource.</li>
   <li v-click>Keep posting slides and notes. For those who can't come, and for later.</li>
 </ol>

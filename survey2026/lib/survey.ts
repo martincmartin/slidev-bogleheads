@@ -66,15 +66,33 @@ export interface FormatChoice {
 export function loadSurvey(summary: Summary): Survey {
   const mismatch = (what: string): Error =>
     new Error(`data/summary.json does not match lib/survey-form.ts (${what}). Run pnpm summarize.`)
-  if (!sameStrings(summary.approaches.map((approach) => approach.answer), APPROACH_ANSWERS)) {
+  if (
+    !sameStrings(
+      summary.approaches.map((approach) => approach.answer),
+      APPROACH_ANSWERS,
+    )
+  ) {
     throw mismatch('approaches')
   }
-  if (!sameStrings(summary.interestLevels, INTEREST_LEVELS.map((level) => level.answer))) {
+  if (
+    !sameStrings(
+      summary.interestLevels,
+      INTEREST_LEVELS.map((level) => level.answer),
+    )
+  ) {
     throw mismatch('interest levels')
   }
-  if (!sameStrings(summary.talks.map((talk) => talk.topic), TALKS.map((talk) => talk.topic))) {
+  if (
+    !sameStrings(
+      summary.talks.map((talk) => talk.topic),
+      TALKS.map((talk) => talk.topic),
+    )
+  ) {
     throw mismatch('talks')
   }
+  const rowsMatch = (rows: readonly (readonly number[])[]): boolean =>
+    rows.length === APPROACH_ANSWERS.length && rows.every((row) => row.length === INTEREST_LEVELS.length)
+  if (!summary.talks.every((talk) => rowsMatch(talk.levelCounts))) throw mismatch('level counts')
   const approaches = summary.approaches.map((approach, index) => ({
     answer: approach.answer,
     count: approach.count,
@@ -145,7 +163,11 @@ export interface RankedTalk {
  * All the talks, ranked by their mean score over `group`, best first. A tie
  * goes to the higher score over `everyone`, then to the form's order.
  */
-export function rankTalks(talks: readonly Talk[], group: readonly Approach[], everyone: readonly Approach[]): RankedTalk[] {
+export function rankTalks(
+  talks: readonly Talk[],
+  group: readonly Approach[],
+  everyone: readonly Approach[],
+): RankedTalk[] {
   return talks
     .map((talk, formIndex) => ({
       talk,

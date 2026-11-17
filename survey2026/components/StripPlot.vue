@@ -4,7 +4,7 @@
 // highlighted items have their colour in every row, and a legend above names
 // them. A ruler below marks the scale. See docs/charts.md.
 import { computed } from 'vue'
-import { swarmLevels, type StripHighlight, type StripRow, type Tick } from '../lib/charts.ts'
+import { CONTENT_WIDTH, swarmLevels, type StripHighlight, type StripRow, type Tick } from '../lib/charts.ts'
 import { peopleText } from '../lib/labels.ts'
 import ChartRuler from './ChartRuler.vue'
 
@@ -20,7 +20,7 @@ const props = defineProps<{
 // less room on the right for the right half of the last tick label.
 const LABEL_WIDTH = 210
 const COLUMN_GAP = 24
-const PLOT_WIDTH = 868 - LABEL_WIDTH - COLUMN_GAP - 32
+const PLOT_WIDTH = CONTENT_WIDTH - LABEL_WIDTH - COLUMN_GAP - 32
 // The distance between the centres of two dots in a swarm.
 const DIAMETER = 10
 
@@ -45,7 +45,13 @@ const rowHeight = computed(() => {
 </script>
 
 <template>
-  <div class="strip-plot" :style="{ gridTemplateColumns: `${String(LABEL_WIDTH)}px ${String(PLOT_WIDTH)}px` }">
+  <div
+    class="strip-plot"
+    :style="{
+      gridTemplateColumns: `${String(LABEL_WIDTH)}px ${String(PLOT_WIDTH)}px`,
+      columnGap: `${String(COLUMN_GAP)}px`,
+    }"
+  >
     <div class="strip-legend">
       <div v-for="highlight in highlights" :key="highlight.label" class="strip-legend-item">
         <span class="strip-dot strip-swatch" :style="{ background: highlight.color }" />
@@ -57,7 +63,12 @@ const rowHeight = computed(() => {
       </div>
     </div>
     <div class="strip-grid" :style="{ gridRow: `2 / span ${rows.length}` }">
-      <div v-for="tick in ticks" :key="tick.value" class="strip-grid-line" :style="{ left: `${String(x(tick.value))}px` }" />
+      <div
+        v-for="tick in ticks"
+        :key="tick.value"
+        class="strip-grid-line"
+        :style="{ left: `${String(x(tick.value))}px` }"
+      />
     </div>
     <!-- Each row has an explicit grid row: the grid lines share its cells. -->
     <template v-for="({ row, dots }, rowIndex) in laidOut" :key="row.label">
@@ -86,7 +97,6 @@ const rowHeight = computed(() => {
 <style scoped>
 .strip-plot {
   display: grid;
-  column-gap: 24px;
   row-gap: 0.6rem;
   align-items: center;
 }

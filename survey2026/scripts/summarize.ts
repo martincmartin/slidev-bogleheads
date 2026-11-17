@@ -164,7 +164,16 @@ function countLevels(rows: readonly Row[], approachIndexes: readonly number[], c
 /** The JSON text, with each array of numbers on one line. */
 export function formatSummary(summary: Summary): string {
   const text = JSON.stringify(summary, null, 2)
-  return text.replace(/\[([\d\s,]+)\]/g, (_match, numbers: string) => `[${numbers.trim().split(/\s*,\s*/).join(', ')}]`) + '\n'
+  return (
+    text.replace(
+      /\[([\d\s,]+)\]/g,
+      (_match, numbers: string) =>
+        `[${numbers
+          .trim()
+          .split(/\s*,\s*/)
+          .join(', ')}]`,
+    ) + '\n'
+  )
 }
 
 function readIfPresent(path: string): string | undefined {

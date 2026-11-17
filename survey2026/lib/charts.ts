@@ -1,6 +1,9 @@
 // The inputs of the chart components, and the layout computations that they
 // use. See docs/charts.md.
 
+/** In CSS px of the Slidev canvas: the content width of a default layout. */
+export const CONTENT_WIDTH = 868
+
 /** One wedge of a PieChart. */
 export interface PieItem {
   readonly label: string
@@ -169,9 +172,7 @@ export function layoutPie(values: readonly number[], geometry: PieGeometry): Pie
       labelTop,
       // From the rim, or from the edge of a value outside the rim, towards the label.
       leaderStart:
-        inner === undefined
-          ? boxExit(outer, leaderEnd, valueBox)
-          : at(wedge.middle, geometry.radius + LEADER_OFFSET),
+        inner === undefined ? boxExit(outer, leaderEnd, valueBox) : at(wedge.middle, geometry.radius + LEADER_OFFSET),
       leaderEnd,
       value: inner === undefined ? { center: outer, inside: false } : { center: inner, inside: true },
     }
@@ -300,7 +301,12 @@ export function swarmLevels(xs: readonly number[], diameter: number): number[] {
   return levels
 }
 
-function clash(dot: { readonly x: number; readonly level: number }, x: number, level: number, diameter: number): boolean {
+function clash(
+  dot: { readonly x: number; readonly level: number },
+  x: number,
+  level: number,
+  diameter: number,
+): boolean {
   return Math.hypot(x - dot.x, (level - dot.level) * diameter) < diameter - 1e-9
 }
 

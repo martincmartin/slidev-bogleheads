@@ -25,8 +25,23 @@ HTML build, for example on GitHub Pages.
 
 - The package manager is pnpm.
 - `pnpm validate`: the check to run before a commit. It checks that
-  `data/summary.json` is up to date (if `survey.csv` is there), type-checks,
-  runs the tests and builds the deck.
+  `data/summary.json` is up to date (if `survey.csv` is there), checks the
+  format (Prettier), type-checks, lints, runs the tests and builds the deck.
+  Nothing type-checks the scripts in `slides.md`: Vite removes their types.
+- `pnpm format`: formats the files with Prettier (`.prettierrc.json`), and
+  `slides.md` with `prettier-plugin-slidev`. `tasks/` is not formatted: its
+  records do not change.
+- `pnpm typecheck`: `tsc` (TypeScript 7) for `lib/`, `scripts/` and
+  `vite.config.ts`, and `vue-tsc` for `components/`
+  (`tsconfig.components.json`).
+- `pnpm lint`: typescript-eslint's strict and stylistic type-checked rules
+  (`eslint.config.js`), with no warnings allowed.
+- The package `typescript` is an alias of `@typescript/typescript6`, and
+  `@typescript/native` is TypeScript 7, which gives `tsc`. This is not an
+  oversight: `vue-tsc` and typescript-eslint need the JavaScript API of
+  TypeScript 6, which TypeScript 7 does not have. `types/slidev-client.d.ts`
+  declares the part of `@slidev/client` that the components use, because
+  its TypeScript source fails this project's strict options.
 - `pnpm summarize`: writes `data/summary.json` from `survey.csv`.
 - `pnpm export`: a PDF with one page for each click, to check each click.
 - `pnpm pdf`: the handout, `survey2026.pdf`: one page for each slide, at its
@@ -37,6 +52,8 @@ HTML build, for example on GitHub Pages.
   different talks, or the same talks. Aggregates only.
 - `pnpm browsers <dir>`: after `pnpm build`, saves each click in Chromium,
   Firefox and WebKit, offline, and lists page errors and outside requests.
+  `pnpm install` installs Chromium only. Install the other two once with
+  `pnpm exec playwright install firefox webkit`.
 
 ## Shell
 
