@@ -51,7 +51,9 @@ change a chart, a chart component or a chart token. Tasks:
 - `BarChart.vue`: horizontal bars, one row for each item, with the label on
   the left. `max` sets the value at full width (for example the top of a
   score scale); the default is the largest value. `valueFormat` sets the text
-  after each bar: the value, its percentage of the sum, or none. For a value
+  after each bar: the value, its percentage of `total`, or none. `total`
+  defaults to the sum of the values; for a question where one person can
+  tick several answers, give the number of people. For a value
   that has no meaning as a number (a mean score), show no value and give
   `ticks`: a ruler under the bars, with a label centred on each tick. The
   slot `ruler-label` fills the cell to its left. `revealOrder` shows each

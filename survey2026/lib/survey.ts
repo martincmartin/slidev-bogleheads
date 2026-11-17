@@ -2,7 +2,7 @@
 // and lib/survey-form.ts, and the scores that rank the talks.
 
 import type { Summary } from './summary.ts'
-import { APPROACH_ANSWERS, INTEREST_LEVELS, TALKS } from './survey-form.ts'
+import { APPROACH_ANSWERS, FORMAT_OPTIONS, INTEREST_LEVELS, TALKS, type FormatOption } from './survey-form.ts'
 
 export interface Approach {
   /** The full answer text. */
@@ -29,6 +29,17 @@ export interface Survey {
   readonly talks: readonly Talk[]
   /** The number of respondents who answered OTHER_TOPICS_QUESTION. */
   readonly otherTopicsAnswered: number
+  /** The number of respondents who answered STRUGGLE_QUESTION. */
+  readonly struggleAnswered: number
+  /** For each set of format options, the number of respondents who ticked exactly that set. */
+  readonly formatChoices: readonly FormatChoice[]
+  /** The number of respondents who wrote in a format of their own. */
+  readonly formatWriteIns: number
+}
+
+export interface FormatChoice {
+  readonly options: readonly FormatOption[]
+  readonly count: number
 }
 
 /** Makes the objects. Throws if the summary does not match the form: run pnpm summarize. */
@@ -58,7 +69,22 @@ export function loadSurvey(summary: Summary): Survey {
       levelCounts: new Map(approaches.map((approach, approachIndex) => [approach, levelCounts[approachIndex] ?? []])),
     }
   })
-  return { approaches, talks, otherTopicsAnswered: summary.otherTopicsAnswered }
+  const formatChoices = summary.formatChoices.map((choice) => ({
+    options: choice.options.map((index) => {
+      const option = FORMAT_OPTIONS[index]
+      if (option === undefined) throw mismatch('format options')
+      return option
+    }),
+    count: choice.count,
+  }))
+  return {
+    approaches,
+    talks,
+    otherTopicsAnswered: summary.otherTopicsAnswered,
+    struggleAnswered: summary.struggleAnswered,
+    formatChoices,
+    formatWriteIns: summary.formatWriteIns,
+  }
 }
 
 function sameStrings(left: readonly string[], right: readonly string[]): boolean {

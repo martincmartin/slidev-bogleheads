@@ -28,4 +28,19 @@ export interface Summary {
   readonly talks: readonly TalkSummary[]
   /** The number of respondents who answered OTHER_TOPICS_QUESTION. */
   readonly otherTopicsAnswered: number
+  /** The number of respondents who answered STRUGGLE_QUESTION. */
+  readonly struggleAnswered: number
+  /**
+   * For each set of FORMAT_OPTIONS that respondents ticked, the number who
+   * ticked exactly that set. A set is the indexes of its options, in order;
+   * an empty set is a write-in only. No answer is not counted.
+   */
+  readonly formatChoices: readonly FormatChoiceSummary[]
+  /** The number of respondents who wrote in a format of their own. */
+  readonly formatWriteIns: number
+}
+
+export interface FormatChoiceSummary {
+  readonly options: readonly number[]
+  readonly count: number
 }

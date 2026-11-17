@@ -6,12 +6,15 @@ import { dirname, join } from 'node:path'
 import { fileURLToPath } from 'node:url'
 import { parseArgs } from 'node:util'
 import { csvParse } from 'd3-dsv'
-import type { Summary } from '../lib/summary.ts'
+import type { FormatChoiceSummary, Summary } from '../lib/summary.ts'
 import {
   APPROACH_ANSWERS,
   APPROACH_QUESTION,
+  FORMAT_OPTIONS,
+  FORMAT_QUESTION,
   INTEREST_LEVELS,
   OTHER_TOPICS_QUESTION,
+  STRUGGLE_QUESTION,
   TALKS,
   interestColumn,
   topicOfColumn,
@@ -31,9 +34,16 @@ export type Row = Readonly<Record<string, string | undefined>>
 /** Counts the answers that the charts use. Throws if the CSV does not match the form. */
 export function summarize(rows: readonly Row[], columns: readonly string[]): Summary {
   checkInterestColumns(columns)
-  if (!columns.includes(OTHER_TOPICS_QUESTION)) {
-    throw new Error(`The CSV has no column ${JSON.stringify(OTHER_TOPICS_QUESTION)} (OTHER_TOPICS_QUESTION in lib/survey-form.ts).`)
+  for (const [question, name] of [
+    [OTHER_TOPICS_QUESTION, 'OTHER_TOPICS_QUESTION'],
+    [STRUGGLE_QUESTION, 'STRUGGLE_QUESTION'],
+    [FORMAT_QUESTION, 'FORMAT_QUESTION'],
+  ] as const) {
+    if (!columns.includes(question)) {
+      throw new Error(`The CSV has no column ${JSON.stringify(question)} (${name} in lib/survey-form.ts).`)
+    }
   }
+  const formats = rows.map((row) => parseFormat(row[FORMAT_QUESTION] ?? '')).filter((format) => format !== undefined)
   const approachIndexes = rows.map((row, rowIndex) => approachIndexOf(row, rowIndex))
   return {
     approaches: APPROACH_ANSWERS.map((answer, approachIndex) => ({
@@ -45,8 +55,46 @@ export function summarize(rows: readonly Row[], columns: readonly string[]): Sum
       topic: talk.topic,
       levelCounts: countLevels(rows, approachIndexes, interestColumn(talk.topic)),
     })),
-    otherTopicsAnswered: rows.filter((row) => (row[OTHER_TOPICS_QUESTION] ?? '').trim() !== '').length,
+    otherTopicsAnswered: answeredCount(rows, OTHER_TOPICS_QUESTION),
+    struggleAnswered: answeredCount(rows, STRUGGLE_QUESTION),
+    formatChoices: countChoices(formats.map((format) => format.options)),
+    formatWriteIns: formats.filter((format) => format.writeIn).length,
   }
+}
+
+/** The number of rows with an answer to `question` that is not blank. */
+function answeredCount(rows: readonly Row[], question: string): number {
+  return rows.filter((row) => (row[question] ?? '').trim() !== '').length
+}
+
+/**
+ * The options that one answer to FORMAT_QUESTION ticks, by index, and whether
+ * it also has text of its own. A write-in can hold commas, so the answer is
+ * not split: each option is found by its text. Undefined if not answered.
+ */
+export function parseFormat(answer: string): { readonly options: number[]; readonly writeIn: boolean } | undefined {
+  if (answer.trim() === '') return undefined
+  let rest = answer
+  const options: number[] = []
+  FORMAT_OPTIONS.forEach((option, index) => {
+    if (rest.includes(option.answer)) {
+      options.push(index)
+      rest = rest.replace(option.answer, '')
+    }
+  })
+  return { options, writeIn: rest.replace(/[\s,]/g, '') !== '' }
+}
+
+/** The number of answers with each set of options. The sets are sorted, so that the file does not depend on the order of the rows. */
+function countChoices(sets: readonly (readonly number[])[]): FormatChoiceSummary[] {
+  const counts = new Map<string, { options: readonly number[]; count: number }>()
+  for (const options of sets) {
+    const key = options.join(',')
+    const entry = counts.get(key) ?? { options, count: 0 }
+    entry.count += 1
+    counts.set(key, entry)
+  }
+  return [...counts.entries()].sort(([left], [right]) => left.localeCompare(right)).map(([, entry]) => entry)
 }
 
 /** Each interest column must be a talk of the form, and each talk must have its column. */

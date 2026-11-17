@@ -65,3 +65,10 @@ the slide: it asks a different question.
 - 2026-11-17: the user asked to remove "Not one of the talks on the form"
   from the slide. The grouping no longer marks new topics. The speaker
   notes still say that estate planning is not one of the talks.
+- 2026-11-17: `lib/other-topics.ts` and its test are now
+  `lib/free-text.ts` and `lib/free-text.test.ts`, which also hold the
+  summary of the format write-ins (`tasks/2026-11-17-meeting-format/`).
+- 2026-11-17: estate planning also comes up in 2 answers to the
+  struggling-with question. Across both questions it is 6 different people
+  (one named it in both). The topics slide's speaker notes say so; the
+  slide still shows the 5 of this question only.

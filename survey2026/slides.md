@@ -144,7 +144,7 @@ If asked about Medicare: its dots rise with the level, but a pattern that strong
 
 <script setup lang="ts">
 import { survey } from './lib/survey-data.ts'
-import { OTHER_TOPICS } from './lib/other-topics.ts'
+import { OTHER_TOPICS } from './lib/free-text.ts'
 import { otherTopicItems, respondentCount } from './lib/slides.ts'
 </script>
 
@@ -163,7 +163,55 @@ Number of people who named each theme. {{ survey.otherTopicsAnswered }} of the {
 </style>
 
 <!--
-16 people wrote in other topics. One theme stands out: estate planning, from five people. Wills, trusts and passing on wealth are not one of the talks on the form, so estate planning is a candidate for a future talk.
+16 people wrote in other topics. One theme stands out: estate planning, from five people. Wills, trusts and passing on wealth are not one of the talks on the form, so estate planning is a candidate for a future talk. It came up again among the questions people are struggling with: 6 people in all.
+-->
+
+---
+
+# Meeting Format
+
+<script setup lang="ts">
+import { survey } from './lib/survey-data.ts'
+import { FORMAT_WRITE_INS, STRUGGLES } from './lib/free-text.ts'
+import { peopleText } from './lib/labels.ts'
+import { formatAnswered, formatDiscussionShare, formatItems } from './lib/slides.ts'
+</script>
+
+Share of the {{ formatAnswered(survey) }} people who answered. Each could choose more than one.
+
+<BarChart :items="formatItems(survey)" value-format="share" :total="formatAnswered(survey)" />
+
+<p v-click class="format-note">{{ formatDiscussionShare(survey) }} chose a format where members talk with each other.</p>
+<div v-click class="format-note">
+  <div>Write-ins ({{ peopleText(FORMAT_WRITE_INS.count) }}):</div>
+  <ul class="format-ideas">
+    <li v-for="idea in FORMAT_WRITE_INS.ideas" :key="idea">{{ idea }}</li>
+  </ul>
+</div>
+<p v-click class="format-note">{{ peopleText(STRUGGLES.questions) }} offered a question of their own for the group to discuss.</p>
+
+<style>
+.format-note {
+  margin: 0.8rem 0 0;
+  font-size: var(--chart-heading-size);
+  color: var(--chart-ink);
+}
+.format-ideas {
+  margin: 0.1rem 0 0;
+  padding-left: 1.5rem;
+  list-style: disc;
+  line-height: 1.3;
+}
+</style>
+
+<!--
+Nine in ten of us want the talk with a Q&A. That stays the core of the meeting.
+
+[click] But six in ten also want time where members talk with each other: a group discussion of our own situations, or an open roundtable.
+
+[click] And the write-ins point the same way. Two of them ask for 30 minutes of Q&A or discussion, not 15: after a 45-minute talk, or after a 1-hour video or talk. The third asks for discussions built on scenarios. So one idea: a talk of 45 to 60 minutes, then 30 minutes of discussion.
+
+[click] About one in five of us offered a question of their own to share with the group, and most of them also chose the group discussion. That is enough for an anonymous discussion session. Most of the questions match talks already on the list: asset allocation, Medicare, withdrawals and when to retire, and taxes. Several start from a change in life. The one need that no talk covers is estate planning.
 -->
 
 ---

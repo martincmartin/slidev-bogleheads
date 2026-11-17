@@ -5,7 +5,7 @@ what may go into the deck, and how the deck gets its numbers from it. Read it
 before you read, copy, import or analyse the CSV, add a file that holds
 survey data, or add an analysis for a chart. Tasks:
 `tasks/2026-11-16-chart-framework/`, `tasks/2026-11-17-level-differences/`,
-`tasks/2026-11-17-other-topics/`.
+`tasks/2026-11-17-other-topics/`, `tasks/2026-11-17-meeting-format/`.
 
 ## From the CSV to the slides
 
@@ -61,14 +61,19 @@ prints aggregates only.
 
 ## Free-text answers
 
-A slide shows a free-text question as themes with counts, in our own words,
-not as answer text. `lib/other-topics.ts` holds the themes of "Any other
-topics you'd be interested in?", grouped by hand. `data/summary.json` holds
-the number of answers (`otherTopicsAnswered`). When a new CSV changes that
-number, `lib/other-topics.test.ts` fails: group the answers again with
-`tasks/2026-11-17-other-topics/evidence/print-answers.ts`, which prints
-that column only, and update the counts and the task. Never save its
-output in the project.
+A slide shows free-text answers as a summary in our own words (themes with
+counts, or short phrases), not as answer text. `lib/free-text.ts` holds
+each summary, made by hand, and the number of answers that it covers.
+`data/summary.json` holds the number of answers from the CSV
+(`otherTopicsAnswered`, `struggleAnswered`, `formatWriteIns`). When a new CSV changes one of
+these numbers, `lib/free-text.test.ts` fails: summarise the answers again
+and update the summary and its task. To read the answers of one column
+only, use `tasks/2026-11-17-other-topics/evidence/print-answers.ts` (change
+the column it reads). Never save its output in the project.
+
+A multi-select question (the format question) is counted as the sets of
+options that respondents ticked (`formatChoices`). Each option is found by
+its text, because a write-in can hold commas.
 
 ## The file
 

@@ -3,14 +3,17 @@ import { test } from 'node:test'
 import {
   APPROACH_ANSWERS,
   APPROACH_QUESTION,
+  FORMAT_OPTIONS,
+  FORMAT_QUESTION,
   INTEREST_LEVELS,
   OTHER_TOPICS_QUESTION,
+  STRUGGLE_QUESTION,
   TALKS,
   interestColumn,
 } from '../lib/survey-form.ts'
-import { formatSummary, summarize, type Row } from './summarize.ts'
+import { formatSummary, parseFormat, summarize, type Row } from './summarize.ts'
 
-const COLUMNS = ['Timestamp', APPROACH_QUESTION, ...TALKS.map((talk) => interestColumn(talk.topic)), OTHER_TOPICS_QUESTION, 'Name']
+const COLUMNS = ['Timestamp', APPROACH_QUESTION, ...TALKS.map((talk) => interestColumn(talk.topic)), OTHER_TOPICS_QUESTION, STRUGGLE_QUESTION, FORMAT_QUESTION, 'Name']
 const FIRST_TALK = TALKS[0]?.topic ?? ''
 
 function row(approachIndex: number, firstTalkAnswer: string): Row {
@@ -73,4 +76,23 @@ test('formatSummary puts each array of numbers on one line', () => {
   const text = formatSummary(summarize([row(3, 'Unlikely to attend')], COLUMNS))
   assert.match(text, /\[0, 1, 0, 0, 0\]/)
   assert.ok(text.endsWith('}\n'))
+})
+
+test('parseFormat finds each ticked option by its text, and a write-in with commas', () => {
+  const [first, second] = [FORMAT_OPTIONS[0]?.answer ?? '', FORMAT_OPTIONS[2]?.answer ?? '']
+  assert.deepEqual(parseFormat(`${first}, ${second}`), { options: [0, 2], writeIn: false })
+  assert.deepEqual(parseFormat(`${second}, 45 minutes, then Q&A`), { options: [2], writeIn: true })
+  assert.deepEqual(parseFormat('Watch a video'), { options: [], writeIn: true })
+  assert.equal(parseFormat(' '), undefined)
+})
+
+test('summarize counts each set of format options, and the write-ins', () => {
+  const first = FORMAT_OPTIONS[0]?.answer ?? ''
+  const withFormat = (format: string): Row => ({ ...row(0, ''), [FORMAT_QUESTION]: format })
+  const summary = summarize([withFormat(first), withFormat(`${first}, Shorter talks`), withFormat(''), withFormat('Video')], COLUMNS)
+  assert.deepEqual(summary.formatChoices, [
+    { options: [], count: 1 },
+    { options: [0], count: 2 },
+  ])
+  assert.equal(summary.formatWriteIns, 2)
 })

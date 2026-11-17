@@ -1,9 +1,9 @@
 // The chart inputs for each slide, made from the survey.
 
-import type { BarItem, DotRow, DotSeries, PieItem, StripHighlight, StripRow, Tick } from './charts.ts'
+import { formatShare, type BarItem, type DotRow, type DotSeries, type PieItem, type StripHighlight, type StripRow, type Tick } from './charts.ts'
 import { splitLabel } from './labels.ts'
-import type { OtherTopics } from './other-topics.ts'
-import { INTEREST_LEVELS } from './survey-form.ts'
+import type { OtherTopics } from './free-text.ts'
+import { FORMAT_OPTIONS, INTEREST_LEVELS } from './survey-form.ts'
 import { meanScore, rankTalks, type RankedTalk, type Survey, type Talk } from './survey.ts'
 
 /** The highest interest score: the end of the scale of a score bar chart. */
@@ -17,6 +17,27 @@ export function respondentCount(survey: Survey): number {
 /** One bar for each theme of the other topics, with its number of respondents. */
 export function otherTopicItems(topics: OtherTopics): BarItem[] {
   return topics.themes.map((theme) => ({ label: `${theme.name} — ${theme.description}`, value: theme.count }))
+}
+
+/** The number of respondents who answered the format question. */
+export function formatAnswered(survey: Survey): number {
+  return survey.formatChoices.reduce((sum, choice) => sum + choice.count, 0)
+}
+
+/** One bar for each format option, with the number of respondents who ticked it. */
+export function formatItems(survey: Survey): BarItem[] {
+  return FORMAT_OPTIONS.map((option) => ({
+    label: option.answer,
+    value: survey.formatChoices.filter((choice) => choice.options.includes(option)).reduce((sum, choice) => sum + choice.count, 0),
+  }))
+}
+
+/** The share of the respondents to the format question who ticked a discussion option, for example "60%". */
+export function formatDiscussionShare(survey: Survey): string {
+  const count = survey.formatChoices
+    .filter((choice) => choice.options.some((option) => option.discussion))
+    .reduce((sum, choice) => sum + choice.count, 0)
+  return formatShare(count, formatAnswered(survey))
 }
 
 /** One tick for each interest level that has an answer, by short name, for example "Might" at 1. */

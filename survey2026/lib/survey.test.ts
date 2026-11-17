@@ -11,6 +11,9 @@ function makeSummary(levelCounts: (talkIndex: number, approachIndex: number) => 
     approaches: APPROACH_ANSWERS.map((answer) => ({ answer, count: 0 })),
     interestLevels: INTEREST_LEVELS.map((level) => level.answer),
     otherTopicsAnswered: 0,
+    struggleAnswered: 0,
+    formatChoices: [],
+    formatWriteIns: 0,
     talks: TALKS.map((talk, talkIndex) => ({
       topic: talk.topic,
       levelCounts: APPROACH_ANSWERS.map((_answer, approachIndex) => levelCounts(talkIndex, approachIndex)),

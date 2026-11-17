@@ -1,8 +1,18 @@
 import assert from 'node:assert/strict'
 import { test } from 'node:test'
-import { interestByLevel, interestTicks, levelStrips, noAnswerEquivalent, otherTopicItems, talkExtremes } from './slides.ts'
+import {
+  formatAnswered,
+  formatDiscussionShare,
+  formatItems,
+  interestByLevel,
+  interestTicks,
+  levelStrips,
+  noAnswerEquivalent,
+  otherTopicItems,
+  talkExtremes,
+} from './slides.ts'
 import type { Summary } from './summary.ts'
-import { APPROACH_ANSWERS, INTEREST_LEVELS, TALKS } from './survey-form.ts'
+import { APPROACH_ANSWERS, FORMAT_OPTIONS, INTEREST_LEVELS, TALKS } from './survey-form.ts'
 import { loadSurvey } from './survey.ts'
 
 test('interestTicks names each score by its answer, lowest first', () => {
@@ -21,6 +31,9 @@ test('talkExtremes gives the best and the worst talks, best first, and the numbe
     approaches: APPROACH_ANSWERS.map((answer) => ({ answer, count: 0 })),
     interestLevels: INTEREST_LEVELS.map((level) => level.answer),
     otherTopicsAnswered: 0,
+    struggleAnswered: 0,
+    formatChoices: [],
+    formatWriteIns: 0,
     talks: TALKS.map((talk, talkIndex) => ({
       topic: talk.topic,
       levelCounts: APPROACH_ANSWERS.map(() => [0, 1, 0, 0, talkIndex]),
@@ -46,6 +59,9 @@ test('featuredTalks gives the top talks, then the talks with the largest gap bet
     approaches: APPROACH_ANSWERS.map((answer) => ({ answer, count: 2 })),
     interestLevels: INTEREST_LEVELS.map((level) => level.answer),
     otherTopicsAnswered: 0,
+    struggleAnswered: 0,
+    formatChoices: [],
+    formatWriteIns: 0,
     talks: TALKS.map((talk, talkIndex) => ({
       topic: talk.topic,
       levelCounts: APPROACH_ANSWERS.map((_answer, approachIndex) => {
@@ -93,4 +109,29 @@ test('otherTopicItems gives a bar for each theme, with its name and description'
     { label: 'Wills — And trusts', value: 2 },
     { label: 'Bonds — Ladders', value: 1 },
   ])
+})
+
+test('format helpers count each option once per person, and the discussion share', () => {
+  const survey = loadSurvey({
+    approaches: APPROACH_ANSWERS.map((answer) => ({ answer, count: 0 })),
+    interestLevels: INTEREST_LEVELS.map((level) => level.answer),
+    talks: TALKS.map((talk) => ({ topic: talk.topic, levelCounts: APPROACH_ANSWERS.map(() => [0, 0, 0, 0, 0]) })),
+    otherTopicsAnswered: 0,
+    struggleAnswered: 0,
+    // 3 people: options 0 and 2, option 0 only, a write-in only.
+    formatChoices: [
+      { options: [0, 2], count: 1 },
+      { options: [0], count: 1 },
+      { options: [], count: 1 },
+    ],
+    formatWriteIns: 1,
+  })
+  assert.equal(formatAnswered(survey), 3)
+  assert.deepEqual(
+    formatItems(survey).map((item) => item.value),
+    [2, 0, 1, 0],
+  )
+  // Option 2 is a discussion option; option 0 is not.
+  assert.equal(FORMAT_OPTIONS[2]?.discussion, true)
+  assert.equal(formatDiscussionShare(survey), '33%')
 })

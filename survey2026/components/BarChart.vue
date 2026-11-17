@@ -15,23 +15,25 @@ const props = withDefaults(
     max?: number
     /**
      * The text after each bar: the value with `digits` decimals ('number'),
-     * its percentage of the sum of the values ('share'), or no text ('none').
+     * its percentage of `total` ('share'), or no text ('none').
      */
     valueFormat?: 'number' | 'share' | 'none'
+    /** The 100% of a share. The default is the sum of the values; give it when one person can be in several bars. */
+    total?: number
     digits?: number
     /** The marks of the ruler. No ruler if there are none. */
     ticks?: readonly Tick[]
     /** The 1-based positions of the rows in the order they appear, one click each. Empty: all at once. */
     revealOrder?: readonly number[]
   }>(),
-  { max: undefined, valueFormat: 'number', digits: 0, ticks: () => [], revealOrder: () => [] },
+  { max: undefined, valueFormat: 'number', total: undefined, digits: 0, ticks: () => [], revealOrder: () => [] },
 )
 
 // The width of the value text after the longest bar, in CSS px.
 const VALUE_WIDTH = 64
 
 const scaleMax = computed(() => props.max ?? Math.max(...props.items.map((item) => item.value)))
-const total = computed(() => props.items.reduce((sum, item) => sum + item.value, 0))
+const total = computed(() => props.total ?? props.items.reduce((sum, item) => sum + item.value, 0))
 // The width of a bar at scaleMax. The ruler has the same width.
 const scaleWidth = computed(() => (props.valueFormat === 'none' ? '100%' : `calc(100% - ${String(VALUE_WIDTH)}px)`))
 const fraction = (value: number): number => (scaleMax.value > 0 ? value / scaleMax.value : 0)

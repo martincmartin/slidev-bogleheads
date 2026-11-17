@@ -1,0 +1,92 @@
+# Plan: show the answers to the meeting format question
+
+Status: done, 2026-11-17. Slide "Meeting Format".
+
+## Question
+
+"Format: How would you prefer our meetings to be structured? Select all you
+prefer, you can select more than one." The user asked how best to show it,
+and what conclusion to draw.
+
+## Input
+
+`survey.csv` with SHA-256
+`52a3dad4ffe980fe7e5f91dcfa943a7e4aa4c58980b064f4d18300bfc0302418`, 53
+respondents, 52 answered. Counts from `data/summary.json`
+(`formatChoices`, `formatWriteIns`); the numbers below are from this CSV.
+
+- Presentation of 60 to 90 minutes and 15 minutes of Q&A: 47 (90%).
+- Panel discussion with several speakers: 30 (58%).
+- Group discussion of personal situations or anonymous topics: 27 (52%).
+- Informal member discussion or open roundtable: 21 (40%).
+- Presentation only: 11. A discussion option where members talk with each
+  other (the group discussion or the roundtable): 31 (60%). With the panel
+  too: 40 (77%).
+- Write-ins: 3 people. Summarised in our own words (the user agreed to the
+  wording): a shorter talk with a longer Q&A (45 minutes and 30); a video,
+  then discussion (with a 1-hour talk and 30 minutes of Q&A); discussions
+  based on scenarios. The person who wrote in a 45-minute talk did not tick
+  the standard presentation. A first count split one write-in at its comma
+  and gave 4 write-ins: the answers are now parsed by option text.
+
+## Decisions
+
+- The panel does not count as a discussion option: speakers talk, and the
+  members listen. The flag is `discussion` in `FORMAT_OPTIONS`
+  (`lib/survey-form.ts`).
+- Shares are of the people who answered, not of the sum of the bars
+  (`BarChart` `total`).
+- Not by level: the groups are small (5 to 25).
+
+## Options
+
+1. Bars of the share for each option, then on clicks the share that chose
+   member discussion and the write-ins. Chosen.
+2. One stacked bar of the combinations (presentation only, both, no
+   presentation). Clean, but hides which discussion format.
+3. A chart of every combination (UpSet). Too detailed for the audience.
+
+## Conclusion (narration)
+
+Keep the presentation as the core, and add discussion: 90% want the
+presentation, and 60% also want members to talk with each other. The
+write-ins suggest a shorter talk (45 to 60 minutes) and a longer discussion
+(30 minutes).
+
+## The struggling-with question, 2026-11-17
+
+"Is there a financial topic or question that you are currently struggling
+with that you would be willing to share with the group?" 14 answers: 11
+real topics or questions (the user agreed), 1 remark that is not a
+question, 2 non-answers. Read once, in a random order, with no other
+column; no answer text is copied here.
+
+- Not on a slide, not even in our own words: the question asks for
+  personal situations, and some answers name family matters that people in
+  the room could recognise. The organisers get the answers privately, as
+  material for an anonymous discussion session.
+- On the slide, a third click: the number of people who offered a
+  question (`STRUGGLES` in `lib/free-text.ts`).
+- Aggregates, for the speaker notes: 11 of 53 (about one in five) offered
+  a question; 7 of the 11 also chose the group discussion format. About 6
+  of the 11 match talks on the form (Asset Allocation, Medicare, Withdrawal
+  Rates, Taxes). Several start from a change in life. Estate planning: 2
+  here and 5 in the other-topics question, 6 different people in all.
+- Themes (an answer can be in two): the portfolio, 3 to 4; family and
+  money, 3 (kept out of all that the audience sees); estate planning, 2;
+  retiring before 65, 2; health insurance around 65, 2 (the user's
+  grouping: Medicare, and state coverage before Medicare); taxes, 2. The
+  user's second grouping (which account or vehicle to use) was judged loose:
+  its two answers are about different decisions.
+- Not used: none of the 11 are Advanced members. With these numbers that
+  can be chance, and it points at a group.
+
+## Later changes
+
+- 2026-11-17: the user asked for the lengths in the write-ins on the
+  slide: the 30 minutes of Q&A or discussion matters, and so do the
+  lengths of the talk and the video. The lines are now "45-minute talk,
+  then 30 minutes of Q&A", "1-hour video or talk, then 30 minutes of
+  discussion" and "Discussions based on scenarios". The second write-in
+  names both a video with discussion and a 1-hour presentation with 30
+  minutes of Q&A, so its line says "video or talk".

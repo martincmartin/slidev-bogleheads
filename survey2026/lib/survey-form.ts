@@ -4,7 +4,29 @@
 
 export const APPROACH_QUESTION = 'Which approach to a Bogleheads talk would you most prefer?'
 
-/** A free-text question. The summary counts its answers only; lib/other-topics.ts groups them. */
+/** A multi-select question: a respondent can tick several options, and write in another. */
+export const FORMAT_QUESTION = 'Format: How would you prefer our meetings to be structured?\nSelect all you prefer, you can select more than one.'
+
+export interface FormatOption {
+  /** The option text, as in the CSV. */
+  readonly answer: string
+  /** True if the members talk with each other (not only a speaker who talks). */
+  readonly discussion: boolean
+}
+
+/** The options of FORMAT_QUESTION, in the form's order. */
+export const FORMAT_OPTIONS: readonly FormatOption[] = [
+  { answer: '60 to 90-minute presentation + 15-minute Q&A', discussion: false },
+  { answer: 'Panel discussion with multiple speakers', discussion: false },
+  { answer: 'Group discussion of personal situations or topics submitted anonymously', discussion: true },
+  { answer: 'Informal member discussion / Open roundtable', discussion: true },
+]
+
+/** A free-text question. The summary counts its answers only; lib/free-text.ts summarises them. */
+export const STRUGGLE_QUESTION =
+  'Is there a financial topic or question that you are currently struggling with that you would be willing to share with the group?'
+
+/** A free-text question. The summary counts its answers only; lib/free-text.ts groups them. */
 export const OTHER_TOPICS_QUESTION = "Optional - Any other topics you'd be interested in?"
 
 /** The answers to APPROACH_QUESTION, from the least to the most advanced. */
