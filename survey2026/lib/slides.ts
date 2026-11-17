@@ -2,6 +2,7 @@
 
 import type { BarItem, DotRow, DotSeries, PieItem, StripHighlight, StripRow, Tick } from './charts.ts'
 import { splitLabel } from './labels.ts'
+import type { OtherTopics } from './other-topics.ts'
 import { INTEREST_LEVELS } from './survey-form.ts'
 import { meanScore, rankTalks, type RankedTalk, type Survey, type Talk } from './survey.ts'
 
@@ -11,6 +12,11 @@ export const MAX_INTEREST_SCORE = Math.max(...INTEREST_LEVELS.map((level) => lev
 /** The number of respondents. Each respondent gave one approach. */
 export function respondentCount(survey: Survey): number {
   return survey.approaches.reduce((sum, approach) => sum + approach.count, 0)
+}
+
+/** One bar for each theme of the other topics, with its number of respondents. */
+export function otherTopicItems(topics: OtherTopics): BarItem[] {
+  return topics.themes.map((theme) => ({ label: `${theme.name} — ${theme.description}`, value: theme.count }))
 }
 
 /** One tick for each interest level that has an answer, by short name, for example "Might" at 1. */

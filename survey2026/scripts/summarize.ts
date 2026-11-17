@@ -11,6 +11,7 @@ import {
   APPROACH_ANSWERS,
   APPROACH_QUESTION,
   INTEREST_LEVELS,
+  OTHER_TOPICS_QUESTION,
   TALKS,
   interestColumn,
   topicOfColumn,
@@ -30,6 +31,9 @@ export type Row = Readonly<Record<string, string | undefined>>
 /** Counts the answers that the charts use. Throws if the CSV does not match the form. */
 export function summarize(rows: readonly Row[], columns: readonly string[]): Summary {
   checkInterestColumns(columns)
+  if (!columns.includes(OTHER_TOPICS_QUESTION)) {
+    throw new Error(`The CSV has no column ${JSON.stringify(OTHER_TOPICS_QUESTION)} (OTHER_TOPICS_QUESTION in lib/survey-form.ts).`)
+  }
   const approachIndexes = rows.map((row, rowIndex) => approachIndexOf(row, rowIndex))
   return {
     approaches: APPROACH_ANSWERS.map((answer, approachIndex) => ({
@@ -41,6 +45,7 @@ export function summarize(rows: readonly Row[], columns: readonly string[]): Sum
       topic: talk.topic,
       levelCounts: countLevels(rows, approachIndexes, interestColumn(talk.topic)),
     })),
+    otherTopicsAnswered: rows.filter((row) => (row[OTHER_TOPICS_QUESTION] ?? '').trim() !== '').length,
   }
 }
 

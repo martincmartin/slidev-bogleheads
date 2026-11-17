@@ -26,4 +26,6 @@ export interface Summary {
   readonly interestLevels: readonly string[]
   /** In the order of TALKS. */
   readonly talks: readonly TalkSummary[]
+  /** The number of respondents who answered OTHER_TOPICS_QUESTION. */
+  readonly otherTopicsAnswered: number
 }

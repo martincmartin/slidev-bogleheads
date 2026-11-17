@@ -27,6 +27,8 @@ export interface Survey {
   readonly approaches: readonly Approach[]
   /** In the form's order. */
   readonly talks: readonly Talk[]
+  /** The number of respondents who answered OTHER_TOPICS_QUESTION. */
+  readonly otherTopicsAnswered: number
 }
 
 /** Makes the objects. Throws if the summary does not match the form: run pnpm summarize. */
@@ -56,7 +58,7 @@ export function loadSurvey(summary: Summary): Survey {
       levelCounts: new Map(approaches.map((approach, approachIndex) => [approach, levelCounts[approachIndex] ?? []])),
     }
   })
-  return { approaches, talks }
+  return { approaches, talks, otherTopicsAnswered: summary.otherTopicsAnswered }
 }
 
 function sameStrings(left: readonly string[], right: readonly string[]): boolean {

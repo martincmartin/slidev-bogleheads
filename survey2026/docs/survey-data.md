@@ -4,7 +4,8 @@ This doc covers `survey.csv`: what it holds, which of its data is personal,
 what may go into the deck, and how the deck gets its numbers from it. Read it
 before you read, copy, import or analyse the CSV, add a file that holds
 survey data, or add an analysis for a chart. Tasks:
-`tasks/2026-11-16-chart-framework/`, `tasks/2026-11-17-level-differences/`.
+`tasks/2026-11-16-chart-framework/`, `tasks/2026-11-17-level-differences/`,
+`tasks/2026-11-17-other-topics/`.
 
 ## From the CSV to the slides
 
@@ -57,6 +58,17 @@ which talks to plan uses the means of all respondents, with no test: the
 test is only for claims that groups differ. For the 2026 data,
 see task `tasks/2026-11-17-level-differences/`. The script reads the CSV and
 prints aggregates only.
+
+## Free-text answers
+
+A slide shows a free-text question as themes with counts, in our own words,
+not as answer text. `lib/other-topics.ts` holds the themes of "Any other
+topics you'd be interested in?", grouped by hand. `data/summary.json` holds
+the number of answers (`otherTopicsAnswered`). When a new CSV changes that
+number, `lib/other-topics.test.ts` fails: group the answers again with
+`tasks/2026-11-17-other-topics/evidence/print-answers.ts`, which prints
+that column only, and update the counts and the task. Never save its
+output in the project.
 
 ## The file
 

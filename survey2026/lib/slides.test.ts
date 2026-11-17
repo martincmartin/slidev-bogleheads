@@ -1,6 +1,6 @@
 import assert from 'node:assert/strict'
 import { test } from 'node:test'
-import { interestByLevel, interestTicks, levelStrips, noAnswerEquivalent, talkExtremes } from './slides.ts'
+import { interestByLevel, interestTicks, levelStrips, noAnswerEquivalent, otherTopicItems, talkExtremes } from './slides.ts'
 import type { Summary } from './summary.ts'
 import { APPROACH_ANSWERS, INTEREST_LEVELS, TALKS } from './survey-form.ts'
 import { loadSurvey } from './survey.ts'
@@ -20,6 +20,7 @@ test('talkExtremes gives the best and the worst talks, best first, and the numbe
   const summary: Summary = {
     approaches: APPROACH_ANSWERS.map((answer) => ({ answer, count: 0 })),
     interestLevels: INTEREST_LEVELS.map((level) => level.answer),
+    otherTopicsAnswered: 0,
     talks: TALKS.map((talk, talkIndex) => ({
       topic: talk.topic,
       levelCounts: APPROACH_ANSWERS.map(() => [0, 1, 0, 0, talkIndex]),
@@ -44,6 +45,7 @@ test('featuredTalks gives the top talks, then the talks with the largest gap bet
   const summary: Summary = {
     approaches: APPROACH_ANSWERS.map((answer) => ({ answer, count: 2 })),
     interestLevels: INTEREST_LEVELS.map((level) => level.answer),
+    otherTopicsAnswered: 0,
     talks: TALKS.map((talk, talkIndex) => ({
       topic: talk.topic,
       levelCounts: APPROACH_ANSWERS.map((_answer, approachIndex) => {
@@ -76,4 +78,19 @@ test('featuredTalks gives the top talks, then the talks with the largest gap bet
     assert.equal(row.points.length, TALKS.length)
     assert.equal(row.points.filter((point) => point.highlight !== undefined).length, 3)
   }
+})
+
+test('otherTopicItems gives a bar for each theme, with its name and description', () => {
+  const items = otherTopicItems({
+    answered: 3,
+    themes: [
+      { name: 'Wills', description: 'And trusts', count: 2 },
+      { name: 'Bonds', description: 'Ladders', count: 1 },
+    ],
+    singleTopics: 1,
+  })
+  assert.deepEqual(items, [
+    { label: 'Wills — And trusts', value: 2 },
+    { label: 'Bonds — Ladders', value: 1 },
+  ])
 })

@@ -4,6 +4,9 @@
 
 export const APPROACH_QUESTION = 'Which approach to a Bogleheads talk would you most prefer?'
 
+/** A free-text question. The summary counts its answers only; lib/other-topics.ts groups them. */
+export const OTHER_TOPICS_QUESTION = "Optional - Any other topics you'd be interested in?"
+
 /** The answers to APPROACH_QUESTION, from the least to the most advanced. */
 export const APPROACH_ANSWERS: readonly string[] = [
   'Foundational and accessible — Spend most of the time making the concepts clear and building a solid understanding, with some discussion of next steps.',

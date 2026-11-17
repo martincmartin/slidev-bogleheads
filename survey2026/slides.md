@@ -124,6 +124,48 @@ Mean interest of each group in the most wanted talks, and in {{ contrastNames(su
 }
 </style>
 
+<!--
+These are the six most wanted talks overall, and Boglehead Basics. Each dot is the average interest of one group.
+
+[click] The largest group, mostly intermediate, 26 people: taxes at the top, then the open discussion.
+
+[click] Foundations plus intermediate, 11 people, land close to them.
+
+[click] Advanced, 11 people, agree on the top three. They rate withdrawal rates and AI a bit lower.
+
+[click] So the three larger groups, almost 90% of us, want much the same talks. Only five people asked for the most foundational level, too few to say much about their order. But they do differ from the advanced members, most of all on the Boglehead basics and withdrawal rates.
+
+If asked about Medicare: its dots rise with the level, but a pattern that strong comes about one time in six by chance.
+-->
+
+---
+
+# Topics You Added
+
+<script setup lang="ts">
+import { survey } from './lib/survey-data.ts'
+import { OTHER_TOPICS } from './lib/other-topics.ts'
+import { otherTopicItems, respondentCount } from './lib/slides.ts'
+</script>
+
+Number of people who named each theme. {{ survey.otherTopicsAnswered }} of the {{ respondentCount(survey) }} respondents wrote in topics.
+
+<BarChart :items="otherTopicItems(OTHER_TOPICS)" />
+
+<p class="topics-note">Also {{ OTHER_TOPICS.singleTopics }} topics that one person each named.</p>
+
+<style>
+.topics-note {
+  margin-top: 1.5rem;
+  font-size: var(--chart-description-size);
+  color: var(--chart-ink-muted);
+}
+</style>
+
+<!--
+16 people wrote in other topics. One theme stands out: estate planning, from five people. Wills, trusts and passing on wealth are not one of the talks on the form, so estate planning is a candidate for a future talk.
+-->
+
 ---
 layout: center
 ---

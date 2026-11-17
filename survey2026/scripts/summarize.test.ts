@@ -1,9 +1,16 @@
 import assert from 'node:assert/strict'
 import { test } from 'node:test'
-import { APPROACH_ANSWERS, APPROACH_QUESTION, INTEREST_LEVELS, TALKS, interestColumn } from '../lib/survey-form.ts'
+import {
+  APPROACH_ANSWERS,
+  APPROACH_QUESTION,
+  INTEREST_LEVELS,
+  OTHER_TOPICS_QUESTION,
+  TALKS,
+  interestColumn,
+} from '../lib/survey-form.ts'
 import { formatSummary, summarize, type Row } from './summarize.ts'
 
-const COLUMNS = ['Timestamp', APPROACH_QUESTION, ...TALKS.map((talk) => interestColumn(talk.topic)), 'Name']
+const COLUMNS = ['Timestamp', APPROACH_QUESTION, ...TALKS.map((talk) => interestColumn(talk.topic)), OTHER_TOPICS_QUESTION, 'Name']
 const FIRST_TALK = TALKS[0]?.topic ?? ''
 
 function row(approachIndex: number, firstTalkAnswer: string): Row {
@@ -32,8 +39,18 @@ test('summarize counts each approach and each interest level by approach', () =>
 })
 
 test('summarize holds no answer text from a respondent', () => {
-  const text = formatSummary(summarize([row(1, 'Probably attend')], COLUMNS))
+  const text = formatSummary(summarize([{ ...row(1, 'Probably attend'), [OTHER_TOPICS_QUESTION]: 'Wills' }], COLUMNS))
   assert.equal(text.includes('A Person'), false)
+  assert.equal(text.includes('Wills'), false)
+})
+
+test('summarize counts the answers to the other-topics question, not blank ones', () => {
+  const rows = [row(0, ''), { ...row(0, ''), [OTHER_TOPICS_QUESTION]: 'Wills' }, { ...row(0, ''), [OTHER_TOPICS_QUESTION]: '  ' }]
+  assert.equal(summarize(rows, COLUMNS).otherTopicsAnswered, 1)
+})
+
+test('summarize rejects a CSV without the other-topics column', () => {
+  assert.throws(() => summarize([], COLUMNS.filter((column) => column !== OTHER_TOPICS_QUESTION)), /no column/)
 })
 
 test('summarize rejects an unknown approach answer', () => {
@@ -49,7 +66,7 @@ test('summarize rejects a talk column that the form does not declare', () => {
 })
 
 test('summarize rejects a declared talk that has no column', () => {
-  assert.throws(() => summarize([], COLUMNS.slice(0, -2)), /Not in the CSV: \[".+"\]/)
+  assert.throws(() => summarize([], COLUMNS.filter((column) => column !== interestColumn(FIRST_TALK))), /Not in the CSV: \[".+"\]/)
 })
 
 test('formatSummary puts each array of numbers on one line', () => {

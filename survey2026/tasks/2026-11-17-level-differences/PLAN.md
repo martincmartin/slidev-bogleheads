@@ -205,3 +205,10 @@ The user asked which $p$ level these decisions use, and whether it fits.
 
 Medicare is added to the slide 6 dot plot as the sixth most wanted talk
 (`top: 6`). The narration must not say that Medicare rises with level.
+
+## Narration in the deck, 2026-11-17
+
+The user asked for the narration in the speaker notes. The current
+narration is in the notes of the slide "Three of Four Levels Want the Same
+Talks" in `slides.md`, with a paragraph for each click. It follows the
+narration above and adds Medicare as an answer to a question only.

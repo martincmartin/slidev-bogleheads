@@ -1,0 +1,67 @@
+# Plan: show the answers to "Any other topics you'd be interested in?"
+
+Status: done, 2026-11-17. Slide "Topics You Added".
+
+## Question
+
+The user: there are too many answers to show them all. Which topics do
+more than one response name, and what should the deck show?
+
+## Input
+
+`survey.csv` with SHA-256
+`52a3dad4ffe980fe7e5f91dcfa943a7e4aa4c58980b064f4d18300bfc0302418`, 53
+respondents. 16 answered the question. The answers were read with
+`evidence/print-answers.ts`, which prints this one column only, in a random
+order. No answer text is copied here (`docs/survey-data.md`, "Personal
+data").
+
+## Grouping
+
+By hand, by the agent; the user agreed with the grouping, 2026-11-17.
+
+- Estate planning (wills, trusts, passing on wealth): 5. This includes two
+  answers that are close to estate planning, not about it by name (the user
+  agreed). One asks for resources; it is not counted under the "Resources"
+  talk.
+- Planning software (MaxiFi, Boldin): 2.
+- State taxes, and moving to a state with lower taxes: 2.
+- Health and ageing: 2. One answer named both state taxes and health, so it
+  is in both themes.
+- Real estate (rental properties, selling a house): 2. A loose pair.
+- Single topics: 3 (climate change and the portfolio; early retirement for
+  savers; the order of withdrawals with ACA subsidies and IRMAA).
+- Not a topic: 1 (a comment on attendance).
+
+Estate planning and planning software are not covered by any of the 25
+talks on the form. The other themes are close to a talk (Taxes, Long-Term
+Care, Buying a House).
+
+The question "Is there a financial topic … you are currently struggling
+with" has 14 answers. Two more name estate planning. It is not merged into
+the slide: it asks a different question.
+
+## Options
+
+1. A bar chart of the themes named by two or more people, with counts, and
+   a line for the single topics. Chosen: it shows the result with no
+   answer text, so no respondent can be recognised.
+2. The same, merged with the struggling-with question: more support for
+   estate planning, but it mixes two questions.
+3. One line on the most-wanted slide: smallest, but loses the other
+   themes.
+4. A word cloud: rejected. With 15 short answers it shows word frequency,
+   not topics.
+
+## Files
+
+- `lib/other-topics.ts`: the grouping, counts only.
+- `lib/other-topics.test.ts`: fails when the number of answers in
+  `data/summary.json` differs from the grouping.
+- `otherTopicsAnswered` in `data/summary.json` (from `scripts/summarize.ts`).
+
+## Later changes
+
+- 2026-11-17: the user asked to remove "Not one of the talks on the form"
+  from the slide. The grouping no longer marks new topics. The speaker
+  notes still say that estate planning is not one of the talks.

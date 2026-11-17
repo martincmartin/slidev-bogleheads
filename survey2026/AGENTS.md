@@ -16,6 +16,11 @@ HTML build, for example on GitHub Pages.
   skill.
 - Before you write or review TypeScript: the `typescript-practices` skill.
 
+## Slides
+
+- A slide's narration goes in its speaker notes: the slide's last HTML
+  comment, with a `[click]` marker before the text of each click.
+
 ## Commands
 
 - The package manager is pnpm.
