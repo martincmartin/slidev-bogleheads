@@ -23,6 +23,16 @@ export const PRESENTING_ANSWERS: readonly Choice[] = [
   { answer: 'No', shortName: 'no', positive: false },
 ]
 
+export const PLANNING_QUESTION = "Would you be willing to help plan Boston Bogleheads' quarterly financial education programs?"
+
+/** The answers to PLANNING_QUESTION, in the form's order. */
+export const PLANNING_ANSWERS: readonly Choice[] = [
+  { answer: 'Yes', shortName: 'yes', positive: true },
+  { answer: "Maybe -- I'd like to learn more", shortName: 'maybe', positive: true },
+  { answer: "No, but I'm happy to suggest ideas", shortName: 'ideas', positive: false },
+  { answer: 'No', shortName: 'no', positive: false },
+]
+
 /** A multi-select question: a respondent can tick several options, and write in another. */
 export const FORMAT_QUESTION = 'Format: How would you prefer our meetings to be structured?\nSelect all you prefer, you can select more than one.'
 

@@ -56,8 +56,7 @@ change a chart, a chart component or a chart token. Tasks:
   tick several answers, give the number of people. For a value
   that has no meaning as a number (a mean score), show no value and give
   `ticks`: a ruler under the bars, with a label centred on each tick. The
-  slot `ruler-label` fills the cell to its left. `revealOrder` shows each
-  row on a click of its own, as in `DotPlot`. To show two groups of bars
+  slot `ruler-label` fills the cell to its left. To show two groups of bars
   on one scale, use two charts with the same `max` and width: their columns
   line up.
   A slide can set the CSS variables `--chart-bar-label-share`,

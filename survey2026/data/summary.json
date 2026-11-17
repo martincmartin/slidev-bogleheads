@@ -301,5 +301,6 @@
     }
   ],
   "formatWriteIns": 3,
-  "presenting": [3, 6, 40]
+  "presenting": [3, 6, 40],
+  "planning": [3, 10, 13, 24]
 }

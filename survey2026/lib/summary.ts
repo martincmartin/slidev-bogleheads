@@ -42,6 +42,8 @@ export interface Summary {
   readonly formatWriteIns: number
   /** The number of respondents with each answer of PRESENTING_ANSWERS, in its order. No answer is not counted. */
   readonly presenting: readonly number[]
+  /** The number of respondents with each answer of PLANNING_ANSWERS, in its order. No answer is not counted. */
+  readonly planning: readonly number[]
 }
 
 export interface FormatChoiceSummary {

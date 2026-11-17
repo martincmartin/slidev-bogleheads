@@ -6,6 +6,7 @@ import {
   APPROACH_ANSWERS,
   FORMAT_OPTIONS,
   INTEREST_LEVELS,
+  PLANNING_ANSWERS,
   PRESENTING_ANSWERS,
   TALKS,
   type Choice,
@@ -47,6 +48,8 @@ export interface Survey {
   readonly formatWriteIns: number
   /** The answers to PRESENTING_QUESTION, with their counts. */
   readonly presenting: readonly ChoiceCount[]
+  /** The answers to PLANNING_QUESTION, with their counts. */
+  readonly planning: readonly ChoiceCount[]
 }
 
 export interface ChoiceCount {
@@ -95,6 +98,7 @@ export function loadSurvey(summary: Summary): Survey {
     count: choice.count,
   }))
   if (summary.presenting.length !== PRESENTING_ANSWERS.length) throw mismatch('presenting answers')
+  if (summary.planning.length !== PLANNING_ANSWERS.length) throw mismatch('planning answers')
   const withCounts = (choices: readonly Choice[], counts: readonly number[]): ChoiceCount[] =>
     choices.map((choice, index) => ({ choice, count: counts[index] ?? 0 }))
   return {
@@ -106,6 +110,7 @@ export function loadSurvey(summary: Summary): Survey {
     formatChoices,
     formatWriteIns: summary.formatWriteIns,
     presenting: withCounts(PRESENTING_ANSWERS, summary.presenting),
+    planning: withCounts(PLANNING_ANSWERS, summary.planning),
   }
 }
 

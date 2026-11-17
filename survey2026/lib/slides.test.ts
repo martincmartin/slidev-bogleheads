@@ -38,6 +38,7 @@ test('talkExtremes gives the best and the worst talks, best first, and the numbe
     formatChoices: [],
     formatWriteIns: 0,
     presenting: [0, 0, 0],
+    planning: [0, 0, 0, 0],
     talks: TALKS.map((talk, talkIndex) => ({
       topic: talk.topic,
       levelCounts: APPROACH_ANSWERS.map(() => [0, 1, 0, 0, talkIndex]),
@@ -68,6 +69,7 @@ test('featuredTalks gives the top talks, then the talks with the largest gap bet
     formatChoices: [],
     formatWriteIns: 0,
     presenting: [0, 0, 0],
+    planning: [0, 0, 0, 0],
     talks: TALKS.map((talk, talkIndex) => ({
       topic: talk.topic,
       levelCounts: APPROACH_ANSWERS.map((_answer, approachIndex) => {
@@ -133,6 +135,7 @@ test('format helpers count each option once per person, and the discussion share
     ],
     formatWriteIns: 1,
     presenting: [0, 0, 0],
+    planning: [0, 0, 0, 0],
   })
   assert.equal(formatAnswered(survey), 3)
   assert.deepEqual(

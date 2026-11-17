@@ -1,13 +1,13 @@
 ---
 theme: seriph
-title: Bogleheads Survey Summary 2026
+title: Boston Bogleheads 2026 Survey Results
 # The venue's projector is 1920 × 1200: see docs/venue.md.
 aspectRatio: 16/10
 ---
 
-# Bogleheads Survey 2026
+# Keep the Talk, Add the Conversation
 
-Summary of the member survey
+Boston Bogleheads 2026 Survey Results
 
 ---
 
@@ -19,22 +19,6 @@ import { approachItems } from './lib/slides.ts'
 </script>
 
 <PieChart :items="approachItems(survey)" />
-
----
-# The levels in the order they appear, one click each.
-reveal: [1, 2, 3, 4]
----
-
-# Preferred Level
-
-<script setup lang="ts">
-import { survey } from './lib/survey-data.ts'
-import { approachItems, respondentCount } from './lib/slides.ts'
-</script>
-
-Share of the {{ respondentCount(survey) }} respondents
-
-<BarChart :items="approachItems(survey)" value-format="share" :reveal-order="$frontmatter.reveal" />
 
 ---
 top: 5
@@ -50,7 +34,7 @@ import { MAX_INTEREST_SCORE, interestTicks, noAnswerEquivalent, respondentCount,
 const talks = talkExtremes(survey, $frontmatter.top)
 </script>
 
-Mean interest of the {{ respondentCount(survey) }} respondents. No answer counts as {{ noAnswerEquivalent() }}.
+Mean interest of all {{ respondentCount(survey) }}. No answer counts as {{ noAnswerEquivalent() }}.
 
 <div class="talk-extremes">
   <BarChart :items="talks.top" :max="MAX_INTEREST_SCORE" value-format="none" :ticks="interestTicks()">
@@ -211,62 +195,7 @@ Nine in ten of us want the talk with a Q&A. That stays the core of the meeting.
 
 [click] And the write-ins point the same way. Two of them ask for 30 minutes of Q&A or discussion, not 15: after a 45-minute talk, or after a 1-hour video or talk. The third asks for discussions built on scenarios. So one idea: a talk of 45 to 60 minutes, then 30 minutes of discussion.
 
-[click] About one in five of us offered a question of their own to share with the group, and most of them also chose the group discussion. That is enough for an anonymous discussion session. Most of the questions match talks already on the list: asset allocation, Medicare, withdrawals and when to retire, and taxes. Several start from a change in life.
--->
-
----
-
-# Volunteers
-
-<script setup lang="ts">
-import { survey } from './lib/survey-data.ts'
-import { positiveCount, positiveText, respondentCount } from './lib/slides.ts'
-</script>
-
-<div class="volunteer">
-  <div class="volunteer-number">{{ positiveCount(survey.presenting) }}</div>
-  <div class="volunteer-text">
-    of the {{ respondentCount(survey) }} respondents would present or lead a discussion
-    <span class="volunteer-detail">({{ positiveText(survey.presenting) }})</span>
-  </div>
-</div>
-
-<p v-click class="volunteer-note">Not ready to give a 90-minute talk? Lead a discussion, or tell us what you would tell your younger self before your first meeting.</p>
-
-<style>
-.volunteer {
-  display: flex;
-  align-items: baseline;
-  gap: 1.5rem;
-  margin-top: 4rem;
-}
-.volunteer-number {
-  font-size: 7rem;
-  font-weight: 700;
-  line-height: 1;
-  color: var(--chart-ink);
-}
-.volunteer-text {
-  font-size: 1.6rem;
-  line-height: 1.3;
-  color: var(--chart-ink);
-}
-.volunteer-detail {
-  display: block;
-  color: var(--chart-ink-muted);
-}
-.volunteer-note {
-  margin-top: 3rem;
-  font-size: 1.4rem;
-  line-height: 1.4;
-  color: var(--chart-ink);
-}
-</style>
-
-<!--
-Thank you to everyone who said yes or maybe. The organisers will follow up with each of you.
-
-[click] Several of you wrote that you have learned a lot and want to give back, but do not know enough to give a talk. You probably are not alone. A talk does not have to be 90 polished minutes. You can lead a discussion: that takes a good question, not expertise. Or tell us what you would tell your younger self, before your first meeting. And if you are busy now, we will check in again next year.
+[click] 11 of you offered a question of your own to share with the group, and most of you also chose the group discussion. That is enough for an anonymous discussion session. Most of the questions match talks already on the list: asset allocation, Medicare, withdrawals and when to retire, and taxes. Several start from a change in life.
 -->
 
 ---
@@ -283,8 +212,8 @@ import { featuredTalks, formatAnswered, formatDiscussionShare, formatItems, resp
 <ol class="heard">
   <li v-click>Three of the four levels want the same talks, with {{ featuredTalks(survey, 2, 0).map((talk) => talk.shortName).join(' and ') }} at the top.</li>
   <li v-click>Keep the talk ({{ formatShare(formatItems(survey)[0]?.value ?? 0, formatAnswered(survey)) }}), and add time to talk with each other ({{ formatDiscussionShare(survey) }}).</li>
-  <li v-click>{{ STRUGGLES.offering }} of the {{ respondentCount(survey) }} respondents offered a question or a talk: the group is its own best resource.</li>
-  <li v-click>Keep posting the slides and notes: they reach those who can't come.</li>
+  <li v-click>{{ STRUGGLES.offering }} of {{ respondentCount(survey) }} offered a question or a talk. We're our own best resource.</li>
+  <li v-click>Keep posting slides and notes. For those who can't come, and for later.</li>
 </ol>
 
 <style>
@@ -308,7 +237,7 @@ import { featuredTalks, formatAnswered, formatDiscussionShare, formatItems, resp
 
 [click] Second, how to meet. Nine in ten want the talk to stay, and six in ten also want time to talk with each other. The write-ins suggest a shorter talk and 30 minutes of discussion.
 
-[click] Third, who. One in three offered a question of their own, or to present or lead a discussion. We have the questions and the people in this room.
+[click] Third, who. 17 of you offered a question of your own, or to present or lead a discussion. That is 17 possible talks or discussions, from us.
 
 [click] And fourth, what lasts after the meeting. Several of you wrote, without being asked, that you rely on the slides and notes when you cannot come. So presenters: please share your slides.
 -->
@@ -330,10 +259,91 @@ And some of you wrote that the Boglehead approach has worked for you.
 -->
 
 ---
-layout: center
----
 
-# Questions?
+# Volunteers
+
+<script setup lang="ts">
+import { survey } from './lib/survey-data.ts'
+import { positiveCount, positiveText, respondentCount } from './lib/slides.ts'
+</script>
+
+<div class="volunteer-figures">
+  <div
+    v-for="figure in [
+      { answers: survey.presenting, text: 'would present or lead a discussion' },
+      { answers: survey.planning, text: 'would help plan the programs' },
+    ]"
+    :key="figure.text"
+    class="volunteer"
+  >
+    <div class="volunteer-number">{{ positiveCount(figure.answers) }}</div>
+    <div class="volunteer-text">
+      of {{ respondentCount(survey) }} {{ figure.text }}
+      <span class="volunteer-detail">({{ positiveText(figure.answers) }})</span>
+    </div>
+  </div>
+</div>
+
+<div v-click class="volunteer-note">
+  <div class="volunteer-lead">Pick your size:</div>
+  <ul class="volunteer-sizes">
+    <li>90-min talk</li>
+    <li>45-min talk</li>
+    <li>Lead a discussion</li>
+    <li>"What I've learned & what I'm wondering"</li>
+  </ul>
+</div>
+
+<style>
+.volunteer-figures {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 2.5rem;
+  margin-top: 3.5rem;
+}
+.volunteer {
+  display: flex;
+  align-items: baseline;
+  gap: 1rem;
+}
+.volunteer-number {
+  font-size: 6rem;
+  font-weight: 700;
+  line-height: 1;
+  color: var(--chart-ink);
+}
+.volunteer-text {
+  font-size: 1.4rem;
+  line-height: 1.3;
+  color: var(--chart-ink);
+}
+.volunteer-detail {
+  display: block;
+  color: var(--chart-ink-muted);
+}
+.volunteer-note {
+  margin-top: 2.5rem;
+  font-size: 1.4rem;
+  color: var(--chart-ink);
+}
+.volunteer-lead {
+  font-weight: 700;
+}
+.volunteer-sizes {
+  margin: 0.3rem 0 0;
+  padding-left: 1.5rem;
+  list-style: disc;
+}
+.volunteer-sizes li {
+  line-height: 1.4;
+}
+</style>
+
+<!--
+Thank you to everyone who said yes or maybe. And 13 of you would help plan the programs, with 13 more happy to suggest ideas. The organisers will follow up with each of you.
+
+[click] Several of you wrote that you have learned a lot and want to give back, but do not know enough to give a talk. You probably are not alone. A talk does not have to be 90 polished minutes. It can be 45. You can lead a discussion: that takes a good question, not expertise. Or share what you have learned and what you still wonder about: what would you tell your younger self, before your first meeting? And if you are busy now, we will check in again next year.
+-->
 
 ---
 # Backup, for questions: the talks that the level charts leave out.

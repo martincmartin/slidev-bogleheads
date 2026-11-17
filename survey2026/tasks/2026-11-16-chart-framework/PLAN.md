@@ -294,6 +294,9 @@ The user decided these on 2026-11-16:
 
 ## Later changes
 
+- 2026-11-17: the user kept the pie of the preferred level and removed
+  the bar chart of the same data. `BarChart` lost its `revealOrder`, which
+  only that slide used.
 - 2026-11-17: `RankColumns` and its slide are removed. Ranks hid how close
   the scores are: Foundational's places 3 to 5 were a tie of seven talks,
   chosen by the tie-break. The dot plot shows the same question with the

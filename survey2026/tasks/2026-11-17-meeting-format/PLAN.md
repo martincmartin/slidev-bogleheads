@@ -136,3 +136,20 @@ the struggle answers and the volunteers.
 - Correction: earlier notes and this task called estate planning a need
   that no talk covers. It is not on the 2026 form, but the group covered it
   recently. The speaker notes now say so.
+- 2026-11-17: the user: the respondents may be the more engaged members,
+  so "one in three of us is ready to help" says too much. The slides and
+  notes now give counts ("17 of 53", "17 possible talks or discussions"),
+  not shares of the membership. The talk's title is now "Keep the Talk,
+  Add the Conversation", with "Boston Bogleheads 2026 Survey Results" as
+  its subtitle.
+- 2026-11-17: "Volunteers" is a call to action, so it is now the last
+  slide, and the "Questions?" slide is gone: questions come while the call
+  to action is on the screen. The order of the end is "What We Heard", the
+  cloud of thanks, "Volunteers", then the backup.
+- 2026-11-17: the user asked to add "Would you be willing to help plan
+  Boston Bogleheads' quarterly financial education programs?", not as a
+  slide of its own. 3 yes, 10 maybe (13; 26% of the 50 who answered, 25%
+  of 53), 13 "No, but I'm happy to suggest ideas", 24 no, 3 no answer. 6
+  of the 13 would also present; 16 would do one or both. "Volunteers" now
+  shows two figures side by side, both out of 53 like the rest of the deck.
+  The 13 with ideas are in the speaker notes.

@@ -48,3 +48,10 @@ them); no other answer text is copied here.
   more phrase, "Comfortable, thanks to Boglehead principles", close to the
   words of a success story. The other success story stays off the
   slides.
+- 2026-11-17: the user found the Volunteers click too long, in full
+  sentences, and asked for a brief style. It is now "Pick your size:" and a
+  list: 90-min talk; 45-min talk; Lead a discussion; "What I've learned &
+  what I'm wondering". The younger-self idea is in the speaker notes.
+- 2026-11-17: the user asked the fourth "What We Heard" line to say also
+  that the slides are good reference later, on one line: "Keep posting
+  slides and notes: for those who can't come, and for later."
