@@ -1,6 +1,6 @@
 import assert from 'node:assert/strict'
 import { test } from 'node:test'
-import { interestTicks, noAnswerEquivalent, talkExtremes } from './slides.ts'
+import { interestByLevel, interestTicks, levelStrips, noAnswerEquivalent, talkExtremes } from './slides.ts'
 import type { Summary } from './summary.ts'
 import { APPROACH_ANSWERS, INTEREST_LEVELS, TALKS } from './survey-form.ts'
 import { loadSurvey } from './survey.ts'
@@ -37,4 +37,43 @@ test('talkExtremes gives the best and the worst talks, best first, and the numbe
   )
   assert.equal(extremes.between, TALKS.length - 4)
   assert.throws(() => talkExtremes(loadSurvey(summary), Math.floor(TALKS.length / 2) + 1), /needs a count/)
+})
+
+test('featuredTalks gives the top talks, then the talks with the largest gap between the end groups', () => {
+  // Overall, a later talk scores higher. Talk 0 also has the largest gap: approach 0 says Definitely, the last says Unlikely.
+  const summary: Summary = {
+    approaches: APPROACH_ANSWERS.map((answer) => ({ answer, count: 2 })),
+    interestLevels: INTEREST_LEVELS.map((level) => level.answer),
+    talks: TALKS.map((talk, talkIndex) => ({
+      topic: talk.topic,
+      levelCounts: APPROACH_ANSWERS.map((_answer, approachIndex) => {
+        if (talkIndex === 0) return approachIndex === 0 ? [0, 0, 0, 0, 2] : [0, 2, 0, 0, 0]
+        return [0, 1, 0, 0, talkIndex]
+      }),
+    })),
+  }
+  const result = interestByLevel(loadSurvey(summary), 2, 1)
+  const last = TALKS.length - 1
+  assert.deepEqual(
+    result.rows.map((row) => row.label),
+    [TALKS[last]?.shortName, TALKS[last - 1]?.shortName, TALKS[0]?.shortName],
+  )
+  assert.equal(result.series.length, APPROACH_ANSWERS.length)
+  // Each point refers to its series object.
+  for (const row of result.rows) {
+    row.points.forEach((point, index) => {
+      assert.equal(point.series, result.series[index])
+    })
+  }
+  // levelStrips highlights the same talks, in the same order, and has a dot for every talk in each row.
+  const strips = levelStrips(loadSurvey(summary), 2, 1)
+  assert.deepEqual(
+    strips.highlights.map((highlight) => highlight.label),
+    result.rows.map((row) => row.label),
+  )
+  assert.equal(strips.rows.length, APPROACH_ANSWERS.length)
+  for (const row of strips.rows) {
+    assert.equal(row.points.length, TALKS.length)
+    assert.equal(row.points.filter((point) => point.highlight !== undefined).length, 3)
+  }
 })

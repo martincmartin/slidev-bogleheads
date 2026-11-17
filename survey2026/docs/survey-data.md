@@ -44,10 +44,19 @@ the higher score over all respondents, then to the form's order
 
 The approach groups are small (the smallest has 5 respondents in the 2026
 data), so their scores have large steps and many ties. Before you say on a
-slide that two groups want different talks, run `pnpm level-differences`:
-it tests each pair of groups against chance. In the 2026 data, only the two
-end groups differ (task `tasks/2026-11-17-level-differences/`). It reads
-the CSV and prints aggregates only.
+slide that groups want different talks, or the same talks, run
+`pnpm level-differences`: it tests each claim against chance. That no
+difference is found does not show that two groups agree: for that, their
+agreement must be well above what unrelated tastes give.
+
+A claim is solid at $p < 0.05$ after a correction for the number of tests
+that could have given it (Bonferroni: 0.05 divided by that number). Below
+0.05 before the correction only, call it suggestive, in the narration and
+not on a slide. Above 0.05, make no claim of a difference. The choice of
+which talks to plan uses the means of all respondents, with no test: the
+test is only for claims that groups differ. For the 2026 data,
+see task `tasks/2026-11-17-level-differences/`. The script reads the CSV and
+prints aggregates only.
 
 ## The file
 

@@ -1,0 +1,9 @@
+Boglehead Basics       falls with level, p = 0.006
+Withdrawal Rates       falls with level, p = 0.040
+Bonds                  falls with level, p = 0.095
+REITs                  falls with level, p = 0.151
+Medicare               rises with level, p = 0.168
+Buying a House         falls with level, p = 0.233
+AI vs. Indexing        falls with level, p = 0.243
+Roth Conversions       rises with level, p = 0.320
+(25 talks tested; with 25 tests, about 1 would reach p < 0.05 by chance)

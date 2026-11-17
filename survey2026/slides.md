@@ -1,6 +1,8 @@
 ---
 theme: seriph
 title: Bogleheads Survey Summary 2026
+# The venue's projector is 1920 × 1200: see docs/venue.md.
+aspectRatio: 16/10
 ---
 
 # Bogleheads Survey 2026
@@ -83,14 +85,65 @@ Mean interest of the {{ respondentCount(survey) }} respondents. No answer counts
 </style>
 
 ---
-top: 5
+# The six most wanted talks: the sixth is Medicare in the 2026 data.
+top: 6
+contrasts: 1
+# The levels (1 Foundational … 4 Advanced) in the order they appear, one click each.
+# The note under the chart appears with level 1, whatever the order.
+reveal: [3, 2, 4, 1]
 ---
 
-# Most Wanted Talks, by Preferred Level
+# Three of Four Levels Want the Same Talks
 
 <script setup lang="ts">
 import { survey } from './lib/survey-data.ts'
-import { topTalkColumns } from './lib/slides.ts'
+import { clicksFromOrder } from './lib/charts.ts'
+import { peopleText } from './lib/labels.ts'
+import { MAX_INTEREST_SCORE, contrastNames, interestByLevel, interestTicks } from './lib/slides.ts'
 </script>
 
-<RankColumns :columns="topTalkColumns(survey, $frontmatter.top)" />
+Mean interest of each group in the most wanted talks, and in {{ contrastNames(survey, $frontmatter.top, $frontmatter.contrasts) }}.
+
+<DotPlot
+  v-bind="interestByLevel(survey, $frontmatter.top, $frontmatter.contrasts)"
+  :max="MAX_INTEREST_SCORE"
+  :ticks="interestTicks()"
+  :reveal-order="$frontmatter.reveal"
+/>
+
+<p v-click="clicksFromOrder($frontmatter.reveal, survey.approaches.length)[0]" class="dot-note">The exception: Foundational ({{ peopleText(survey.approaches[0]?.count ?? 0) }}), who differ most from Advanced.</p>
+
+<style>
+.dot-note {
+  margin-top: 1rem;
+  font-size: var(--chart-heading-size);
+  color: var(--chart-ink);
+}
+</style>
+
+---
+layout: center
+---
+
+# Questions?
+
+---
+# Backup, for questions: the talks that the level charts leave out.
+top: 2
+contrasts: 1
+---
+
+# How Each Level Rates All 25 Talks
+
+<script setup lang="ts">
+import { survey } from './lib/survey-data.ts'
+import { MAX_INTEREST_SCORE, interestTicks, levelStrips } from './lib/slides.ts'
+</script>
+
+Each dot is one talk: the mean interest of the group in it.
+
+<StripPlot
+  v-bind="levelStrips(survey, $frontmatter.top, $frontmatter.contrasts)"
+  :max="MAX_INTEREST_SCORE"
+  :ticks="interestTicks()"
+/>

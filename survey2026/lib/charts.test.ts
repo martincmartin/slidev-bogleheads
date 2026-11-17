@@ -1,6 +1,6 @@
 import assert from 'node:assert/strict'
 import { test } from 'node:test'
-import { formatShare, layoutPie, rankLinks, stackLabels, type RankColumn } from './charts.ts'
+import { clicksFromOrder, formatShare, layoutPie, stackLabels, swarmLevels } from './charts.ts'
 
 const GEOMETRY = {
   width: 800,
@@ -90,19 +90,21 @@ test('formatShare rounds to a whole percentage', () => {
   assert.equal(formatShare(11, 51), '22%')
 })
 
-test('rankLinks links the same item in neighbouring columns only', () => {
-  const [a, b, c] = [{}, {}, {}]
-  const column = (items: readonly object[]): RankColumn => ({
-    heading: '',
-    count: 0,
-    color: '',
-    entries: items.map((item) => ({ item, label: '' })),
-  })
-  // a is in columns 0 and 2 only: no link, because the columns are not neighbours.
-  const links = rankLinks([column([a, b]), column([c, b]), column([b, a, c])])
-  assert.deepEqual(links, [
-    { columnIndex: 0, fromRow: 1, toRow: 1 },
-    { columnIndex: 1, fromRow: 0, toRow: 2 },
-    { columnIndex: 1, fromRow: 1, toRow: 0 },
-  ])
+test('swarmLevels keeps dots apart, nearest the line first', () => {
+  // Far apart: all on the line.
+  assert.deepEqual(swarmLevels([0, 20, 40], 10), [0, 0, 0])
+  // Three at one x: on the line, then above, then below.
+  assert.deepEqual(swarmLevels([5, 5, 5], 10), [0, 1, -1])
+  // A dot 6 from another: the line clashes (6 < 10), level 1 does not (hypot(6, 10) > 10).
+  assert.deepEqual(swarmLevels([0, 6], 10), [0, 1])
+  // The result is in the order of the input.
+  assert.deepEqual(swarmLevels([6, 0], 10), [1, 0])
+})
+
+test('clicksFromOrder gives each series the click of its place in the order', () => {
+  // Series 3 first, then 2, 4 and 1.
+  assert.deepEqual(clicksFromOrder([3, 2, 4, 1], 4), [4, 2, 1, 3])
+  assert.deepEqual(clicksFromOrder([], 3), [false, false, false])
+  assert.throws(() => clicksFromOrder([1, 1, 2], 3), /each of 1 to 3 once/)
+  assert.throws(() => clicksFromOrder([1, 2], 3), /each of 1 to 3 once/)
 })

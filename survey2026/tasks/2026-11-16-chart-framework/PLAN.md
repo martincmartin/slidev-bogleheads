@@ -294,6 +294,10 @@ The user decided these on 2026-11-16:
 
 ## Later changes
 
+- 2026-11-17: `RankColumns` and its slide are removed. Ranks hid how close
+  the scores are: Foundational's places 3 to 5 were a tie of seven talks,
+  chosen by the tie-break. The dot plot shows the same question with the
+  scores. See `tasks/2026-11-17-level-differences/PLAN.md`.
 - 2026-11-17: the user asked for these changes, and they are made.
   - The pie shows each wedge's percentage, with the label's click. It is
     inside the wedge if its text fits, else just outside the rim.

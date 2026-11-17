@@ -1,6 +1,7 @@
-// Do the preferred-level groups differ in which talks they want, beyond what
-// chance gives with groups this small? Reads the CSV and prints aggregates
-// only: group sizes, mean scores and test results, no row and no free text.
+// Do the preferred-level groups want different talks, or the same talks?
+// Tests each claim against chance, with groups this small. Reads the CSV and
+// prints aggregates only: group sizes, mean scores and test results, no row
+// and no free text.
 // See tasks/2026-11-17-level-differences/.
 // Usage: node scripts/level-differences.ts <survey.csv> [--rounds N]
 
@@ -76,12 +77,69 @@ export function permutationShare(
   return (atLeast + 1) / (rounds + 1)
 }
 
+/** How alike two groups' interest is across the talks: the correlation of their mean scores, from -1 to 1. */
+export function agreement(left: readonly number[], right: readonly number[]): number {
+  const leftMean = mean(left)
+  const rightMean = mean(right)
+  let product = 0
+  let leftSquares = 0
+  let rightSquares = 0
+  left.forEach((value, index) => {
+    const other = (right[index] ?? 0) - rightMean
+    product += (value - leftMean) * other
+    leftSquares += (value - leftMean) ** 2
+    rightSquares += other ** 2
+  })
+  return product / Math.sqrt(leftSquares * rightSquares)
+}
+
+/** The share of random shuffles of `left`'s talks whose agreement with `right` is at least the real one: unrelated tastes. */
+export function unrelatedShare(left: readonly number[], right: readonly number[], rounds: number, random: () => number): number {
+  const observed = agreement(left, right)
+  const shuffled = [...left]
+  let atLeast = 0
+  for (let round = 0; round < rounds; round++) {
+    shuffle(shuffled, random)
+    if (agreement(shuffled, right) >= observed - 1e-12) atLeast++
+  }
+  return (atLeast + 1) / (rounds + 1)
+}
+
+/**
+ * The median agreement of two disjoint random subgroups of `same`, of the
+ * given sizes: what identical tastes give with groups this small. If the
+ * sizes do not fit in `same`, both shrink in proportion, which lowers the
+ * yardstick.
+ */
+export function identicalAgreement(
+  same: readonly Respondent[],
+  sizes: readonly [number, number],
+  rounds: number,
+  random: () => number,
+): number {
+  const scale = Math.min(1, same.length / (sizes[0] + sizes[1]))
+  const [first, second] = sizes.map((size) => Math.max(2, Math.floor(size * scale)))
+  const pool = [...same]
+  const results: number[] = []
+  for (let round = 0; round < rounds; round++) {
+    shuffle(pool, random)
+    results.push(agreement(talkMeans(pool.slice(0, first)), talkMeans(pool.slice(first, (first ?? 0) + (second ?? 0)))))
+  }
+  results.sort((a, b) => a - b)
+  return results[Math.floor(results.length / 2)] ?? 0
+}
+
 /** Shuffles `items` in place (Fisher–Yates). */
 function shuffle(items: unknown[], random: () => number): void {
   for (let index = items.length - 1; index > 0; index--) {
     const other = Math.floor(random() * (index + 1))
     ;[items[index], items[other]] = [items[other], items[index]]
   }
+}
+
+/** A share as a p value for the report, for example "0.004" or "< 0.001". */
+function formatP(share: number): string {
+  return share < 0.001 ? '< 0.001' : `= ${share.toFixed(3)}`
 }
 
 /** A seeded generator, so that a run gives the same output each time. */
@@ -141,8 +199,32 @@ function main(): number {
       const pattern = permutationShare(groups[first] ?? [], groups[second] ?? [], patternDifference, rounds, random)
       const level = permutationShare(groups[first] ?? [], groups[second] ?? [], levelDifference, rounds, random)
       console.log(
-        `${name(first)} vs ${name(second)}: shared top ${String(shared)}; which talks: p = ${pattern.toFixed(3)}; ` +
-          `overall level gap ${levelDifference(left, right).toFixed(2)}: p = ${level.toFixed(3)}`,
+        `${name(first)} vs ${name(second)}: shared top ${String(shared)}; which talks: p ${formatP(pattern)}; ` +
+          `overall level gap ${levelDifference(left, right).toFixed(2)}: p ${formatP(level)}`,
+      )
+    }
+  }
+
+  const largest = groups.reduce((best, group) => (group.length > best.length ? group : best), [] as Respondent[])
+  console.log(
+    `\nAgreement of each pair (1: same order of interest, 0: unrelated), how often unrelated tastes reach it ` +
+      `(${String(rounds)} shuffles), and what identical tastes give with groups of the same sizes ` +
+      `(random splits of the largest group):`,
+  )
+  for (let first = 0; first < groups.length; first++) {
+    for (let second = first + 1; second < groups.length; second++) {
+      const left = means[first] ?? []
+      const right = means[second] ?? []
+      const unrelated = unrelatedShare(left, right, rounds, random)
+      const identical = identicalAgreement(
+        largest,
+        [groups[first]?.length ?? 0, groups[second]?.length ?? 0],
+        Math.ceil(rounds / 5),
+        random,
+      )
+      console.log(
+        `${name(first)} vs ${name(second)}: agreement ${agreement(left, right).toFixed(2)}; ` +
+          `unrelated tastes: p ${formatP(unrelated)}; identical tastes give about ${identical.toFixed(2)}`,
       )
     }
   }

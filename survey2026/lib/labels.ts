@@ -1,8 +1,14 @@
-// How a chart shows a long label: a heading, and an optional description.
+// How a chart writes its labels: a long label as a heading and an optional
+// description, and a number of people.
 
 export interface LabelParts {
   readonly heading: string
   readonly description: string | undefined
+}
+
+/** A number of respondents for a chart, for example "5 people" or "1 person". */
+export function peopleText(count: number): string {
+  return `${String(count)} ${count === 1 ? 'person' : 'people'}`
 }
 
 const SEPARATORS = [' — ', ': ']

@@ -29,7 +29,8 @@ change a chart, a chart component or a chart token. Tasks:
   slide's frontmatter.
 - A computation of layout (positions, links) is a pure function in
   `lib/charts.ts`, with a test in `lib/charts.test.ts`.
-- The components lay out in fixed CSS px on the 980 px Slidev canvas. They do
+- The components lay out in fixed CSS px on the Slidev canvas (980 px wide;
+  its height is in `docs/venue.md`). They do
   not measure the page, so print and export give the same layout as the live
   slide.
 
@@ -59,10 +60,21 @@ change a chart, a chart component or a chart token. Tasks:
   A slide can set the CSS variables `--chart-bar-label-share`,
   `--chart-bar-track-share`, `--chart-bar-row-gap` and `--chart-bar-height`
   to fit more rows.
-- `RankColumns.vue`: columns of entries, best at the top. A curve links the
-  same item (the same object) in neighbouring columns. Every entry shows its
-  label, so each column reads on its own. An entry shows no value: the order
-  is the information. The boxes have one width, not a width from the value.
+- `DotPlot.vue`: rows on one scale (for example one row for each talk),
+  with one dot for each series (for example each level group), all on the
+  row's line. A legend above names the series and their sizes. The dots of
+  one series are not joined across rows: the rows are categories with no
+  order, so a line would show a trend that is not there. `revealOrder`
+  (from the slide's frontmatter) shows each series, its dots and its legend
+  entry, on a click of its own, in the given order (`clicksFromOrder`).
+- `StripPlot.vue`: one row for each group, with a dot for each item (for
+  example all 25 talks) on one scale. `swarmLevels` (`lib/charts.ts`) moves
+  dots up and down so that none hides another. Most dots are grey context;
+  the highlighted items have a colour (`--chart-highlight-N`) in every row,
+  and a legend names them. `featuredTalks` (`lib/slides.ts`) chooses the
+  talks of both level charts.
+- `ChartRuler.vue`: the ruler of `BarChart`, `DotPlot` and `StripPlot`: a
+  line with a label centred on each tick.
 
 ## Check a chart
 

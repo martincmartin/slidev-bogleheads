@@ -1,9 +1,9 @@
 // The chart inputs for each slide, made from the survey.
 
-import type { BarItem, PieItem, RankColumn, Tick } from './charts.ts'
+import type { BarItem, DotRow, DotSeries, PieItem, StripHighlight, StripRow, Tick } from './charts.ts'
 import { splitLabel } from './labels.ts'
 import { INTEREST_LEVELS } from './survey-form.ts'
-import { rankTalks, type RankedTalk, type Survey } from './survey.ts'
+import { meanScore, rankTalks, type RankedTalk, type Survey, type Talk } from './survey.ts'
 
 /** The highest interest score: the end of the scale of a score bar chart. */
 export const MAX_INTEREST_SCORE = Math.max(...INTEREST_LEVELS.map((level) => level.score))
@@ -59,15 +59,85 @@ export function talkExtremes(survey: Survey, count: number): TalkExtremes {
   }
 }
 
-/** For each approach, the `count` talks with the highest mean score over its respondents, by short name. */
-export function topTalkColumns(survey: Survey, count: number): RankColumn[] {
-  return survey.approaches.map((approach) => ({
-    heading: splitLabel(approach.answer).heading,
+/**
+ * The talks that the level charts show: the `top` talks over all
+ * respondents, then the `contrasts` other talks with the largest gap between
+ * the first and the last approach.
+ */
+export function featuredTalks(survey: Survey, top: number, contrasts: number): Talk[] {
+  const { approaches } = survey
+  const first = approaches[0]
+  const last = approaches[approaches.length - 1]
+  if (first === undefined || last === undefined) throw new Error('featuredTalks needs approaches')
+  const topTalks = rankTalks(survey.talks, approaches, approaches)
+    .slice(0, top)
+    .map((ranked) => ranked.talk)
+  const gap = (talk: Talk): number => Math.abs(meanScore(talk, [first]) - meanScore(talk, [last]))
+  const contrastTalks = survey.talks
+    .filter((talk) => !topTalks.includes(talk))
+    .sort((left, right) => gap(right) - gap(left))
+    .slice(0, contrasts)
+  return [...topTalks, ...contrastTalks]
+}
+
+/** The short names of the contrast talks of featuredTalks, for a slide, for example "Boglehead Basics". */
+export function contrastNames(survey: Survey, top: number, contrasts: number): string {
+  return featuredTalks(survey, top, contrasts)
+    .slice(top)
+    .map((talk) => talk.shortName)
+    .join(', ')
+}
+
+/** The input of a DotPlot of interest by approach. */
+export interface InterestByLevel {
+  readonly series: DotSeries[]
+  readonly rows: DotRow[]
+}
+
+/** Each approach's mean score for each featured talk (featuredTalks), one row for each talk. */
+export function interestByLevel(survey: Survey, top: number, contrasts: number): InterestByLevel {
+  const series = new Map(
+    survey.approaches.map((approach) => [
+      approach,
+      { label: splitLabel(approach.answer).heading, count: approach.count, color: approach.color },
+    ]),
+  )
+  const rows = featuredTalks(survey, top, contrasts).map((talk) => ({
+    label: talk.shortName,
+    points: survey.approaches.flatMap((approach) => {
+      const dotSeries = series.get(approach)
+      return dotSeries === undefined ? [] : [{ series: dotSeries, value: meanScore(talk, [approach]) }]
+    }),
+  }))
+  return { series: [...series.values()], rows }
+}
+
+/** The input of a StripPlot of interest in every talk, one row for each approach. */
+export interface LevelStrips {
+  readonly highlights: StripHighlight[]
+  readonly rows: StripRow[]
+}
+
+/**
+ * For each approach, the mean score of every talk. The featured talks
+ * (featuredTalks) are highlights, coloured --chart-highlight-1, -2, … in order.
+ */
+export function levelStrips(survey: Survey, top: number, contrasts: number): LevelStrips {
+  const highlights = new Map(
+    featuredTalks(survey, top, contrasts).map((talk, index) => [
+      talk,
+      { label: talk.shortName, color: `var(--chart-highlight-${String(index + 1)})` },
+    ]),
+  )
+  const rows = survey.approaches.map((approach) => ({
+    label: splitLabel(approach.answer).heading,
     count: approach.count,
     color: approach.color,
-    entries: rankTalks(survey.talks, [approach], survey.approaches).slice(0, count).map((ranked) => ({
-      item: ranked.talk,
-      label: ranked.talk.shortName,
-    })),
+    points: survey.talks.map((talk) => {
+      const highlight = highlights.get(talk)
+      const value = meanScore(talk, [approach])
+      return highlight === undefined ? { value } : { value, highlight }
+    }),
   }))
+  return { highlights: [...highlights.values()], rows }
 }

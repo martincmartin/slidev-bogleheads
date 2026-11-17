@@ -5,6 +5,7 @@
 import { computed } from 'vue'
 import { formatShare, type BarItem, type Tick } from '../lib/charts.ts'
 import ChartLabel from './ChartLabel.vue'
+import ChartRuler from './ChartRuler.vue'
 
 const props = withDefaults(
   defineProps<{
@@ -52,11 +53,7 @@ const valueText = (value: number): string =>
     </template>
     <template v-if="ticks.length > 0">
       <div class="bar-ruler-label"><slot name="ruler-label" /></div>
-      <div class="bar-ruler" :style="{ width: scaleWidth }">
-        <div v-for="tick in ticks" :key="tick.value" class="bar-tick" :style="{ left: `${fraction(tick.value) * 100}%` }">
-          <div class="bar-tick-label">{{ tick.label }}</div>
-        </div>
-      </div>
+      <ChartRuler class="bar-ruler" :ticks="ticks" :max="scaleMax" :style="{ width: scaleWidth }" />
     </template>
   </div>
 </template>
@@ -88,12 +85,6 @@ const valueText = (value: number): string =>
 .bar-ruler-label {
   align-self: start;
   margin-top: 0.4rem;
-  /* The tick labels hang below the line, on one line. */
-  height: calc(var(--chart-small-size) * 1.25 + 8px);
-}
-.bar-ruler {
-  position: relative;
-  border-top: 1px solid var(--chart-rule);
 }
 .bar-ruler-label {
   /* Level with the tick labels: 8 px below the ruler's 1 px line. */
@@ -102,23 +93,6 @@ const valueText = (value: number): string =>
   padding-right: 2.5em;
   font-size: var(--chart-small-size);
   line-height: 1.25;
-  color: var(--chart-ink-muted);
-}
-.bar-tick {
-  position: absolute;
-  top: 0;
-  height: 6px;
-  border-left: 1px solid var(--chart-rule);
-}
-.bar-tick-label {
-  position: absolute;
-  top: 8px;
-  left: 0;
-  width: max-content;
-  transform: translateX(-50%);
-  font-size: var(--chart-small-size);
-  line-height: 1.25;
-  text-align: center;
   color: var(--chart-ink-muted);
 }
 </style>

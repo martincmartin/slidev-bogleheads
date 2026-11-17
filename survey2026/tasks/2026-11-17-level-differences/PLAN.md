@@ -17,6 +17,9 @@ narration may say.
   It prints aggregates only (group sizes, mean scores, test results).
 - `evidence/survey-form.ts`: its copy of the form declaration.
 - `evidence/level-differences.out.txt`: its output for the CSV below.
+- `evidence/level-differences-with-agreement.ts` and `.out.txt`: the same
+  analysis with the agreement test (method 4), which the user's question
+  "can we say they want much the same talks?" asked for.
 
 The project has a live copy: `pnpm level-differences`.
 
@@ -42,6 +45,22 @@ attend" or no answer, then 1, 2 and 3.
      pattern of interest, not more or less interest overall.
    - Overall level: the gap between the two groups' mean scores over all
      talks.
+
+4. Agreement, to test a claim that two groups want the same talks. A
+   permutation test that finds no difference does not show that the groups
+   agree: with 5 people it has little power. So for each pair: the
+   agreement of the mean scores (their correlation over the 25 talks), and
+   two yardsticks with groups of the same sizes:
+   - Unrelated tastes: shuffle one group's talks 20,000 times, and count how
+     often the agreement is at least the real one.
+   - Identical tastes: split the largest group (26 people) at random into
+     two disjoint groups of the pair's sizes, and take the median agreement.
+     If the sizes do not fit in 26, both shrink in proportion, which lowers
+     this yardstick.
+
+   Noise cannot make two independent groups agree, so a high agreement is
+   evidence for the same tastes, and not only an absence of evidence
+   against them.
 
 The permutation test needs no assumption about the shape of the scores, and
 it is exact for small groups. It needs each respondent's answers, which
@@ -72,14 +91,38 @@ gap is more than twice its noise.
 
 The results did not change from 52 to 53 respondents.
 
+Agreement (method 4):
+
+- Foundational (5) and Foundations + intermediate (11): 0.28. Unrelated
+  tastes reach it 9% of the time. Identical tastes give about 0.55.
+- Foundations + intermediate (11) and Mostly intermediate (26): 0.75.
+  Unrelated tastes never reached it. Identical tastes give about 0.64.
+- Mostly intermediate (26) and Advanced (11): 0.77. Unrelated tastes never
+  reached it. Identical tastes give about 0.64.
+- Foundations + intermediate (11) and Advanced (11): 0.57. Unrelated tastes
+  reach it 0.2% of the time. Identical tastes give about 0.65.
+- Foundational (5) and Advanced (11): 0.01, which unrelated tastes reach
+  48% of the time.
+
+In the Foundational group, the spread of the mean scores over the talks
+(0.40) is no larger than the noise of a mean of 5 people (0.44). In the
+other groups, 46% to 66% of the spread is more than noise.
+
 ## Conclusions
 
-- No two neighbouring groups differ beyond chance. That includes the
-  Advanced group's top 5 (Medicare, RMDs, Roth Conversions), which looks
-  different on the rank slide: those talks are only 0.3 to 0.4 points above
-  the neighbouring group.
+- The three larger groups (47 of 53 people) like much the same talks. Their
+  agreement is far beyond what unrelated tastes give, and as high as what
+  identical tastes give with groups of these sizes. The Advanced group's
+  own top 5 (Medicare, RMDs, Roth Conversions) does not change this: those
+  talks are only 0.3 to 0.4 points above the neighbouring group.
+- For the Foundational group (5 people), the data cannot tell. Its agreement
+  with its neighbour is between what unrelated and identical tastes give,
+  and its own order of the talks is mostly noise. "Neighbouring groups want
+  much the same talks" is not shown for it: no difference was found, but
+  that is an absence of evidence.
 - The two ends differ: Foundational and Advanced, mainly on Boglehead Basics
-  and Withdrawal Rates.
+  and Withdrawal Rates. This is the one claim about the Foundational group
+  that the data support.
 - No group is more or less keen overall, beyond chance.
 - The rank slide makes differences look larger than they are: many talks
   are within 0.1 to 0.2 points, so small changes in score reorder the
@@ -94,14 +137,71 @@ mean by 0.6.
 
 The user does not want statistical words on the slides or in the narration.
 
-> "Interests shift gradually from left to right. Neighbouring groups are
-> close; none differs from the next by more than chance would give. But the
-> two ends do differ: newcomers want withdrawal rates and the Boglehead
-> basics, and advanced members don't. Taxes and the open discussion are at
-> the top for three of the four groups. The newcomer column is only five
-> people, so treat its order as a hint."
+> "The three larger groups, almost 90% of us, want much the same talks,
+> with taxes and the open discussion at the top for all three. Only five
+> people asked for the most foundational level, too few to say much about
+> their order. But they do differ from the advanced members, most of all on
+> the Boglehead basics and withdrawal rates."
 
-## Open: how to show this on a slide
+An earlier version said "one thing is clear: they want withdrawal rates
+and the Boglehead basics". The trend test below shows that neither talk is
+certain on its own, so the narration names them as where the difference
+shows most.
 
-See the options in the conversation of 2026-11-17. To be decided by the
-user.
+The first narration said "neighbouring groups are close". The user pointed
+out that this is not shown for the Foundational group, which led to
+method 4.
+
+## How to show this on a slide
+
+Decided by the user, 2026-11-17: the dot plot (slide "Three of Four Levels
+Want the Same Talks") is the one slide in the talk, with a click for each
+level and a note that names the exception. The strip plot of all 25 talks
+is a backup after "Questions?". The rank columns slide is removed: in the
+2026 data, Foundational's places 3 to 5 were a tie of seven talks at 1.60,
+so the tie-break (the scores of everyone) chose most of that column, and
+the top places of the other levels differ by 0.09 of 3.
+
+## Trend by level, 2026-11-17
+
+The user asked whether to add Medicare to the dot plot: its mean rises
+from 1.20 (Foundational) to 2.00 (Advanced). Test: for each talk, the
+covariance of level (0 to 3) and score over the respondents, against
+20,000 random relabellings (`evidence/trend.ts`, `evidence/trend.out.txt`).
+
+- Boglehead Basics falls with level, $p = 0.006$; Withdrawal Rates falls,
+  $p = 0.04$. Medicare rises, $p = 0.17$: not beyond chance.
+- With 25 talks tested, about one reaches $p < 0.05$ by chance. With a
+  correction for 25 tests (Bonferroni, $0.05 / 25 = 0.002$), no single
+  talk passes, not even Boglehead Basics. The solid finding stays the one
+  above: the two end groups differ overall ($p = 0.004$, over 6 pairs).
+  Boglehead Basics and Withdrawal Rates are where that difference shows
+  most, but neither is certain on its own.
+
+Recommendation: do not show Medicare as a talk that rises with level.
+
+## Significance levels, 2026-11-17
+
+The user asked which $p$ level these decisions use, and whether it fits.
+
+- Used: $\alpha = 0.05$, Bonferroni-corrected for the tests that could
+  have given the claim. 6 pairs of levels: $0.0083$; Foundational vs
+  Advanced ($p = 0.004$) passes. 25 talks: $0.002$; none passes.
+- Holm gives the same results here: the smallest $p$ of each family meets
+  the same limit as Bonferroni. Benjamini–Hochberg at a false discovery
+  rate of 10% also passes no talk ($0.006 > 0.1/25 = 0.004$); at 15% it
+  passes Boglehead Basics only.
+- Medicare was not chosen by its trend: it is the sixth talk overall, and
+  the user asked about it for that. So its own $p = 0.17$ needs no
+  correction, and it is still weak: a trend that strong comes about one
+  time in six by chance.
+- Why 0.05 with a correction is right for claims: a slide that says a
+  group differs is a statement of fact to the members, and the 2026 groups
+  are small (5 to 26). It is too strict for planning, where a wrong guess
+  costs one less popular talk: so planning uses the means of all
+  respondents, with no test.
+- Rule (in `docs/survey-data.md`): solid after correction; suggestive
+  (narration only) below 0.05 before correction; else no claim.
+
+Medicare is added to the slide 6 dot plot as the sixth most wanted talk
+(`top: 6`). The narration must not say that Medicare rises with level.

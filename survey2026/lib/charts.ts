@@ -30,19 +30,48 @@ export function formatShare(value: number, total: number): string {
   return `${String(Math.round((100 * value) / total))}%`
 }
 
-/** One entry of a RankColumns column. Entries with the same `item` are linked. */
-export interface RankEntry {
-  readonly item: object
+/** One series of a DotPlot, for example a group of respondents. */
+export interface DotSeries {
   readonly label: string
+  /** The number of respondents in the series. */
+  readonly count: number
+  /** A CSS colour. */
+  readonly color: string
 }
 
-/** One column of a RankColumns chart, best entry first. */
-export interface RankColumn {
-  readonly heading: string
-  /** The number of respondents in this column. */
-  readonly count: number
+/** One dot of a DotPlot. */
+export interface DotPoint {
+  readonly series: DotSeries
+  readonly value: number
+}
+
+/** A highlighted item of a StripPlot, for example one talk, with its colour in every row. */
+export interface StripHighlight {
+  readonly label: string
+  /** A CSS colour. */
   readonly color: string
-  readonly entries: readonly RankEntry[]
+}
+
+/** One dot of a StripPlot. A dot with no highlight is context, in grey. */
+export interface StripPoint {
+  readonly value: number
+  readonly highlight?: StripHighlight
+}
+
+/** One row of a StripPlot: a group, and one dot for each item. */
+export interface StripRow {
+  readonly label: string
+  /** The number of respondents in the group. */
+  readonly count: number
+  /** The group's CSS colour. */
+  readonly color: string
+  readonly points: readonly StripPoint[]
+}
+
+/** One row of a DotPlot: a label, and one dot for each series. */
+export interface DotRow {
+  readonly label: string
+  readonly points: readonly DotPoint[]
 }
 
 export interface Point {
@@ -248,24 +277,45 @@ function p(point: Point): string {
   return `${point.x.toFixed(2)} ${point.y.toFixed(2)}`
 }
 
-/** A link between the same item in two neighbouring columns. */
-export interface RankLink {
-  /** The left column. The right column is the next one. */
-  readonly columnIndex: number
-  readonly fromRow: number
-  readonly toRow: number
+/**
+ * Lays out dots on a line as a swarm: each dot keeps its x, and moves up or
+ * down by whole steps of `diameter` until it is at least `diameter` from each
+ * dot placed before it. Dots are placed from left to right, and each takes
+ * the free level nearest the line (0, then 1, -1, 2, -2, …). Returns the
+ * level of each dot, in the order of `xs`: its offset is level × diameter.
+ */
+export function swarmLevels(xs: readonly number[], diameter: number): number[] {
+  const order = xs.map((x, index) => ({ x, index })).sort((a, b) => a.x - b.x || a.index - b.index)
+  const placed: { readonly x: number; readonly level: number }[] = []
+  const levels = new Array<number>(xs.length).fill(0)
+  for (const { x, index } of order) {
+    const near = placed.filter((dot) => x - dot.x < diameter)
+    let level = 0
+    for (let step = 0; near.some((dot) => clash(dot, x, level, diameter)); step++) {
+      level = step % 2 === 0 ? step / 2 + 1 : -(step + 1) / 2
+    }
+    placed.push({ x, level })
+    levels[index] = level
+  }
+  return levels
 }
 
-/** The links between entries with the same item in neighbouring columns. */
-export function rankLinks(columns: readonly RankColumn[]): RankLink[] {
-  const links: RankLink[] = []
-  columns.forEach((column, columnIndex) => {
-    const next = columns[columnIndex + 1]
-    if (next === undefined) return
-    column.entries.forEach((entry, fromRow) => {
-      const toRow = next.entries.findIndex((nextEntry) => nextEntry.item === entry.item)
-      if (toRow >= 0) links.push({ columnIndex, fromRow, toRow })
-    })
-  })
-  return links
+function clash(dot: { readonly x: number; readonly level: number }, x: number, level: number, diameter: number): boolean {
+  return Math.hypot(x - dot.x, (level - dot.level) * diameter) < diameter - 1e-9
+}
+
+/**
+ * The click at which each of `count` series appears, from the order in which
+ * they appear: their 1-based positions, for example [3, 2, 4, 1] shows the
+ * third series at click 1. An empty order gives false for each series, which
+ * v-click reads as "no click": all show at once. Throws if the order is not
+ * each of 1 to `count` once.
+ */
+export function clicksFromOrder(order: readonly number[], count: number): (number | false)[] {
+  if (order.length === 0) return new Array<false>(count).fill(false)
+  const sorted = [...order].sort((a, b) => a - b)
+  if (sorted.length !== count || sorted.some((position, index) => position !== index + 1)) {
+    throw new Error(`The reveal order must hold each of 1 to ${String(count)} once: ${JSON.stringify(order)}`)
+  }
+  return Array.from({ length: count }, (_unused, index) => order.indexOf(index + 1) + 1)
 }

@@ -10,6 +10,8 @@ HTML build, for example on GitHub Pages.
   holds survey data, or add an analysis for a chart: `docs/survey-data.md`.
 - Before you add or change a chart, a chart component or a chart token:
   `docs/charts.md`.
+- Before you change the aspect ratio, a colour, a text size, the colour
+  scheme or the theme: `docs/venue.md`.
 - Before you edit slides, a component or a style: the `slidev-practices`
   skill.
 - Before you write or review TypeScript: the `typescript-practices` skill.
@@ -23,7 +25,7 @@ HTML build, for example on GitHub Pages.
 - `pnpm summarize`: writes `data/summary.json` from `survey.csv`.
 - `pnpm export`: a PDF with one page for each click.
 - `pnpm level-differences`: tests whether the preferred-level groups want
-  different talks. Aggregates only.
+  different talks, or the same talks. Aggregates only.
 - `pnpm browsers <dir>`: after `pnpm build`, saves each click in Chromium,
   Firefox and WebKit, offline, and lists page errors and outside requests.
 

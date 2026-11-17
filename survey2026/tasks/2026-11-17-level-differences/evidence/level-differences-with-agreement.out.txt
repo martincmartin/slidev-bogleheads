@@ -1,0 +1,52 @@
+Respondents: 53. Groups: Foundational (5), Found.+inter. (11), Mostly inter. (26), Advanced (11).
+
+Mean score of each talk (0 Unlikely or no answer … 3 Definitely), and its rank in the group:
+Talk                    Foundational    Found.+inter.   Mostly inter.   Advanced        
+Asset Allocation        1.60 #3         1.82 #8         1.42 #11        1.36 #10        
+Withdrawal Rates        2.20 #1         2.09 #5         1.81 #3         1.18 #14        
+Emotions                1.40 #10        1.27 #18        1.42 #11        0.91 #20        
+AI vs. Indexing         1.60 #3         2.18 #3         1.81 #3         1.27 #12        
+REITs                   1.60 #3         1.36 #17        1.19 #18        0.82 #21        
+Policy Statement        1.00 #16        1.27 #18        1.38 #13        1.18 #14        
+Disability & Life Ins.  1.20 #11        1.18 #22        0.73 #24        1.00 #19        
+Bonds                   1.60 #3         2.18 #3         1.46 #10        1.18 #14        
+Stocks                  1.20 #11        1.55 #13        1.15 #19        1.09 #18        
+Taxes                   1.00 #16        2.45 #1         2.12 #1         2.00 #2         
+Tax-Loss Harvesting     0.80 #22        1.82 #8         1.38 #13        1.18 #14        
+Buying a House          1.00 #16        0.82 #25        0.65 #25        0.45 #25        
+Social Security         1.60 #3         1.82 #8         1.38 #13        1.64 #6         
+Gold                    0.40 #25        1.00 #23        0.96 #23        0.73 #23        
+Long-Term Care          0.80 #22        1.91 #7         1.12 #21        1.36 #10        
+Medicare                1.20 #11        1.45 #16        1.65 #6         2.00 #2         
+Resources               1.20 #11        1.55 #13        1.23 #16        1.55 #8         
+Roth Conversions        1.00 #16        2.00 #6         1.81 #3         1.91 #4         
+RMDs                    1.60 #3         1.27 #18        1.58 #7         1.82 #5         
+Charitable Giving       1.00 #16        0.91 #24        1.23 #16        1.27 #12        
+Annuities               1.00 #16        1.27 #18        1.15 #19        0.82 #21        
+TIPS                    1.60 #3         1.64 #12        1.54 #9         1.64 #6         
+Cybersecurity           0.80 #22        1.73 #11        1.58 #7         1.45 #9         
+Open Discussion         1.20 #11        2.36 #2         1.88 #2         2.09 #1         
+Boglehead Basics        1.80 #2         1.55 #13        1.00 #22        0.55 #24        
+
+Shared top 5 (ties at the cut counted in), and permutation tests (20000 rounds):
+Foundational (5) vs Found.+inter. (11): shared top 3; which talks: p = 0.398; overall level gap 0.36: p = 0.246
+Foundational (5) vs Mostly inter. (26): shared top 2; which talks: p = 0.123; overall level gap 0.13: p = 0.714
+Foundational (5) vs Advanced (11): shared top 1; which talks: p = 0.004; overall level gap 0.04: p = 0.922
+Found.+inter. (11) vs Mostly inter. (26): shared top 4; which talks: p = 0.593; overall level gap 0.23: p = 0.329
+Found.+inter. (11) vs Advanced (11): shared top 2; which talks: p = 0.272; overall level gap 0.32: p = 0.250
+Mostly inter. (26) vs Advanced (11): shared top 3; which talks: p = 0.412; overall level gap 0.09: p = 0.745
+
+Agreement of each pair (1: same order of interest, 0: unrelated), how often unrelated tastes reach it (20000 shuffles), and what identical tastes give with groups of the same sizes (random splits of the largest group):
+Foundational (5) vs Found.+inter. (11): agreement 0.28; unrelated tastes: p = 0.093; identical tastes give about 0.55
+Foundational (5) vs Mostly inter. (26): agreement 0.25; unrelated tastes: p = 0.119; identical tastes give about 0.57
+Foundational (5) vs Advanced (11): agreement 0.01; unrelated tastes: p = 0.478; identical tastes give about 0.55
+Found.+inter. (11) vs Mostly inter. (26): agreement 0.75; unrelated tastes: p < 0.001; identical tastes give about 0.64
+Found.+inter. (11) vs Advanced (11): agreement 0.57; unrelated tastes: p = 0.002; identical tastes give about 0.65
+Mostly inter. (26) vs Advanced (11): agreement 0.77; unrelated tastes: p < 0.001; identical tastes give about 0.64
+
+Largest gaps, Foundational (5) minus Advanced (11):
+  Boglehead Basics: +1.25
+  Withdrawal Rates: +1.02
+  Taxes: -1.00
+  Roth Conversions: -0.91
+  Open Discussion: -0.89
