@@ -21,8 +21,8 @@ const USAGE = `usage: node scripts/summarize.ts [--check] [--if-present]
   --if-present  If survey.csv is not there, keep data/summary.json and exit 0.`
 
 const ROOT = join(dirname(fileURLToPath(import.meta.url)), '..')
-const CSV_PATH = join(ROOT, 'survey.csv')
-const SUMMARY_PATH = join(ROOT, 'data', 'summary.json')
+export const CSV_PATH = join(ROOT, 'survey.csv')
+export const SUMMARY_PATH = join(ROOT, 'data', 'summary.json')
 
 /** One response: the answer text for each column title. */
 export type Row = Readonly<Record<string, string | undefined>>
@@ -91,6 +91,20 @@ function readIfPresent(path: string): string | undefined {
   return existsSync(path) ? readFileSync(path, 'utf8') : undefined
 }
 
+/** The text of the summary of the CSV at `csvPath`. Throws if the CSV does not match the form. */
+export function summaryText(csvPath: string): string {
+  const rows = csvParse(readFileSync(csvPath, 'utf8'))
+  return formatSummary(summarize(rows, rows.columns))
+}
+
+/** Writes `text` to `summaryPath` if the file holds other text. Returns true if it wrote. */
+export function writeSummary(text: string, summaryPath: string): boolean {
+  if (readIfPresent(summaryPath) === text) return false
+  mkdirSync(dirname(summaryPath), { recursive: true })
+  writeFileSync(summaryPath, text)
+  return true
+}
+
 function main(): void {
   let options: { readonly check: boolean; readonly ifPresent: boolean }
   try {
@@ -119,26 +133,21 @@ function main(): void {
 
   let text: string
   try {
-    const rows = csvParse(readFileSync(CSV_PATH, 'utf8'))
-    text = formatSummary(summarize(rows, rows.columns))
+    text = summaryText(CSV_PATH)
   } catch (error) {
     console.error(`summarize: ${error instanceof Error ? error.message : String(error)}`)
     process.exitCode = 1
     return
   }
 
-  const current = readIfPresent(SUMMARY_PATH)
   if (options.check) {
-    if (current !== text) {
+    if (readIfPresent(SUMMARY_PATH) !== text) {
       console.error('summarize: data/summary.json is out of date. Run pnpm summarize.')
       process.exitCode = 1
     }
     return
   }
-  if (current === text) return
-  mkdirSync(dirname(SUMMARY_PATH), { recursive: true })
-  writeFileSync(SUMMARY_PATH, text)
-  console.error('summarize: wrote data/summary.json')
+  if (writeSummary(text, SUMMARY_PATH)) console.error('summarize: wrote data/summary.json')
 }
 
 if (import.meta.main) main()
