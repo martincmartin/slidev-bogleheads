@@ -1,0 +1,29 @@
+// The format of data/summary.json, which scripts/summarize.ts writes and the
+// deck reads. It holds counts only: no answer text from a respondent.
+
+export interface ApproachSummary {
+  /** The answer text, as in lib/survey-form.ts. */
+  readonly answer: string
+  /** The number of respondents who gave this answer. */
+  readonly count: number
+}
+
+export interface TalkSummary {
+  /** The topic, as in lib/survey-form.ts. */
+  readonly topic: string
+  /**
+   * levelCounts[approachIndex][levelIndex] is the number of respondents with
+   * that approach who gave that interest level. The indexes follow
+   * Summary.approaches and Summary.interestLevels.
+   */
+  readonly levelCounts: readonly (readonly number[])[]
+}
+
+export interface Summary {
+  /** In the order of APPROACH_ANSWERS. */
+  readonly approaches: readonly ApproachSummary[]
+  /** The answer texts of INTEREST_LEVELS, in their order. */
+  readonly interestLevels: readonly string[]
+  /** In the order of TALKS. */
+  readonly talks: readonly TalkSummary[]
+}

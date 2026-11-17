@@ -1,0 +1,44 @@
+rows 48
+0 "Timestamp" answered 48 distinct 48
+1 "Which approach to a Bogleheads talk would you most prefer?" answered 48 distinct 4
+2 "How interested are you in attending each of these talks? [Asset Allocation: What Percentage Should Be in Stock" answered 45 distinct 4
+3 "How interested are you in attending each of these talks? [Safe Withdrawal Rates: The 4% Rule, When to Retire, " answered 47 distinct 4
+4 "How interested are you in attending each of these talks? [Emotions and Investing: Financial News, FOMO, Panic " answered 45 distinct 4
+5 "How interested are you in attending each of these talks? [If AI's So Smart, Should I Still Index?]" answered 46 distinct 4
+6 "How interested are you in attending each of these talks? [REITs: Real Estate Investment Trusts]" answered 47 distinct 4
+7 "How interested are you in attending each of these talks? [How to Write an Investment Policy Statement]" answered 47 distinct 4
+8 "How interested are you in attending each of these talks? [Understanding Disability & Life Insurance]" answered 46 distinct 4
+9 "How interested are you in attending each of these talks? [Understanding Bonds]" answered 47 distinct 4
+10 "How interested are you in attending each of these talks? [Understanding Stocks]" answered 46 distinct 4
+11 "How interested are you in attending each of these talks? [Tax Planning & Estimated Taxes]" answered 46 distinct 4
+12 "How interested are you in attending each of these talks? [Tax-Loss Harvesting]" answered 46 distinct 4
+13 "How interested are you in attending each of these talks? [Buying a House]" answered 45 distinct 4
+14 "How interested are you in attending each of these talks? [Social Security]" answered 46 distinct 4
+15 "How interested are you in attending each of these talks? [Gold Investing]" answered 46 distinct 4
+16 "How interested are you in attending each of these talks? [Long-Term Care Insurance]" answered 47 distinct 4
+17 "How interested are you in attending each of these talks? [Navigating Medicare]" answered 46 distinct 4
+18 "How interested are you in attending each of these talks? [Sharing Financial Resources: Books, Blogs, Podcasts," answered 47 distinct 4
+19 "How interested are you in attending each of these talks? [Roth Conversions]" answered 47 distinct 4
+20 "How interested are you in attending each of these talks? [Required Minimum Distributions (RMDs)]" answered 45 distinct 4
+21 "How interested are you in attending each of these talks? [Charitable Giving Strategies]" answered 46 distinct 4
+22 "How interested are you in attending each of these talks? [Annuities]" answered 47 distinct 4
+23 "How interested are you in attending each of these talks? [TIPS]" answered 47 distinct 4
+24 "How interested are you in attending each of these talks? [Cybersecurity]" answered 46 distinct 4
+25 "How interested are you in attending each of these talks? [Open Discussion: Sharing Financial Questions, Challe" answered 46 distinct 4
+26 "Optional - Any other topics you'd be interested in?" answered 16 distinct 16
+27 "Format: How would you prefer our meetings to be structured?\nSelect all you prefer, you can select more than on" answered 47 distinct 13
+28 "Is there a financial topic or question that you are currently struggling with that you would be willing to sha" answered 12 distinct 12
+29 "Would you be interested in presenting on or leading a discussion about a financial topic?" answered 44 distinct 3
+30 "If yes or maybe, what financial topic(s) would you be interested in presenting or discussing?\n" answered 8 distinct 8
+31 "Do you know someone who might be interested in presenting or leading a discussion on a financial topic?" answered 45 distinct 1
+32 "If yes or maybe, please tell us about them or their area of expertise." answered 0 distinct 0
+33 "Would you be willing to help plan Boston Bogleheads' quarterly financial education programs?" answered 45 distinct 4
+34 "Would you like us to contact you about presenting, leading a discussion, or helping with program planning?" answered 48 distinct 2
+35 "Any other comments/feedback?" answered 16 distinct 16
+36 "Name" answered 9 distinct 9
+37 "Email" answered 9 distinct 9
+38 "How interested are you in attending each of these talks? [Understanding the Basic Philosophies of Boglehead In" answered 46 distinct 4
+11 "Foundations + intermediate"
+10 "Advanced"
+23 "Mostly intermediate/deeper"
+4 "Foundational and accessible"

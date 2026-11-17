@@ -1,0 +1,11 @@
+node_modules
+.DS_Store
+dist
+*.local
+.vite-inspect
+.remote-assets
+components.d.ts
+
+# Survey responses: names, email addresses and free text. Never commit.
+# See docs/survey-data.md.
+survey.csv

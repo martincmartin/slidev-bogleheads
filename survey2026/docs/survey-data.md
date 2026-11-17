@@ -1,0 +1,82 @@
+# Survey data
+
+This doc covers `survey.csv`: what it holds, which of its data is personal,
+what may go into the deck, and how the deck gets its numbers from it. Read it
+before you read, copy, import or analyse the CSV, add a file that holds
+survey data, or add an analysis for a chart. Tasks:
+`tasks/2026-11-16-chart-framework/`.
+
+## From the CSV to the slides
+
+- `survey.csv` is not in git (`.gitignore`). Each person who has it puts it in
+  the project root.
+- `lib/survey-form.ts` declares the questions that the charts use: each
+  answer text, in the form's order, and for each talk its short name.
+  The interest score of each level is there too.
+- `scripts/summarize.ts` reads the CSV, checks it against the form, and
+  writes `data/summary.json` (format: `lib/summary.ts`). The JSON holds counts
+  only. It is in git, so the deck builds without the CSV.
+- `pnpm dev`, `pnpm build` and `pnpm export` run the script first, if the CSV
+  is there. `pnpm validate` fails if the JSON is out of date.
+- `lib/survey.ts` makes objects from the JSON and the form, and computes the
+  scores and the rankings. `lib/slides.ts` makes each chart's input from them.
+
+To add an analysis: declare its question in `lib/survey-form.ts`, add its
+counts to `summarize` and `Summary`, and compute from the counts in
+`lib/survey.ts`. Store counts in the JSON, not values that the deck can
+compute from counts.
+
+The script is in TypeScript, so that the script and the deck share
+`lib/survey-form.ts`: see the task for the comparison with Python, R and
+Rust. If an analysis needs statistics that TypeScript does not have, a script
+in another language can write its own JSON of numbers.
+
+## Interest score
+
+A talk's score is the mean, over a group of respondents, of each
+respondent's level score (`INTEREST_LEVELS` in `lib/survey-form.ts`). No
+answer scores the same as "Unlikely to attend". A tie in a ranking goes to
+the higher score over all respondents, then to the form's order
+(`topTalks` in `lib/survey.ts`).
+
+The approach groups are small (the smallest has 4 respondents in the 2026
+data), so their scores have large steps and many ties.
+
+## The file
+
+`survey.csv` is the export of the survey form: one row for each response, one
+column for each question. A quoted field can hold commas and line breaks, and
+some column titles hold line breaks. Use a CSV parser, not a split on commas.
+
+Kinds of column:
+
+- Single choice: one answer from a fixed list, for example "Which approach to
+  a Bogleheads talk would you most prefer?".
+- Likert grid: the "How interested are you in attending each of these talks?
+  [<talk>]" columns. Each has the same four levels.
+- Multi-select: the answers are joined with `, ` in one field, for example
+  "Format: How would you prefer our meetings to be structured?".
+- Free text: the "Optional", "If yes or maybe", "Is there a financial topic"
+  and "Any other comments" columns.
+- Personal: `Name`, `Email` and `Timestamp`.
+
+An empty field means that the respondent did not answer. Count only the
+answers, and say on the slide how many respondents answered.
+
+## Personal data
+
+The `Name` and `Email` columns identify people. A free-text answer can also
+identify a person.
+
+- Never put the CSV, or a row of it, into the deck or into a file that the
+  deck imports. A built deck is public when it is deployed.
+- Never copy the CSV, or a row of it, into a task directory. Record its
+  SHA-256 instead.
+- A chart gets counts only. If a slide must quote a free-text answer, ask the
+  user first.
+
+## Answer order
+
+The CSV gives the answers in the order of the responses, not in the order of
+the question. For a question whose answers have an order (levels, Likert
+scales), declare the order in `lib/survey-form.ts` and count into it.

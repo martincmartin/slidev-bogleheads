@@ -1,0 +1,27 @@
+{
+  "name": "survey2026",
+  "type": "module",
+  "private": true,
+  "scripts": {
+    "summarize": "node scripts/summarize.ts",
+    "dev": "node scripts/summarize.ts --if-present && slidev --open",
+    "build": "node scripts/summarize.ts --if-present && slidev build",
+    "export": "node scripts/summarize.ts --if-present && slidev export --with-clicks",
+    "test": "node --test 'lib/**/*.test.ts' 'scripts/**/*.test.ts'",
+    "typecheck": "tsc -p .",
+    "validate": "node scripts/summarize.ts --check --if-present && tsc -p . && pnpm test && slidev build"
+  },
+  "dependencies": {
+    "@slidev/cli": "^53.1.0",
+    "@slidev/theme-default": "latest",
+    "@slidev/theme-seriph": "latest",
+    "vue": "^3.5.33"
+  },
+  "devDependencies": {
+    "@types/d3-dsv": "^3.0.7",
+    "@types/node": "^26.6.6",
+    "d3-dsv": "3.0.2",
+    "playwright-chromium": "^1.65.1",
+    "typescript": "^7.0.2"
+  }
+}

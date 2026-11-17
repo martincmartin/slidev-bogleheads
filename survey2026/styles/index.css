@@ -1,0 +1,37 @@
+/*
+ * The chart tokens. Every chart takes its colours and text sizes from these
+ * variables, so a theme can set them. The values here are placeholders until
+ * the deck has a theme. See docs/charts.md.
+ *
+ * The approach colours are an ordinal ramp of one hue (least to most
+ * advanced), checked with the dataviz skill's validate_palette.js --ordinal
+ * against the slide background (#ffffff light, #121212 dark).
+ */
+:root {
+  --chart-ink: #181818;
+  --chart-ink-muted: #555b61;
+  --chart-rule: #a9afb5;
+  --chart-box: #eef1f4;
+  --chart-surface: #ffffff;
+  --chart-bar: #3987e5;
+  --chart-approach-1: #86b6ef;
+  --chart-approach-2: #3987e5;
+  --chart-approach-3: #1c5cab;
+  --chart-approach-4: #0d366b;
+  --chart-heading-size: 20px;
+  --chart-description-size: 16px;
+  --chart-small-size: 14px;
+}
+
+html.dark {
+  --chart-ink: #dddddd;
+  --chart-ink-muted: #a7adb3;
+  --chart-rule: #5c6268;
+  --chart-box: #23272b;
+  --chart-surface: #121212;
+  --chart-bar: #3987e5;
+  --chart-approach-1: #184f95;
+  --chart-approach-2: #2a78d6;
+  --chart-approach-3: #6da7ec;
+  --chart-approach-4: #b7d3f6;
+}
