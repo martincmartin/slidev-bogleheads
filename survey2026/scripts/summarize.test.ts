@@ -6,14 +6,16 @@ import {
   FORMAT_OPTIONS,
   FORMAT_QUESTION,
   INTEREST_LEVELS,
+  KNOW_SOMEONE_QUESTION,
   OTHER_TOPICS_QUESTION,
+  PRESENTING_QUESTION,
   STRUGGLE_QUESTION,
   TALKS,
   interestColumn,
 } from '../lib/survey-form.ts'
 import { formatSummary, parseFormat, summarize, type Row } from './summarize.ts'
 
-const COLUMNS = ['Timestamp', APPROACH_QUESTION, ...TALKS.map((talk) => interestColumn(talk.topic)), OTHER_TOPICS_QUESTION, STRUGGLE_QUESTION, FORMAT_QUESTION, 'Name']
+const COLUMNS = ['Timestamp', APPROACH_QUESTION, ...TALKS.map((talk) => interestColumn(talk.topic)), OTHER_TOPICS_QUESTION, STRUGGLE_QUESTION, FORMAT_QUESTION, PRESENTING_QUESTION, KNOW_SOMEONE_QUESTION, 'Name']
 const FIRST_TALK = TALKS[0]?.topic ?? ''
 
 function row(approachIndex: number, firstTalkAnswer: string): Row {
@@ -95,4 +97,10 @@ test('summarize counts each set of format options, and the write-ins', () => {
     { options: [0], count: 2 },
   ])
   assert.equal(summary.formatWriteIns, 2)
+})
+
+test('summarize counts each answer to the presenting question, and rejects an unknown one', () => {
+  const answer = (text: string): Row => ({ ...row(0, ''), [PRESENTING_QUESTION]: text })
+  assert.deepEqual(summarize([answer('Yes'), answer('No'), answer('No'), answer('')], COLUMNS).presenting, [1, 0, 2])
+  assert.throws(() => summarize([answer('Perhaps')], COLUMNS), /Response 1: unknown answer "Perhaps"/)
 })

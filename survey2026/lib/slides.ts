@@ -4,7 +4,7 @@ import { formatShare, type BarItem, type DotRow, type DotSeries, type PieItem, t
 import { splitLabel } from './labels.ts'
 import type { OtherTopics } from './free-text.ts'
 import { FORMAT_OPTIONS, INTEREST_LEVELS } from './survey-form.ts'
-import { meanScore, rankTalks, type RankedTalk, type Survey, type Talk } from './survey.ts'
+import { meanScore, rankTalks, type ChoiceCount, type RankedTalk, type Survey, type Talk } from './survey.ts'
 
 /** The highest interest score: the end of the scale of a score bar chart. */
 export const MAX_INTEREST_SCORE = Math.max(...INTEREST_LEVELS.map((level) => level.score))
@@ -38,6 +38,19 @@ export function formatDiscussionShare(survey: Survey): string {
     .filter((choice) => choice.options.some((option) => option.discussion))
     .reduce((sum, choice) => sum + choice.count, 0)
   return formatShare(count, formatAnswered(survey))
+}
+
+/** The number of respondents with a "Yes" or "Maybe" answer. */
+export function positiveCount(answers: readonly ChoiceCount[]): number {
+  return answers.filter((answer) => answer.choice.positive).reduce((sum, answer) => sum + answer.count, 0)
+}
+
+/** The "Yes" and "Maybe" answers with their counts, for a slide, for example "3 yes, 6 maybe". */
+export function positiveText(answers: readonly ChoiceCount[]): string {
+  return answers
+    .filter((answer) => answer.choice.positive)
+    .map((answer) => `${String(answer.count)} ${answer.choice.shortName}`)
+    .join(', ')
 }
 
 /** One tick for each interest level that has an answer, by short name, for example "Might" at 1. */

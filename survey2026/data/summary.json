@@ -299,5 +299,7 @@
       "count": 3
     }
   ],
-  "formatWriteIns": 3
+  "formatWriteIns": 3,
+  "presenting": [3, 6, 40],
+  "knowSomeone": [50]
 }

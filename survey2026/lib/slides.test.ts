@@ -9,6 +9,8 @@ import {
   levelStrips,
   noAnswerEquivalent,
   otherTopicItems,
+  positiveCount,
+  positiveText,
   talkExtremes,
 } from './slides.ts'
 import type { Summary } from './summary.ts'
@@ -34,6 +36,8 @@ test('talkExtremes gives the best and the worst talks, best first, and the numbe
     struggleAnswered: 0,
     formatChoices: [],
     formatWriteIns: 0,
+    presenting: [0, 0, 0],
+    knowSomeone: [0],
     talks: TALKS.map((talk, talkIndex) => ({
       topic: talk.topic,
       levelCounts: APPROACH_ANSWERS.map(() => [0, 1, 0, 0, talkIndex]),
@@ -62,6 +66,8 @@ test('featuredTalks gives the top talks, then the talks with the largest gap bet
     struggleAnswered: 0,
     formatChoices: [],
     formatWriteIns: 0,
+    presenting: [0, 0, 0],
+    knowSomeone: [0],
     talks: TALKS.map((talk, talkIndex) => ({
       topic: talk.topic,
       levelCounts: APPROACH_ANSWERS.map((_answer, approachIndex) => {
@@ -125,6 +131,8 @@ test('format helpers count each option once per person, and the discussion share
       { options: [], count: 1 },
     ],
     formatWriteIns: 1,
+    presenting: [0, 0, 0],
+    knowSomeone: [0],
   })
   assert.equal(formatAnswered(survey), 3)
   assert.deepEqual(
@@ -134,4 +142,19 @@ test('format helpers count each option once per person, and the discussion share
   // Option 2 is a discussion option; option 0 is not.
   assert.equal(FORMAT_OPTIONS[2]?.discussion, true)
   assert.equal(formatDiscussionShare(survey), '33%')
+})
+
+test('positiveCount and positiveText count the "Yes" and "Maybe" answers', () => {
+  const [yes, maybe, no] = [
+    { answer: 'Yes', shortName: 'yes', positive: true },
+    { answer: 'Maybe', shortName: 'maybe', positive: true },
+    { answer: 'No', shortName: 'no', positive: false },
+  ]
+  const answers = [
+    { choice: yes, count: 3 },
+    { choice: maybe, count: 6 },
+    { choice: no, count: 40 },
+  ]
+  assert.equal(positiveCount(answers), 9)
+  assert.equal(positiveText(answers), '3 yes, 6 maybe')
 })

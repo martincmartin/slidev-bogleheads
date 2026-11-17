@@ -215,6 +215,63 @@ Nine in ten of us want the talk with a Q&A. That stays the core of the meeting.
 -->
 
 ---
+
+# Volunteers
+
+<script setup lang="ts">
+import { survey } from './lib/survey-data.ts'
+import { positiveCount, positiveText, respondentCount } from './lib/slides.ts'
+</script>
+
+<div class="volunteer">
+  <div class="volunteer-number">{{ positiveCount(survey.presenting) }}</div>
+  <div class="volunteer-text">
+    of the {{ respondentCount(survey) }} respondents would present or lead a discussion
+    <span class="volunteer-detail">({{ positiveText(survey.presenting) }})</span>
+  </div>
+</div>
+
+<p v-click class="volunteer-note">
+  <template v-if="positiveCount(survey.knowSomeone) === 0">No one knew an outside speaker to invite.</template>
+  <template v-else>{{ positiveCount(survey.knowSomeone) }} knew someone outside who might present.</template>
+</p>
+
+<style>
+.volunteer {
+  display: flex;
+  align-items: baseline;
+  gap: 1.5rem;
+  margin-top: 4rem;
+}
+.volunteer-number {
+  font-size: 7rem;
+  font-weight: 700;
+  line-height: 1;
+  color: var(--chart-ink);
+}
+.volunteer-text {
+  font-size: 1.6rem;
+  line-height: 1.3;
+  color: var(--chart-ink);
+}
+.volunteer-detail {
+  display: block;
+  color: var(--chart-ink-muted);
+}
+.volunteer-note {
+  margin-top: 3rem;
+  font-size: var(--chart-heading-size);
+  color: var(--chart-ink);
+}
+</style>
+
+<!--
+Thank you to everyone who said yes or maybe. The organisers will follow up with each of you.
+
+[click] We can't count on outside speakers, so the talks come from us. If you said no, but would try a short talk or lead one discussion, tell us.
+-->
+
+---
 layout: center
 ---
 

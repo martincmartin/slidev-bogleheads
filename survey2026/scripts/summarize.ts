@@ -13,6 +13,11 @@ import {
   FORMAT_OPTIONS,
   FORMAT_QUESTION,
   INTEREST_LEVELS,
+  KNOW_SOMEONE_ANSWERS,
+  KNOW_SOMEONE_QUESTION,
+  PRESENTING_ANSWERS,
+  PRESENTING_QUESTION,
+  type Choice,
   OTHER_TOPICS_QUESTION,
   STRUGGLE_QUESTION,
   TALKS,
@@ -38,6 +43,8 @@ export function summarize(rows: readonly Row[], columns: readonly string[]): Sum
     [OTHER_TOPICS_QUESTION, 'OTHER_TOPICS_QUESTION'],
     [STRUGGLE_QUESTION, 'STRUGGLE_QUESTION'],
     [FORMAT_QUESTION, 'FORMAT_QUESTION'],
+    [PRESENTING_QUESTION, 'PRESENTING_QUESTION'],
+    [KNOW_SOMEONE_QUESTION, 'KNOW_SOMEONE_QUESTION'],
   ] as const) {
     if (!columns.includes(question)) {
       throw new Error(`The CSV has no column ${JSON.stringify(question)} (${name} in lib/survey-form.ts).`)
@@ -59,7 +66,24 @@ export function summarize(rows: readonly Row[], columns: readonly string[]): Sum
     struggleAnswered: answeredCount(rows, STRUGGLE_QUESTION),
     formatChoices: countChoices(formats.map((format) => format.options)),
     formatWriteIns: formats.filter((format) => format.writeIn).length,
+    presenting: countAnswers(rows, PRESENTING_QUESTION, PRESENTING_ANSWERS),
+    knowSomeone: countAnswers(rows, KNOW_SOMEONE_QUESTION, KNOW_SOMEONE_ANSWERS),
   }
+}
+
+/** The number of rows with each answer to `question`, in the order of `answers`. A blank answer is not counted. */
+function countAnswers(rows: readonly Row[], question: string, answers: readonly Choice[]): number[] {
+  const counts = answers.map(() => 0)
+  rows.forEach((row, rowIndex) => {
+    const answer = (row[question] ?? '').trim()
+    if (answer === '') return
+    const index = answers.findIndex((choice) => choice.answer === answer)
+    if (index < 0) {
+      throw new Error(`Response ${String(rowIndex + 1)}: unknown answer ${JSON.stringify(answer)} in ${question}.`)
+    }
+    counts[index] = (counts[index] ?? 0) + 1
+  })
+  return counts
 }
 
 /** The number of rows with an answer to `question` that is not blank. */

@@ -90,3 +90,24 @@ column; no answer text is copied here.
   discussion" and "Discussions based on scenarios". The second write-in
   names both a video with discussion and a 1-hour presentation with 30
   minutes of Q&A, so its line says "video or talk".
+
+## Volunteers, 2026-11-17
+
+"Would you be interested in presenting on or leading a discussion about a
+financial topic?": 3 yes, 6 maybe, 40 no, 4 no answer. 9 of 53 (17%); the
+user first counted 6, then agreed on 9. "Do you know someone who might be
+interested in presenting …?": 50 no, 3 no answer.
+
+- Slide "Volunteers", before "Questions?": a large number with the yes and
+  maybe counts, then on a click that no one knew an outside speaker. The
+  user chose this over a line on the full format slide, or notes only.
+- Kept off the slides: the topics that volunteers offered (one could be
+  recognised: a volunteer has presented that topic before), and the levels
+  of the volunteers. The organisers get the names and topics privately,
+  from the CSV.
+- Aggregates for the notes: the offered topics include one of the five
+  most wanted talks and one other talk on the form. 3 of the 9 also
+  offered a question they struggle with. Format ideas among the topic
+  answers: a book discussion, and the former "personal insights" sessions
+  where members shared their portfolios (from someone who did not
+  volunteer).

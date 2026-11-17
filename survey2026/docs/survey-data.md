@@ -84,7 +84,9 @@ some column titles hold line breaks. Use a CSV parser, not a split on commas.
 Kinds of column:
 
 - Single choice: one answer from a fixed list, for example "Which approach to
-  a Bogleheads talk would you most prefer?".
+  a Bogleheads talk would you most prefer?". `lib/survey-form.ts` declares
+  the answers of each one that a slide uses; an undeclared answer in the
+  CSV stops `pnpm summarize`.
 - Likert grid: the "How interested are you in attending each of these talks?
   [<talk>]" columns. Each has the same four levels.
 - Multi-select: the answers are joined with `, ` in one field, for example

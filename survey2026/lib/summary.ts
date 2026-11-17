@@ -38,6 +38,10 @@ export interface Summary {
   readonly formatChoices: readonly FormatChoiceSummary[]
   /** The number of respondents who wrote in a format of their own. */
   readonly formatWriteIns: number
+  /** The number of respondents with each answer of PRESENTING_ANSWERS, in its order. No answer is not counted. */
+  readonly presenting: readonly number[]
+  /** The number of respondents with each answer of KNOW_SOMEONE_ANSWERS, in its order. */
+  readonly knowSomeone: readonly number[]
 }
 
 export interface FormatChoiceSummary {
