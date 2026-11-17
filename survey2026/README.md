@@ -5,7 +5,8 @@ survey. `AGENTS.md` and `docs/` hold the project's rules.
 
 - `pnpm install`
 - `pnpm dev`, then open <http://localhost:3030>
-- `pnpm export`: the PDF, with one page for each click
+- `pnpm pdf`: the handout, `survey2026.pdf`, with one page for each slide
+- `pnpm export`: a PDF with one page for each click
 - `pnpm validate`: the check to run before a commit
 
 `survey.csv` is not in git. To regenerate `data/summary.json`, put it in the

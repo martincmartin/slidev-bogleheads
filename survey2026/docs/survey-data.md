@@ -18,11 +18,12 @@ survey data, or add an analysis for a chart. Tasks:
 - `scripts/summarize.ts` reads the CSV, checks it against the form, and
   writes `data/summary.json` (format: `lib/summary.ts`). The JSON holds counts
   only. It is in git, so the deck builds without the CSV.
-- `pnpm dev`, `pnpm build` and `pnpm export` run the script first, if the CSV
-  is there. While `pnpm dev` runs, a plugin in `vite.config.ts` runs it again
-  each time the CSV changes, and the slides update. If the CSV does not match
-  the form, the terminal shows the error, and the slides keep the last good
-  summary. `pnpm validate` fails if the JSON is out of date.
+- `pnpm dev`, `pnpm build`, `pnpm export` and `pnpm pdf` run the script
+  first, if the CSV is there. While `pnpm dev` runs, a plugin in
+  `vite.config.ts` runs it again each time the CSV changes, and the slides
+  update. If the CSV does not match the form, the terminal shows the error,
+  and the slides keep the last good summary. `pnpm validate` fails if the
+  JSON is out of date.
 - `lib/survey.ts` makes objects from the JSON and the form, and computes the
   scores and the rankings. `lib/slides.ts` makes each chart's input from them.
 

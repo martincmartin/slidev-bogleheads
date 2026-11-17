@@ -212,3 +212,7 @@ The user asked for the narration in the speaker notes. The current
 narration is in the notes of the slide "Three of Four Levels Want the Same
 Talks" in `slides.md`, with a paragraph for each click. It follows the
 narration above and adds Medicare as an answer to a question only.
+
+- 2026-11-17: the backup slide "How Each Level Rates All 25 Talks" has
+  `hide: true`, so it is not in the presentation or the PDF. To show it,
+  remove `hide` while `pnpm dev` runs.

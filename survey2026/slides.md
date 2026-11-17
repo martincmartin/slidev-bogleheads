@@ -11,20 +11,34 @@ Boston Bogleheads 2026 Survey Results
 
 ---
 
-# Preferred Level
+# Most Want Depth Beyond the Basics
 
 <script setup lang="ts">
 import { survey } from './lib/survey-data.ts'
-import { approachItems } from './lib/slides.ts'
+import { approachItems, respondentCount } from './lib/slides.ts'
 </script>
 
+Preferred level of a talk. Share of all {{ respondentCount(survey) }} who answered the survey.
+
 <PieChart :items="approachItems(survey)" />
+
+<!--
+53 of you answered the survey. Thank you. You are probably the more engaged members, so keep that in mind for all of the results. The first question: how deep should a talk go?
+
+[click] 5 of you want mostly the foundations.
+
+[click] 11 want the foundations, then intermediate material.
+
+[click] Half of you, 26, want a brief recap of the basics, then depth.
+
+[click] And 11 want advanced material. So seven in ten of us want depth beyond the basics.
+-->
 
 ---
 top: 5
 ---
 
-# Most and Least Wanted Talks
+# Taxes and Open Discussion Top the List
 
 <script setup lang="ts">
 import { survey } from './lib/survey-data.ts'
@@ -70,6 +84,12 @@ Average interest of all {{ respondentCount(survey) }}. No answer counts as {{ no
   margin-top: 0.5rem;
 }
 </style>
+
+<!--
+Each bar is the average interest in a talk, from "unlikely" to "definitely". Tax planning is first. And second is not a talk at all: the open discussion, where members bring their own questions. So two separate questions in the survey point the same way: you want time to talk with each other. The format slide comes back to that. Roth conversions, withdrawal rates and AI are a tie for third: the gaps between them are smaller than the noise in 53 answers.
+
+[click] At the bottom: annuities, the Boglehead basics, insurance, gold and buying a house. Annuities split the room: 10 of you would definitely come, but 18 are unlikely to. The basics are low because most of the room is past them, not because they do not matter. The next slide shows who does want them.
+-->
 
 ---
 # The six most wanted talks: the sixth is Medicare in the 2026 data.
@@ -124,7 +144,7 @@ If asked about Medicare: its dots rise with the level, but a pattern that strong
 
 ---
 
-# Topics You Added
+# Estate Planning Is Still Wanted
 
 <script setup lang="ts">
 import { survey } from './lib/survey-data.ts'
@@ -151,7 +171,7 @@ Number of people who named each theme. {{ survey.otherTopicsAnswered }} of {{ re
 
 ---
 
-# Meeting Format
+# The Talk Stays, and Most Want Discussion Too
 
 <script setup lang="ts">
 import { survey } from './lib/survey-data.ts'
@@ -252,14 +272,14 @@ import { COMMENTS } from './lib/free-text.ts'
 <PhraseCloud :phrases="COMMENTS.thanks" />
 
 <!--
-Many of you used the last box to thank the organisers and the speakers. Thank you, too: for coming, and for answering.
+Many of you used the last box to thank the organizers and the speakers. Thank you, too: for coming, and for answering.
 
 And some of you wrote that the Boglehead approach has worked for you.
 -->
 
 ---
 
-# Volunteers
+# Many of You Offered to Help
 
 <script setup lang="ts">
 import { survey } from './lib/survey-data.ts'
@@ -339,13 +359,15 @@ import { positiveCount, positiveText, respondentCount } from './lib/slides.ts'
 </style>
 
 <!--
-Thank you to everyone who said yes or maybe. And 13 of you would help plan the programs, with 13 more happy to suggest ideas. The organisers will follow up with each of you.
+Thank you to everyone who said yes or maybe. And 13 of you would help plan the programs, with 13 more happy to suggest ideas. The organizers will follow up.
 
 [click] Several of you wrote that you have learned a lot and want to give back, but do not know enough to give a talk. You probably are not alone. A talk does not have to be 90 polished minutes. It can be 45. You can lead a discussion: that takes a good question, not expertise. Or share what you have learned and what you still wonder about: what would you tell your younger self, before your first meeting? And if you are busy now, we will check in again next year.
 -->
 
 ---
-# Backup, for questions: the talks that the level charts leave out.
+# Backup, for questions: the talks that the level charts leave out. Hidden:
+# to show it, remove "hide" while `pnpm dev` runs.
+hide: true
 top: 2
 contrasts: 1
 ---

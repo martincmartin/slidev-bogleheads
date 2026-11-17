@@ -28,7 +28,11 @@ HTML build, for example on GitHub Pages.
   `data/summary.json` is up to date (if `survey.csv` is there), type-checks,
   runs the tests and builds the deck.
 - `pnpm summarize`: writes `data/summary.json` from `survey.csv`.
-- `pnpm export`: a PDF with one page for each click.
+- `pnpm export`: a PDF with one page for each click, to check each click.
+- `pnpm pdf`: the handout, `survey2026.pdf`: one page for each slide, at its
+  last click, without hidden slides. This is complete because each click in
+  this deck only adds to its slide. If a click changes or removes something,
+  use `pnpm export`.
 - `pnpm level-differences`: tests whether the preferred-level groups want
   different talks, or the same talks. Aggregates only.
 - `pnpm browsers <dir>`: after `pnpm build`, saves each click in Chromium,

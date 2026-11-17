@@ -167,3 +167,12 @@ the struggle answers and the volunteers.
   $p \approx 0.009$, a comparison chosen after the data was seen, so
   suggestive only). 5 of the 10 planning "Maybe -- I'd like to learn more"
   gave no contact details.
+- 2026-11-17: the user asked for assertion titles on each slide that shows
+  a result. "What We Heard" keeps its title: its four items are the
+  assertions. The level pie has a subtitle with the number of respondents.
+  The pie and the most and least wanted talks have speaker notes. They say
+  that "Open Discussion" is the second most wanted talk, so the topic and
+  format questions agree. They also say that ranks 3 to 5 are a tie, and
+  why the basics are near the bottom. The Volunteers notes now say only
+  "The organizers will follow up": the respondents had a chance to give
+  contact details.

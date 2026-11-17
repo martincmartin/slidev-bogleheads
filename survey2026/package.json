@@ -7,6 +7,7 @@
     "dev": "node scripts/summarize.ts --if-present && slidev --open",
     "build": "node scripts/summarize.ts --if-present && slidev build",
     "export": "node scripts/summarize.ts --if-present && slidev export --with-clicks",
+    "pdf": "node scripts/summarize.ts --if-present && slidev export --output survey2026.pdf",
     "test": "node --test 'lib/**/*.test.ts' 'scripts/**/*.test.ts'",
     "typecheck": "tsc -p .",
     "browsers": "node scripts/browsers.ts",
