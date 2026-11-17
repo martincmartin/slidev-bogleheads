@@ -4,7 +4,7 @@ This doc covers `survey.csv`: what it holds, which of its data is personal,
 what may go into the deck, and how the deck gets its numbers from it. Read it
 before you read, copy, import or analyse the CSV, add a file that holds
 survey data, or add an analysis for a chart. Tasks:
-`tasks/2026-11-16-chart-framework/`.
+`tasks/2026-11-16-chart-framework/`, `tasks/2026-11-17-level-differences/`.
 
 ## From the CSV to the slides
 
@@ -42,8 +42,12 @@ answer scores the same as "Unlikely to attend". A tie in a ranking goes to
 the higher score over all respondents, then to the form's order
 (`rankTalks` in `lib/survey.ts`).
 
-The approach groups are small (the smallest has 4 respondents in the 2026
-data), so their scores have large steps and many ties.
+The approach groups are small (the smallest has 5 respondents in the 2026
+data), so their scores have large steps and many ties. Before you say on a
+slide that two groups want different talks, run `pnpm level-differences`:
+it tests each pair of groups against chance. In the 2026 data, only the two
+end groups differ (task `tasks/2026-11-17-level-differences/`). It reads
+the CSV and prints aggregates only.
 
 ## The file
 

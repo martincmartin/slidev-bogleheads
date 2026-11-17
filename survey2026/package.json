@@ -10,6 +10,7 @@
     "test": "node --test 'lib/**/*.test.ts' 'scripts/**/*.test.ts'",
     "typecheck": "tsc -p .",
     "browsers": "node scripts/browsers.ts",
+    "level-differences": "node scripts/level-differences.ts survey.csv",
     "validate": "node scripts/summarize.ts --check --if-present && tsc -p . && pnpm test && slidev build"
   },
   "dependencies": {

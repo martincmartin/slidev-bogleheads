@@ -1,0 +1,160 @@
+// Do the preferred-level groups differ in which talks they want, beyond what
+// chance gives with groups this small? Reads the CSV and prints aggregates
+// only: group sizes, mean scores and test results, no row and no free text.
+// See tasks/2026-11-17-level-differences/.
+// Usage: node level-differences.ts <survey.csv> [--rounds N]
+
+import { readFileSync } from 'node:fs'
+import { parseArgs } from 'node:util'
+import { csvParse } from 'd3-dsv'
+import { APPROACH_ANSWERS, APPROACH_QUESTION, INTEREST_LEVELS, TALKS, interestColumn } from './survey-form.ts'
+
+const USAGE = 'usage: node level-differences.ts <survey.csv> [--rounds N]'
+const GROUP_NAMES = ['Foundational', 'Found.+inter.', 'Mostly inter.', 'Advanced']
+const TOP = 5
+
+/** One respondent: the index of their approach, and their score for each talk in TALKS order. */
+export interface Respondent {
+  readonly group: number
+  readonly scores: readonly number[]
+}
+
+export function respondents(rows: readonly Readonly<Record<string, string | undefined>>[]): Respondent[] {
+  return rows.map((row, rowIndex) => {
+    const group = APPROACH_ANSWERS.indexOf(row[APPROACH_QUESTION] ?? '')
+    if (group < 0) throw new Error(`Response ${String(rowIndex + 1)}: unknown approach`)
+    const scores = TALKS.map((talk) => {
+      const level = INTEREST_LEVELS.find((candidate) => candidate.answer === (row[interestColumn(talk.topic)] ?? ''))
+      if (level === undefined) throw new Error(`Response ${String(rowIndex + 1)}: unknown interest answer`)
+      return level.score
+    })
+    return { group, scores }
+  })
+}
+
+/** The mean score of each talk over `members`. */
+export function talkMeans(members: readonly Respondent[]): number[] {
+  return TALKS.map((_talk, index) => members.reduce((sum, member) => sum + (member.scores[index] ?? 0), 0) / members.length)
+}
+
+function mean(values: readonly number[]): number {
+  return values.reduce((sum, value) => sum + value, 0) / values.length
+}
+
+/** How differently two groups spread their interest over the talks, after removing the difference in overall level. */
+export function patternDifference(left: readonly number[], right: readonly number[]): number {
+  const gaps = left.map((value, index) => value - (right[index] ?? 0))
+  const offset = mean(gaps)
+  return gaps.reduce((sum, gap) => sum + (gap - offset) ** 2, 0)
+}
+
+/** The difference in mean score over all talks. */
+export function levelDifference(left: readonly number[], right: readonly number[]): number {
+  return Math.abs(mean(left) - mean(right))
+}
+
+/**
+ * The share of random relabellings of the two groups' members that give a
+ * difference at least as large as the real one (a permutation test).
+ * `random` returns numbers in [0, 1).
+ */
+export function permutationShare(
+  first: readonly Respondent[],
+  second: readonly Respondent[],
+  difference: (left: readonly number[], right: readonly number[]) => number,
+  rounds: number,
+  random: () => number,
+): number {
+  const observed = difference(talkMeans(first), talkMeans(second))
+  const pool = [...first, ...second]
+  let atLeast = 0
+  for (let round = 0; round < rounds; round++) {
+    shuffle(pool, random)
+    const shuffled = difference(talkMeans(pool.slice(0, first.length)), talkMeans(pool.slice(first.length)))
+    if (shuffled >= observed - 1e-12) atLeast++
+  }
+  return (atLeast + 1) / (rounds + 1)
+}
+
+/** Shuffles `items` in place (Fisher–Yates). */
+function shuffle(items: unknown[], random: () => number): void {
+  for (let index = items.length - 1; index > 0; index--) {
+    const other = Math.floor(random() * (index + 1))
+    ;[items[index], items[other]] = [items[other], items[index]]
+  }
+}
+
+/** A seeded generator, so that a run gives the same output each time. */
+function seededRandom(seed: number): () => number {
+  let state = seed
+  return () => {
+    state = (state * 1103515245 + 12345) % 2147483648
+    return state / 2147483648
+  }
+}
+
+function main(): number {
+  let csvPath: string
+  let rounds: number
+  try {
+    const { values, positionals } = parseArgs({ options: { rounds: { type: 'string', default: '20000' } }, allowPositionals: true })
+    const [path] = positionals
+    rounds = Number(values.rounds)
+    if (path === undefined || positionals.length !== 1 || !Number.isInteger(rounds) || rounds < 1) throw new Error('bad arguments')
+    csvPath = path
+  } catch {
+    console.error(USAGE)
+    return 2
+  }
+
+  const people = respondents(csvParse(readFileSync(csvPath, 'utf8')))
+  const groups = APPROACH_ANSWERS.map((_answer, index) => people.filter((person) => person.group === index))
+  const means = groups.map(talkMeans)
+  const name = (index: number): string => `${GROUP_NAMES[index] ?? ''} (${String(groups[index]?.length ?? 0)})`
+
+  console.log(`Respondents: ${String(people.length)}. Groups: ${groups.map((_group, index) => name(index)).join(', ')}.`)
+  console.log(`\nMean score of each talk (0 Unlikely or no answer … 3 Definitely), and its rank in the group:`)
+  console.log(['Talk'.padEnd(24), ...groups.map((_group, index) => (GROUP_NAMES[index] ?? '').padEnd(16))].join(''))
+  const ranks = means.map((groupMeans) =>
+    groupMeans.map((value) => 1 + groupMeans.filter((other) => other > value).length),
+  )
+  TALKS.forEach((talk, talkIndex) => {
+    const cells = means.map(
+      (groupMeans, groupIndex) =>
+        `${(groupMeans[talkIndex] ?? 0).toFixed(2)} #${String(ranks[groupIndex]?.[talkIndex] ?? 0)}`.padEnd(16),
+    )
+    console.log([talk.shortName.padEnd(24), ...cells].join(''))
+  })
+
+  console.log(`\nShared top ${String(TOP)} (ties at the cut counted in), and permutation tests (${String(rounds)} rounds):`)
+  const topSet = (groupMeans: readonly number[]): Set<number> => {
+    const cut = [...groupMeans].sort((a, b) => b - a)[TOP - 1] ?? 0
+    return new Set(groupMeans.flatMap((value, index) => (value >= cut ? [index] : [])))
+  }
+  const random = seededRandom(12345)
+  for (let first = 0; first < groups.length; first++) {
+    for (let second = first + 1; second < groups.length; second++) {
+      const left = means[first] ?? []
+      const right = means[second] ?? []
+      const leftTop = topSet(left)
+      const shared = [...topSet(right)].filter((index) => leftTop.has(index)).length
+      const pattern = permutationShare(groups[first] ?? [], groups[second] ?? [], patternDifference, rounds, random)
+      const level = permutationShare(groups[first] ?? [], groups[second] ?? [], levelDifference, rounds, random)
+      console.log(
+        `${name(first)} vs ${name(second)}: shared top ${String(shared)}; which talks: p = ${pattern.toFixed(3)}; ` +
+          `overall level gap ${levelDifference(left, right).toFixed(2)}: p = ${level.toFixed(3)}`,
+      )
+    }
+  }
+
+  const ends = [0, groups.length - 1] as const
+  const gaps = TALKS.map((talk, index) => ({
+    talk: talk.shortName,
+    gap: (means[ends[0]]?.[index] ?? 0) - (means[ends[1]]?.[index] ?? 0),
+  })).sort((a, b) => Math.abs(b.gap) - Math.abs(a.gap))
+  console.log(`\nLargest gaps, ${name(ends[0])} minus ${name(ends[1])}:`)
+  for (const { talk, gap } of gaps.slice(0, 5)) console.log(`  ${talk}: ${gap > 0 ? '+' : ''}${gap.toFixed(2)}`)
+  return 0
+}
+
+if (import.meta.main) process.exitCode = main()

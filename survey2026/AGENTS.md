@@ -22,6 +22,8 @@ HTML build, for example on GitHub Pages.
   runs the tests and builds the deck.
 - `pnpm summarize`: writes `data/summary.json` from `survey.csv`.
 - `pnpm export`: a PDF with one page for each click.
+- `pnpm level-differences`: tests whether the preferred-level groups want
+  different talks. Aggregates only.
 - `pnpm browsers <dir>`: after `pnpm build`, saves each click in Chromium,
   Firefox and WebKit, offline, and lists page errors and outside requests.
 
