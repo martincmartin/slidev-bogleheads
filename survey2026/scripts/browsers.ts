@@ -17,9 +17,11 @@ const ENGINES: readonly BrowserType[] = [chromium, firefox, webkit]
 // The Slidev canvas at the deck's aspect ratio, 16:10 (980 × 612.5, see
 // docs/venue.md), at 2 device pixels for each CSS px.
 const VIEWPORT = { width: 980, height: 613 }
-// Longer than a slide transition. After it, a step also waits for running
-// animations (the phrase cloud's takes about 4 s), up to ANIMATION_LIMIT_MS.
-const SETTLE_MS = 800
+// After a key press, the longest wait for the URL to change. Only the last
+// click, which does not move, waits this long.
+const STEP_LIMIT_MS = 2000
+// The longest wait for the running animations to end (the phrase cloud's take
+// about 4 s).
 const ANIMATION_LIMIT_MS = 15_000
 // A deck with more steps than this does not stop: an error.
 const MAX_STEPS = 500
@@ -44,7 +46,7 @@ const CONTENT_TYPES: Readonly<Record<string, string>> = {
 }
 
 /** One engine's result: the screenshots, and what went wrong. */
-export interface EngineResult {
+interface EngineResult {
   readonly engine: string
   readonly screenshots: readonly string[]
   readonly pageErrors: readonly string[]
@@ -86,14 +88,30 @@ function serve(root: string): Promise<Server> {
   })
 }
 
-/** Waits for a step to settle: the slide transition, then each running animation. */
+/** Waits for a step to settle: the fonts, two frames (so that a new transition has started), then each animation. */
 async function settle(page: Page): Promise<void> {
-  await page.waitForTimeout(SETTLE_MS)
+  await page.evaluate(async () => {
+    await document.fonts.ready
+    await new Promise((resolve) => requestAnimationFrame(() => requestAnimationFrame(resolve)))
+  })
   await page.waitForFunction(
     () => document.getAnimations().every((animation) => animation.playState !== 'running'),
     undefined,
     { timeout: ANIMATION_LIMIT_MS },
   )
+}
+
+/** Presses the right arrow and waits for the URL to change: false if it did not (the last click). */
+async function step(page: Page): Promise<boolean> {
+  const before = page.url()
+  await page.keyboard.press('ArrowRight')
+  try {
+    await page.waitForFunction((url) => location.href !== url, before, { timeout: STEP_LIMIT_MS })
+    return true
+  } catch (error) {
+    if (error instanceof Error && error.name === 'TimeoutError') return false
+    throw error
+  }
 }
 
 /** The slide and click in the page's URL, for example "2-3" for /2?clicks=3. */
@@ -119,19 +137,17 @@ async function stepThrough(engine: BrowserType, origin: string, outputDir: strin
       if (!HEADLESS_ERRORS.some((pattern) => pattern.test(error.message))) pageErrors.push(error.message)
     })
     await page.goto(`${origin}/1`)
-    await settle(page)
-    let previous = ''
-    for (let step = 0; step < MAX_STEPS; step++) {
-      const current = position(page)
-      if (current === previous) break
-      const file = join(outputDir, `${engine.name()}-${current}.png`)
+    for (let count = 1; ; count++) {
+      await settle(page)
+      const file = join(outputDir, `${engine.name()}-${position(page)}.png`)
       await page.screenshot({ path: file })
       screenshots.push(file)
-      previous = current
-      await page.keyboard.press('ArrowRight')
-      await settle(page)
+      if (!(await step(page))) break
+      if (count === MAX_STEPS) {
+        pageErrors.push(`the deck did not stop after ${String(MAX_STEPS)} steps`)
+        break
+      }
     }
-    if (position(page) !== previous) pageErrors.push(`the deck did not stop after ${String(MAX_STEPS)} steps`)
   } finally {
     await browser.close()
   }
@@ -162,17 +178,22 @@ async function main(): Promise<number> {
     const address = server.address()
     if (address === null || typeof address === 'string') throw new Error('the server has no TCP port')
     const origin = `http://127.0.0.1:${String(address.port)}`
-    for (const engine of ENGINES) {
-      try {
-        const result = await stepThrough(engine, origin, outputDir)
-        console.log(`${result.engine}: ${String(result.screenshots.length)} screenshots`)
-        for (const error of result.pageErrors) console.log(`  page error: ${error}`)
-        for (const url of result.outsideRequests) console.log(`  blocked outside request: ${url}`)
-        failed ||= result.pageErrors.length > 0 || result.outsideRequests.length > 0 || result.screenshots.length === 0
-      } catch (error) {
-        console.log(`${engine.name()}: failed: ${error instanceof Error ? error.message : String(error)}`)
+    // The engines run at the same time: each has its own browser and file names.
+    const outcomes = await Promise.allSettled(ENGINES.map((engine) => stepThrough(engine, origin, outputDir)))
+    for (const [index, outcome] of outcomes.entries()) {
+      if (outcome.status === 'rejected') {
+        const reason: unknown = outcome.reason
+        console.log(
+          `${ENGINES[index]?.name() ?? ''}: failed: ${reason instanceof Error ? reason.message : String(reason)}`,
+        )
         failed = true
+        continue
       }
+      const result = outcome.value
+      console.log(`${result.engine}: ${String(result.screenshots.length)} screenshots`)
+      for (const error of result.pageErrors) console.log(`  page error: ${error}`)
+      for (const url of result.outsideRequests) console.log(`  blocked outside request: ${url}`)
+      failed ||= result.pageErrors.length > 0 || result.outsideRequests.length > 0 || result.screenshots.length === 0
     }
   } finally {
     server.close()

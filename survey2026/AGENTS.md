@@ -27,7 +27,9 @@ HTML build, for example on GitHub Pages.
 - `pnpm validate`: the check to run before a commit. It checks that
   `data/summary.json` is up to date (if `survey.csv` is there), checks the
   format (Prettier), type-checks, lints, runs the tests and builds the deck.
-  Nothing type-checks the scripts in `slides.md`: Vite removes their types.
+  The steps run at the same time (the `check:*` scripts, `typecheck`, `lint`
+  and `test`): none writes what another reads. Nothing type-checks the
+  scripts in `slides.md`: Vite removes their types.
 - `pnpm format`: formats the files with Prettier (`.prettierrc.json`), and
   `slides.md` with `prettier-plugin-slidev`. `tasks/` is not formatted: its
   records do not change.
@@ -51,8 +53,9 @@ HTML build, for example on GitHub Pages.
 - `pnpm level-differences`: tests whether the preferred-level groups want
   different talks, or the same talks. Aggregates only.
 - `pnpm browsers <dir>`: after `pnpm build`, saves each click in Chromium,
-  Firefox and WebKit, offline, and lists page errors and outside requests.
-  Before each screenshot it waits for the slide's animations to end.
+  Firefox and WebKit at the same time, offline, and lists page errors and
+  outside requests. Before each screenshot it waits for the slide's
+  animations to end.
   `pnpm install` installs Chromium only. Install the other two once with
   `pnpm exec playwright install firefox webkit`.
 

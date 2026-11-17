@@ -6,6 +6,11 @@ export interface LabelParts {
   readonly description: string | undefined
 }
 
+/** The name of a group of respondents: the heading of its approach answer, for example "Advanced". */
+export function approachName(answer: string): string {
+  return splitLabel(answer).heading
+}
+
 /** A number of respondents for a chart, for example "5 people" or "1 person". */
 export function peopleText(count: number): string {
   return `${String(count)} ${count === 1 ? 'person' : 'people'}`

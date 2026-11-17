@@ -32,9 +32,8 @@ change a chart, a chart component or a chart token. Tasks:
 - A computation of layout (positions, links) is a pure function in
   `lib/charts.ts`, with a test in `lib/charts.test.ts`.
 - The components lay out in fixed CSS px on the Slidev canvas (980 px wide;
-  its height is in `docs/venue.md`). They do
-  not measure the page, so print and export give the same layout as the live
-  slide.
+  its height is in `docs/venue.md`). They do not measure the page, so print
+  and export give the same layout as the live slide.
 
 ## The components
 
@@ -48,19 +47,15 @@ change a chart, a chart component or a chart token. Tasks:
   the wedge, in the item's `textColor`, if `layoutPie` finds that its text
   fits. If not, it is just outside the rim, and the leader line starts at
   it. Each label is in the left or right column, with its heading level with
-  the middle of its wedge's edge,
-  and a leader line to the wedge. `layoutPie` moves labels apart when they
+  the middle of its wedge's edge, and a leader line to the wedge. `layoutPie` moves labels apart when they
   would overlap: its `labelHeight` is the height of the longest label. If you
   change the text sizes, check that labels do not overlap.
 - `BarChart.vue`: horizontal bars, one row for each item, with the label on
-  the left. `max` sets the value at full width (for example the top of a
-  score scale); the default is the largest value. `valueFormat` sets the text
-  after each bar: the value, its percentage of `total`, or none. `total`
-  defaults to the sum of the values; for a question where one person can
-  tick several answers, give the number of people. For a value
-  that has no meaning as a number (a mean score), show no value and give
-  `ticks`: a ruler under the bars, with a label centred on each tick. The
-  slot `ruler-label` fills the cell to its left. To show two groups of bars
+  the left. Its props and their defaults are in the file. For a question
+  where one person can tick several answers, give `total`, the number of
+  people. For a value that has no meaning as a number (a mean score), show
+  no value and give `ticks`: a ruler under the bars, with a label centred on
+  each tick. The slot `ruler-label` fills the cell to its left. To show two groups of bars
   on one scale, use two charts with the same `max` and width: their columns
   line up.
   A slide can set the CSS variables `--chart-bar-label-share`,

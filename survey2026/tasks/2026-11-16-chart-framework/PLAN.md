@@ -344,3 +344,11 @@ The user decided these on 2026-11-16:
   a message if there is no build, and survives a bad request.
   `scalePercent` replaces two copies of a helper, and the cloud's font
   sizes are tokens. Every exported click is pixel-identical.
+- 2026-11-17: a simplify review. `pnpm validate` runs its steps at the same
+  time (5.4 s to 2.9 s), and `pnpm browsers` runs the three engines at the
+  same time and waits for the URL and the animations, not a fixed 800 ms
+  (80 s to 10 s); its 78 screenshots are pixel-identical to the run before.
+  Shared helpers replace copies (`sumCounts`, `formatOptionShare`,
+  `approachName`, `updateSummary`, `.chart-note`, `.disc-list`). Every
+  exported click is pixel-identical, `data/summary.json` is byte-identical,
+  and the level test's output is byte-identical.

@@ -28,9 +28,6 @@ const clickOf = (item: DotSeries): number => {
   if (click === undefined) throw new Error('DotPlot: each point must name one of `series`')
   return click
 }
-
-// In CSS px: the height of a row of dots.
-const ROW_HEIGHT = 16
 </script>
 
 <template>
@@ -53,7 +50,7 @@ const ROW_HEIGHT = 16
     <!-- Each row has an explicit grid row: the grid lines share its cells. -->
     <template v-for="(row, rowIndex) in rows" :key="row.label">
       <ChartLabel :text="row.label" :style="{ gridColumn: 1, gridRow: rowIndex + 2 }" />
-      <div class="dot-row" :style="{ gridColumn: 2, gridRow: rowIndex + 2, height: `${String(ROW_HEIGHT)}px` }">
+      <div class="dot-row" :style="{ gridColumn: 2, gridRow: rowIndex + 2 }">
         <div
           v-for="point in row.points"
           :key="point.series.label"
@@ -70,11 +67,11 @@ const ROW_HEIGHT = 16
 <style scoped>
 .dot-plot {
   display: grid;
-  /* The right padding is room for the right half of the last tick label. */
   grid-template-columns: 11rem minmax(0, 1fr);
   column-gap: 1.5rem;
   row-gap: 1.1rem;
   align-items: center;
+  /* Room for the right half of the last tick label. */
   padding-right: 2rem;
 }
 .dot-legend {
@@ -112,6 +109,7 @@ const ROW_HEIGHT = 16
 }
 .dot-row {
   position: relative;
+  height: 16px;
 }
 .dot {
   position: absolute;

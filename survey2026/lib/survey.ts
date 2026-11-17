@@ -31,21 +31,17 @@ export interface Talk {
   readonly levelCounts: ReadonlyMap<Approach, readonly number[]>
 }
 
-export interface Survey {
+/** The survey, as objects. The counts of the free-text answers and the format write-ins are as in the summary. */
+export interface Survey extends Pick<
+  Summary,
+  'otherTopicsAnswered' | 'struggleAnswered' | 'commentsAnswered' | 'formatWriteIns'
+> {
   /** From the least to the most advanced. */
   readonly approaches: readonly Approach[]
   /** In the form's order. */
   readonly talks: readonly Talk[]
-  /** The number of respondents who answered OTHER_TOPICS_QUESTION. */
-  readonly otherTopicsAnswered: number
-  /** The number of respondents who answered STRUGGLE_QUESTION. */
-  readonly struggleAnswered: number
-  /** The number of respondents who answered COMMENTS_QUESTION. */
-  readonly commentsAnswered: number
   /** For each set of format options, the number of respondents who ticked exactly that set. */
   readonly formatChoices: readonly FormatChoice[]
-  /** The number of respondents who wrote in a format of their own. */
-  readonly formatWriteIns: number
   /** The answers to PRESENTING_QUESTION, with their counts. */
   readonly presenting: readonly ChoiceCount[]
   /** The answers to PLANNING_QUESTION, with their counts. */
@@ -66,30 +62,24 @@ export interface FormatChoice {
 export function loadSurvey(summary: Summary): Survey {
   const mismatch = (what: string): Error =>
     new Error(`data/summary.json does not match lib/survey-form.ts (${what}). Run pnpm summarize.`)
-  if (
-    !sameStrings(
-      summary.approaches.map((approach) => approach.answer),
-      APPROACH_ANSWERS,
-    )
-  ) {
-    throw mismatch('approaches')
+  const expectSame = (what: string, found: readonly string[], declared: readonly string[]): void => {
+    if (!sameStrings(found, declared)) throw mismatch(what)
   }
-  if (
-    !sameStrings(
-      summary.interestLevels,
-      INTEREST_LEVELS.map((level) => level.answer),
-    )
-  ) {
-    throw mismatch('interest levels')
-  }
-  if (
-    !sameStrings(
-      summary.talks.map((talk) => talk.topic),
-      TALKS.map((talk) => talk.topic),
-    )
-  ) {
-    throw mismatch('talks')
-  }
+  expectSame(
+    'approaches',
+    summary.approaches.map((approach) => approach.answer),
+    APPROACH_ANSWERS,
+  )
+  expectSame(
+    'interest levels',
+    summary.interestLevels,
+    INTEREST_LEVELS.map((level) => level.answer),
+  )
+  expectSame(
+    'talks',
+    summary.talks.map((talk) => talk.topic),
+    TALKS.map((talk) => talk.topic),
+  )
   const rowsMatch = (rows: readonly (readonly number[])[]): boolean =>
     rows.length === APPROACH_ANSWERS.length && rows.every((row) => row.length === INTEREST_LEVELS.length)
   if (!summary.talks.every((talk) => rowsMatch(talk.levelCounts))) throw mismatch('level counts')
@@ -119,14 +109,15 @@ export function loadSurvey(summary: Summary): Survey {
   if (summary.planning.length !== PLANNING_ANSWERS.length) throw mismatch('planning answers')
   const withCounts = (choices: readonly Choice[], counts: readonly number[]): ChoiceCount[] =>
     choices.map((choice, index) => ({ choice, count: counts[index] ?? 0 }))
+  const { otherTopicsAnswered, struggleAnswered, commentsAnswered, formatWriteIns } = summary
   return {
     approaches,
     talks,
-    otherTopicsAnswered: summary.otherTopicsAnswered,
-    struggleAnswered: summary.struggleAnswered,
-    commentsAnswered: summary.commentsAnswered,
+    otherTopicsAnswered,
+    struggleAnswered,
+    commentsAnswered,
     formatChoices,
-    formatWriteIns: summary.formatWriteIns,
+    formatWriteIns,
     presenting: withCounts(PRESENTING_ANSWERS, summary.presenting),
     planning: withCounts(PLANNING_ANSWERS, summary.planning),
   }

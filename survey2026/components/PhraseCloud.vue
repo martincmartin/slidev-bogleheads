@@ -8,9 +8,9 @@ import { nextTick, ref } from 'vue'
 
 const props = defineProps<{ phrases: readonly string[] }>()
 
-// In seconds: the time between two phrases, and the time one takes to appear.
+// In seconds: the time between two phrases. The time that one takes to
+// appear is the CSS animation-duration.
 const STAGGER = 0.35
-const APPEAR = 0.5
 // For each phrase in turn: a small tilt in degrees, and a shift up or down in
 // CSS px, so that the phrases do not line up in rows.
 const TILTS = [-3, 2, -1.5, 3, -2, 1]
@@ -46,7 +46,6 @@ const shrink = (phrase: string): number => (longest > shortest ? (phrase.length 
         rotate: `${String(TILTS[index % TILTS.length] ?? 0)}deg`,
         translate: `0 ${String(SHIFTS[index % SHIFTS.length] ?? 0)}px`,
         animationDelay: `${String(index * STAGGER)}s`,
-        animationDuration: `${String(APPEAR)}s`,
       }"
       >{{ phrase }}</span
     >
@@ -82,6 +81,7 @@ const shrink = (phrase: string): number => (longest > shortest ? (phrase.length 
 }
 .phrase-cloud-playing .phrase {
   animation-name: phrase-appear;
+  animation-duration: 0.5s;
   animation-timing-function: cubic-bezier(0.2, 0.9, 0.3, 1.3);
   animation-fill-mode: both;
 }

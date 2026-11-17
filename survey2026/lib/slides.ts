@@ -1,7 +1,7 @@
 // The chart inputs for each slide, made from the survey.
 
 import { formatShare, type BarItem, type DotRow, type DotSeries, type PieItem, type Tick } from './charts.ts'
-import { splitLabel } from './labels.ts'
+import { approachName } from './labels.ts'
 import type { OtherTopics } from './free-text.ts'
 import { FORMAT_OPTIONS, INTEREST_LEVELS, type FormatOption } from './survey-form.ts'
 import { meanScore, rankTalks, type ChoiceCount, type RankedTalk, type Survey, type Talk } from './survey.ts'
@@ -9,9 +9,14 @@ import { meanScore, rankTalks, type ChoiceCount, type RankedTalk, type Survey, t
 /** The highest interest score: the end of the scale of a score bar chart. */
 export const MAX_INTEREST_SCORE = Math.max(...INTEREST_LEVELS.map((level) => level.score))
 
+/** The sum of the counts of `items`, for example the respondents of some approaches. */
+export function sumCounts(items: readonly { readonly count: number }[]): number {
+  return items.reduce((sum, item) => sum + item.count, 0)
+}
+
 /** The number of respondents. Each respondent gave one approach. */
 export function respondentCount(survey: Survey): number {
-  return survey.approaches.reduce((sum, approach) => sum + approach.count, 0)
+  return sumCounts(survey.approaches)
 }
 
 /** One bar for each theme of the other topics, with its number of respondents. */
@@ -21,14 +26,27 @@ export function otherTopicItems(topics: OtherTopics): BarItem[] {
 
 /** The number of respondents who answered the format question. */
 export function formatAnswered(survey: Survey): number {
-  return survey.formatChoices.reduce((sum, choice) => sum + choice.count, 0)
+  return sumCounts(survey.formatChoices)
+}
+
+/** The number of respondents to the format question whose ticked options pass `ticked`. */
+function formatCount(survey: Survey, ticked: (options: readonly FormatOption[]) => boolean): number {
+  return sumCounts(survey.formatChoices.filter((choice) => ticked(choice.options)))
+}
+
+/** A number of respondents as a share of those who answered the format question, for example "60%". */
+function formatAnsweredShare(survey: Survey, count: number): string {
+  return formatShare(count, formatAnswered(survey))
 }
 
 /** The number of respondents who ticked a format option. */
 export function formatOptionCount(survey: Survey, option: FormatOption): number {
-  return survey.formatChoices
-    .filter((choice) => choice.options.includes(option))
-    .reduce((sum, choice) => sum + choice.count, 0)
+  return formatCount(survey, (options) => options.includes(option))
+}
+
+/** The share of the respondents to the format question who ticked `option`, for example "90%". */
+export function formatOptionShare(survey: Survey, option: FormatOption): string {
+  return formatAnsweredShare(survey, formatOptionCount(survey, option))
 }
 
 /** One bar for each format option, with the number of respondents who ticked it. */
@@ -38,19 +56,17 @@ export function formatItems(survey: Survey): BarItem[] {
 
 /** The number of respondents to the format question who ticked a discussion option. */
 export function formatDiscussionCount(survey: Survey): number {
-  return survey.formatChoices
-    .filter((choice) => choice.options.some((option) => option.discussion))
-    .reduce((sum, choice) => sum + choice.count, 0)
+  return formatCount(survey, (options) => options.some((option) => option.discussion))
 }
 
 /** The share of the respondents to the format question who ticked a discussion option, for example "60%". */
 export function formatDiscussionShare(survey: Survey): string {
-  return formatShare(formatDiscussionCount(survey), formatAnswered(survey))
+  return formatAnsweredShare(survey, formatDiscussionCount(survey))
 }
 
 /** The number of respondents with a "Yes" or "Maybe" answer. */
 export function positiveCount(answers: readonly ChoiceCount[]): number {
-  return answers.filter((answer) => answer.choice.positive).reduce((sum, answer) => sum + answer.count, 0)
+  return sumCounts(answers.filter((answer) => answer.choice.positive))
 }
 
 /** The "Yes" and "Maybe" answers with their counts, for a slide, for example "3 yes, 6 maybe". */
@@ -62,20 +78,18 @@ export function positiveText(answers: readonly ChoiceCount[]): string {
 }
 
 /** One tick for each interest level that has an answer, by short name, for example "Might" at 1. */
-export function interestTicks(): Tick[] {
-  return INTEREST_LEVELS.filter((level) => level.answer !== '').map((level) => ({
-    value: level.score,
-    label: level.shortName,
-  }))
-}
+export const INTEREST_TICKS: readonly Tick[] = INTEREST_LEVELS.filter((level) => level.answer !== '').map((level) => ({
+  value: level.score,
+  label: level.shortName,
+}))
 
 /** The answer that scores the same as no answer, for example "Unlikely to attend". */
-export function noAnswerEquivalent(): string {
+export const NO_ANSWER_EQUIVALENT: string = (() => {
   const noAnswer = INTEREST_LEVELS.find((level) => level.answer === '')
   const equivalent = INTEREST_LEVELS.find((level) => level.answer !== '' && level.score === noAnswer?.score)
   if (equivalent === undefined) throw new Error('INTEREST_LEVELS needs an answer with the score of no answer')
   return equivalent.answer
-}
+})()
 
 /** One item for each approach, with its number of respondents. */
 export function approachItems(survey: Survey): PieItem[] {
@@ -149,7 +163,7 @@ export interface InterestByLevel {
 export function interestByLevel(survey: Survey, top: number, contrasts: number): InterestByLevel {
   const groups = survey.approaches.map((approach) => ({
     approach,
-    series: { label: splitLabel(approach.answer).heading, count: approach.count, color: approach.color },
+    series: { label: approachName(approach.answer), count: approach.count, color: approach.color },
   }))
   const rows = featuredTalks(survey, top, contrasts).map((talk) => ({
     label: talk.shortName,

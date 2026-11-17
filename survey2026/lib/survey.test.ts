@@ -1,10 +1,8 @@
 import assert from 'node:assert/strict'
 import { test } from 'node:test'
 import { splitLabel } from './labels.ts'
-import { makeSummary } from './summary-fixture.ts'
+import { NO_LEVELS, makeSummary } from './summary-fixture.ts'
 import { loadSurvey, meanScore, rankTalks } from './survey.ts'
-
-const NONE = [0, 0, 0, 0, 0]
 
 test('meanScore counts no answer and "Unlikely" as 0, then 1 for each level', () => {
   // Levels: none, unlikely, might, probably, definitely.
@@ -28,9 +26,9 @@ test('rankTalks ranks by the mean score of the given approaches, and a tie keeps
   // and talks 0 and 1 tie (mean 1.5).
   const survey = loadSurvey(
     makeSummary((talk, approach) => {
-      if (approach === 0) return talk <= 2 ? [0, 0, 0, 0, 1] : NONE
+      if (approach === 0) return talk <= 2 ? [0, 0, 0, 0, 1] : NO_LEVELS
       if (talk === 2) return [0, 0, 0, 0, 1]
-      return talk <= 1 ? [0, 1, 0, 0, 0] : NONE
+      return talk <= 1 ? [0, 1, 0, 0, 0] : NO_LEVELS
     }),
   )
   const [first] = survey.approaches
@@ -48,7 +46,7 @@ test('rankTalks ranks by the mean score of the given approaches, and a tie keeps
 })
 
 test('loadSurvey rejects a summary that does not match the form', () => {
-  const summary = makeSummary(() => NONE)
+  const summary = makeSummary(() => NO_LEVELS)
   assert.throws(() => loadSurvey({ ...summary, talks: summary.talks.slice(1) }), /Run pnpm summarize/)
   // A level-count row that is too short, and an approach row that is missing.
   assert.throws(() => loadSurvey(makeSummary(() => [0, 0, 0, 0])), /level counts/)

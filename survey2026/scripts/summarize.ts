@@ -81,10 +81,12 @@ function countAnswers(rows: readonly Row[], question: string, answers: readonly 
   rows.forEach((row, rowIndex) => {
     const answer = (row[question] ?? '').trim()
     if (answer === '') return
-    const index = answers.findIndex((choice) => choice.answer === answer)
-    if (index < 0) {
-      throw unknownAnswer(rowIndex, question)
-    }
+    const index = answerIndex(
+      answers.map((choice) => choice.answer),
+      answer,
+      rowIndex,
+      question,
+    )
     counts[index] = (counts[index] ?? 0) + 1
   })
   return counts
@@ -151,18 +153,23 @@ function unknownAnswer(rowIndex: number, column: string): Error {
   )
 }
 
-/** The index in APPROACH_ANSWERS of a response's approach. Throws if the form does not declare it. */
-export function approachIndexOf(row: Row, rowIndex: number): number {
-  const index = APPROACH_ANSWERS.indexOf(row[APPROACH_QUESTION] ?? '')
-  if (index < 0) throw unknownAnswer(rowIndex, APPROACH_QUESTION)
+/** The index of `answer` in `answers`, the answers that the form declares for `column`. Throws if it is not there. */
+function answerIndex(answers: readonly string[], answer: string, rowIndex: number, column: string): number {
+  const index = answers.indexOf(answer)
+  if (index < 0) throw unknownAnswer(rowIndex, column)
   return index
 }
 
+/** The index in APPROACH_ANSWERS of a response's approach. Throws if the form does not declare it. */
+export function approachIndexOf(row: Row, rowIndex: number): number {
+  return answerIndex(APPROACH_ANSWERS, row[APPROACH_QUESTION] ?? '', rowIndex, APPROACH_QUESTION)
+}
+
+const LEVEL_ANSWERS = INTEREST_LEVELS.map((level) => level.answer)
+
 /** The index in INTEREST_LEVELS of a response's answer in an interest column. Throws if the form does not declare it. */
 export function levelIndexOf(row: Row, column: string, rowIndex: number): number {
-  const index = INTEREST_LEVELS.findIndex((level) => level.answer === (row[column] ?? ''))
-  if (index < 0) throw unknownAnswer(rowIndex, column)
-  return index
+  return answerIndex(LEVEL_ANSWERS, row[column] ?? '', rowIndex, column)
 }
 
 function countLevels(rows: readonly Row[], approachIndexes: readonly number[], column: string): number[][] {
@@ -196,16 +203,39 @@ function readIfPresent(path: string): string | undefined {
 }
 
 /** The text of the summary of the CSV at `csvPath`. Throws if the CSV does not match the form. */
-export function summaryText(csvPath: string): string {
+function summaryText(csvPath: string): string {
   const rows = csvParse(readFileSync(csvPath, 'utf8'))
   return formatSummary(summarize(rows, rows.columns))
 }
 
 /** Writes `text` to `summaryPath` if the file holds other text. Returns true if it wrote. */
-export function writeSummary(text: string, summaryPath: string): boolean {
+function writeSummary(text: string, summaryPath: string): boolean {
   if (readIfPresent(summaryPath) === text) return false
   mkdirSync(dirname(summaryPath), { recursive: true })
   writeFileSync(summaryPath, text)
+  return true
+}
+
+/** The summary text of the CSV, or undefined after it logs why the CSV does not match the form. */
+function summaryOrLog(csvPath: string): string | undefined {
+  try {
+    return summaryText(csvPath)
+  } catch (error) {
+    // The message names the bad response or column, not its text.
+    console.error(`summarize: ${error instanceof Error ? error.message : String(error)}`)
+    return undefined
+  }
+}
+
+/**
+ * Writes data/summary.json from survey.csv if its text changes, and logs to
+ * stderr what it did. Returns false, and keeps the old summary, if the CSV
+ * does not match the form.
+ */
+export function updateSummary(): boolean {
+  const text = summaryOrLog(CSV_PATH)
+  if (text === undefined) return false
+  if (writeSummary(text, SUMMARY_PATH)) console.error('summarize: wrote data/summary.json')
   return true
 }
 
@@ -235,23 +265,19 @@ function main(): void {
     return
   }
 
-  let text: string
-  try {
-    text = summaryText(CSV_PATH)
-  } catch (error) {
-    console.error(`summarize: ${error instanceof Error ? error.message : String(error)}`)
+  if (!options.check) {
+    if (!updateSummary()) process.exitCode = 1
+    return
+  }
+  const text = summaryOrLog(CSV_PATH)
+  if (text === undefined) {
     process.exitCode = 1
     return
   }
-
-  if (options.check) {
-    if (readIfPresent(SUMMARY_PATH) !== text) {
-      console.error('summarize: data/summary.json is out of date. Run pnpm summarize.')
-      process.exitCode = 1
-    }
-    return
+  if (readIfPresent(SUMMARY_PATH) !== text) {
+    console.error('summarize: data/summary.json is out of date. Run pnpm summarize.')
+    process.exitCode = 1
   }
-  if (writeSummary(text, SUMMARY_PATH)) console.error('summarize: wrote data/summary.json')
 }
 
 if (import.meta.main) main()

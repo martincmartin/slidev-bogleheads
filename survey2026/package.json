@@ -12,7 +12,10 @@
     "typecheck": "tsc -p . && vue-tsc -p tsconfig.components.json",
     "browsers": "node scripts/browsers.ts",
     "level-differences": "node scripts/level-differences.ts survey.csv",
-    "validate": "node scripts/summarize.ts --check --if-present && prettier --check . && pnpm typecheck && pnpm lint && pnpm test && slidev build",
+    "validate": "pnpm run \"/^(check:summary|check:format|typecheck|lint|test|check:build)$/\"",
+    "check:summary": "node scripts/summarize.ts --check --if-present",
+    "check:format": "prettier --check .",
+    "check:build": "slidev build",
     "lint": "eslint --max-warnings 0 .",
     "format": "prettier --write ."
   },

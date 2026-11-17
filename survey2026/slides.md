@@ -54,16 +54,16 @@ top: 5
 
 <script setup lang="ts">
 import { survey } from './lib/survey-data.ts'
-import { MAX_INTEREST_SCORE, interestTicks, noAnswerEquivalent, respondentCount, talkExtremes } from './lib/slides.ts'
+import { MAX_INTEREST_SCORE, INTEREST_TICKS, NO_ANSWER_EQUIVALENT, respondentCount, talkExtremes } from './lib/slides.ts'
 
 // Slidev declares $frontmatter in each slide's script setup.
 const talks = talkExtremes(survey, $frontmatter.top)
 </script>
 
-Average interest of all {{ respondentCount(survey) }}. No answer counts as {{ noAnswerEquivalent() }}.
+Average interest of all {{ respondentCount(survey) }}. No answer counts as {{ NO_ANSWER_EQUIVALENT }}.
 
 <div class="talk-extremes">
-  <BarChart :items="talks.top" :max="MAX_INTEREST_SCORE" value-format="none" :ticks="interestTicks()">
+  <BarChart :items="talks.top" :max="MAX_INTEREST_SCORE" value-format="none" :ticks="INTEREST_TICKS">
     <template #ruler-label>
       <div class="talk-gap">
         <span v-click="1" class="talk-gap-count">{{ talks.between }} more talks</span>
@@ -118,7 +118,7 @@ reveal: [3, 2, 4, 1]
 import { survey } from './lib/survey-data.ts'
 import { clicksFromOrder } from './lib/charts.ts'
 import { peopleText } from './lib/labels.ts'
-import { MAX_INTEREST_SCORE, contrastNames, interestByLevel, interestTicks } from './lib/slides.ts'
+import { MAX_INTEREST_SCORE, contrastNames, interestByLevel, INTEREST_TICKS } from './lib/slides.ts'
 </script>
 
 Average interest of each group in the most wanted talks, and in {{ contrastNames(survey, $frontmatter.top, $frontmatter.contrasts) }}.
@@ -126,17 +126,15 @@ Average interest of each group in the most wanted talks, and in {{ contrastNames
 <DotPlot
   v-bind="interestByLevel(survey, $frontmatter.top, $frontmatter.contrasts)"
   :max="MAX_INTEREST_SCORE"
-  :ticks="interestTicks()"
+  :ticks="INTEREST_TICKS"
   :reveal-order="$frontmatter.reveal"
 />
 
-<p v-click="clicksFromOrder($frontmatter.reveal, survey.approaches.length)[0]" class="dot-note">The exception: Foundational ({{ peopleText(survey.approaches[0]?.count ?? 0) }}), who differ most from Advanced.</p>
+<p v-click="clicksFromOrder($frontmatter.reveal, survey.approaches.length)[0]" class="chart-note dot-note">The exception: Foundational ({{ peopleText(survey.approaches[0]?.count ?? 0) }}), who differ most from Advanced.</p>
 
 <style>
 .dot-note {
   margin-top: 1rem;
-  font-size: var(--chart-heading-size);
-  color: var(--chart-ink);
 }
 </style>
 
@@ -196,25 +194,21 @@ Share of the {{ formatAnswered(survey) }} people who answered. Each could choose
 
 <BarChart :items="formatItems(survey)" value-format="share" :total="formatAnswered(survey)" />
 
-<p v-click class="format-note">{{ formatDiscussionShare(survey) }} chose a format where members talk with each other.</p>
-<div v-click class="format-note">
+<p v-click class="chart-note format-note">{{ formatDiscussionShare(survey) }} chose a format where members talk with each other.</p>
+<div v-click class="chart-note format-note">
   <div>Write-ins ({{ peopleText(FORMAT_WRITE_INS.answered) }}):</div>
-  <ul class="format-ideas">
+  <ul class="disc-list format-ideas">
     <li v-for="idea in FORMAT_WRITE_INS.ideas" :key="idea">{{ idea }}</li>
   </ul>
 </div>
-<p v-click class="format-note">{{ peopleText(STRUGGLES.questions) }} offered a question of their own for the group to discuss.</p>
+<p v-click class="chart-note format-note">{{ peopleText(STRUGGLES.questions) }} offered a question of their own for the group to discuss.</p>
 
 <style>
 .format-note {
   margin: 0.8rem 0 0;
-  font-size: var(--chart-heading-size);
-  color: var(--chart-ink);
 }
 .format-ideas {
   margin: 0.1rem 0 0;
-  padding-left: 1.5rem;
-  list-style: disc;
   line-height: 1.3;
 }
 </style>
@@ -236,14 +230,13 @@ Nine in ten of us want the talk with a Q&A. That stays the core of the meeting.
 <script setup lang="ts">
 import { survey } from './lib/survey-data.ts'
 import { STRUGGLES } from './lib/free-text.ts'
-import { formatShare } from './lib/charts.ts'
-import { featuredTalks, formatAnswered, formatDiscussionShare, formatOptionCount, respondentCount } from './lib/slides.ts'
+import { featuredTalks, formatDiscussionShare, formatOptionShare, respondentCount } from './lib/slides.ts'
 import { TALK_FORMAT } from './lib/survey-form.ts'
 </script>
 
 <ol class="heard">
   <li v-click>Three of the four levels want the same talks, with {{ featuredTalks(survey, 2, 0).map((talk) => talk.shortName).join(' and ') }} at the top.</li>
-  <li v-click>Keep the talk ({{ formatShare(formatOptionCount(survey, TALK_FORMAT), formatAnswered(survey)) }}), and add time to talk with each other ({{ formatDiscussionShare(survey) }}).</li>
+  <li v-click>Keep the talk ({{ formatOptionShare(survey, TALK_FORMAT) }}), and add time to talk with each other ({{ formatDiscussionShare(survey) }}).</li>
   <li v-click>{{ STRUGGLES.offering }} of {{ respondentCount(survey) }} offered a question or a talk. We're our own best resource.</li>
   <li v-click>Keep posting slides and notes. For those who can't come, and for later.</li>
 </ol>
@@ -252,7 +245,6 @@ import { TALK_FORMAT } from './lib/survey-form.ts'
 .heard {
   margin-top: 2.5rem;
   padding-left: 2rem;
-  list-style: decimal;
   font-size: 1.6rem;
   color: var(--chart-ink);
 }
@@ -316,7 +308,7 @@ import { positiveCount, positiveText, respondentCount } from './lib/slides.ts'
 
 <div v-click class="volunteer-note">
   <div class="volunteer-lead">Pick your size:</div>
-  <ul class="volunteer-sizes">
+  <ul class="disc-list volunteer-sizes">
     <li>90-min talk</li>
     <li>45-min talk</li>
     <li>Lead a discussion</li>
@@ -361,8 +353,6 @@ import { positiveCount, positiveText, respondentCount } from './lib/slides.ts'
 }
 .volunteer-sizes {
   margin: 0.3rem 0 0;
-  padding-left: 1.5rem;
-  list-style: disc;
 }
 .volunteer-sizes li {
   line-height: 1.4;

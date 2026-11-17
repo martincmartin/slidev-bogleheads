@@ -5,20 +5,20 @@ import {
   formatDiscussionShare,
   formatItems,
   interestByLevel,
-  interestTicks,
-  noAnswerEquivalent,
+  INTEREST_TICKS,
+  NO_ANSWER_EQUIVALENT,
   otherTopicItems,
   positiveCount,
   positiveText,
   talkExtremes,
 } from './slides.ts'
-import { makeSummary } from './summary-fixture.ts'
+import { NO_LEVELS, makeSummary } from './summary-fixture.ts'
 import { APPROACH_ANSWERS, FORMAT_OPTIONS, TALKS } from './survey-form.ts'
 import { loadSurvey } from './survey.ts'
 
-test('interestTicks names each score by its answer, lowest first', () => {
-  assert.deepEqual(noAnswerEquivalent(), 'Unlikely to attend')
-  assert.deepEqual(interestTicks(), [
+test('INTEREST_TICKS names each score by its answer, lowest first', () => {
+  assert.deepEqual(NO_ANSWER_EQUIVALENT, 'Unlikely to attend')
+  assert.deepEqual(INTEREST_TICKS, [
     { value: 0, label: 'Unlikely' },
     { value: 1, label: 'Might' },
     { value: 2, label: 'Probably' },
@@ -83,7 +83,7 @@ test('otherTopicItems gives a bar for each theme, with its name and description'
 
 test('format helpers count each option once per person, and the discussion share', () => {
   const survey = loadSurvey(
-    makeSummary(() => [0, 0, 0, 0, 0], {
+    makeSummary(() => NO_LEVELS, {
       // 3 people: options 0 and 2, option 0 only, a write-in only.
       formatChoices: [
         { options: [0, 2], count: 1 },

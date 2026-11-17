@@ -4,7 +4,7 @@ import tseslint from 'typescript-eslint'
 
 export default tseslint.config(
   // components/ and types/ are checked by vue-tsc (tsconfig.components.json).
-  { ignores: ['dist/', 'tasks/', 'node_modules/', 'components/', 'types/', '*.js'] },
+  { ignores: ['dist/', 'tasks/', 'components/', 'types/', '*.js'] },
   ...tseslint.configs.strictTypeChecked,
   ...tseslint.configs.stylisticTypeChecked,
   { languageOptions: { parserOptions: { projectService: true, tsconfigRootDir: import.meta.dirname } } },

@@ -197,7 +197,7 @@ function innerValueCenter(
   at: (angle: number, radius: number) => Point,
 ): Point | undefined {
   const sweep = wedge.end - wedge.start
-  if (sweep >= 2 * Math.PI - 1e-9) return center
+  if (isFullCircle(sweep)) return center
   const { width, height } = box
   const fits = (boxCenter: Point): boolean =>
     [-1, 1].every((xSign) =>
@@ -246,21 +246,26 @@ export function stackLabels(wanted: readonly number[], spacing: number, maxTop: 
   return result
 }
 
+/** Whether a wedge of `sweep` radians is the whole circle (one value only), within rounding. */
+function isFullCircle(sweep: number): boolean {
+  return sweep >= 2 * Math.PI - 1e-9
+}
+
 function wedgePath(start: number, end: number, radius: number, at: (angle: number, radius: number) => Point): string {
   const sweep = end - start
   if (sweep <= 0) return ''
   const center = at(0, 0)
   const from = at(start, radius)
-  if (sweep >= 2 * Math.PI - 1e-9) {
+  if (isFullCircle(sweep)) {
     const opposite = at(start + Math.PI, radius)
-    return `M ${p(from)} A ${String(radius)} ${String(radius)} 0 1 1 ${p(opposite)} A ${String(radius)} ${String(radius)} 0 1 1 ${p(from)} Z`
+    return `M ${pointText(from)} A ${String(radius)} ${String(radius)} 0 1 1 ${pointText(opposite)} A ${String(radius)} ${String(radius)} 0 1 1 ${pointText(from)} Z`
   }
   const to = at(end, radius)
   const large = sweep > Math.PI ? 1 : 0
-  return `M ${p(center)} L ${p(from)} A ${String(radius)} ${String(radius)} 0 ${String(large)} 1 ${p(to)} Z`
+  return `M ${pointText(center)} L ${pointText(from)} A ${String(radius)} ${String(radius)} 0 ${String(large)} 1 ${pointText(to)} Z`
 }
 
-function p(point: Point): string {
+function pointText(point: Point): string {
   return `${point.x.toFixed(2)} ${point.y.toFixed(2)}`
 }
 

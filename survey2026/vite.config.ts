@@ -2,22 +2,17 @@
 // survey.csv changes. Vite then updates the slides that import the summary.
 // See docs/survey-data.md.
 import { defineConfig, type Plugin } from 'vite'
-import { CSV_PATH, SUMMARY_PATH, summaryText, writeSummary } from './scripts/summarize.ts'
+import { CSV_PATH, updateSummary } from './scripts/summarize.ts'
 
 function summarizeOnChange(): Plugin {
   return {
     name: 'summarize-on-change',
     apply: 'serve',
     configureServer(server) {
+      // It logs to stderr: Slidev does not show Vite's info messages. On a bad
+      // CSV, the slides keep the last good summary.
       const update = (path: string): void => {
-        if (path !== CSV_PATH) return
-        try {
-          // To stderr, as the CLI does: Slidev does not show Vite's info messages.
-          if (writeSummary(summaryText(CSV_PATH), SUMMARY_PATH)) console.error('summarize: wrote data/summary.json')
-        } catch (error) {
-          // The slides keep the last good summary. The message names the bad response or column.
-          console.error(`summarize: ${error instanceof Error ? error.message : String(error)}`)
-        }
+        if (path === CSV_PATH) updateSummary()
       }
       server.watcher.add(CSV_PATH)
       server.watcher.on('add', update)
