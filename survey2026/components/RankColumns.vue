@@ -43,7 +43,7 @@ const links = computed(() =>
         :style="{ left: `${columnX(columnIndex)}px`, width: `${BOX_WIDTH}px`, height: `${HEADER_HEIGHT - BOX_GAP}px`, borderColor: column.color }"
       >
         <div class="rank-heading">{{ column.heading }}</div>
-        <div class="rank-count">n = {{ column.count }}</div>
+        <div class="rank-count">{{ column.count }} {{ column.count === 1 ? 'person' : 'people' }}</div>
       </div>
       <div
         v-for="(entry, row) in column.entries"
