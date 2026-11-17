@@ -21,6 +21,9 @@ import { approachItems } from './lib/slides.ts'
 <PieChart :items="approachItems(survey)" />
 
 ---
+# The levels in the order they appear, one click each.
+reveal: [1, 2, 3, 4]
+---
 
 # Preferred Level
 
@@ -31,7 +34,7 @@ import { approachItems, respondentCount } from './lib/slides.ts'
 
 Share of the {{ respondentCount(survey) }} respondents
 
-<BarChart :items="approachItems(survey)" value-format="share" />
+<BarChart :items="approachItems(survey)" value-format="share" :reveal-order="$frontmatter.reveal" />
 
 ---
 top: 5

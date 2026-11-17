@@ -84,3 +84,12 @@ not at the top of the guessed range.
 
 Decision: wait for the user's light-meter readings before the colour
 changes (options 1 to 3). The user can visit the venue at any time.
+
+## Level colours on small marks, 2026-11-17
+
+The user: the light blue dots (`--chart-approach-1`) do not differ enough
+from the next level (`--chart-approach-2`) on the dot plots. On the pie the
+same two colours work, because the wedges are large and touch each other.
+The two colours differ by 1.7:1 in luminance. Decide with the theme and the
+colours, when the talk is more complete: a 12 px dot needs a larger step
+than a wedge, or a second cue (an outline, a shape).

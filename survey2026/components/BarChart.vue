@@ -1,9 +1,10 @@
 <script setup lang="ts">
 // Horizontal bars, one row for each item: an HTML label that wraps, then the
 // bar and its value. An optional ruler under the bars marks the scale; the
-// slot "ruler-label" fills the cell to its left. See docs/charts.md.
+// slot "ruler-label" fills the cell to its left. With a reveal order, each
+// row appears on a click of its own. See docs/charts.md.
 import { computed } from 'vue'
-import { formatShare, type BarItem, type Tick } from '../lib/charts.ts'
+import { clicksFromOrder, formatShare, type BarItem, type Tick } from '../lib/charts.ts'
 import ChartLabel from './ChartLabel.vue'
 import ChartRuler from './ChartRuler.vue'
 
@@ -20,8 +21,10 @@ const props = withDefaults(
     digits?: number
     /** The marks of the ruler. No ruler if there are none. */
     ticks?: readonly Tick[]
+    /** The 1-based positions of the rows in the order they appear, one click each. Empty: all at once. */
+    revealOrder?: readonly number[]
   }>(),
-  { max: undefined, valueFormat: 'number', digits: 0, ticks: () => [] },
+  { max: undefined, valueFormat: 'number', digits: 0, ticks: () => [], revealOrder: () => [] },
 )
 
 // The width of the value text after the longest bar, in CSS px.
@@ -32,6 +35,7 @@ const total = computed(() => props.items.reduce((sum, item) => sum + item.value,
 // The width of a bar at scaleMax. The ruler has the same width.
 const scaleWidth = computed(() => (props.valueFormat === 'none' ? '100%' : `calc(100% - ${String(VALUE_WIDTH)}px)`))
 const fraction = (value: number): number => (scaleMax.value > 0 ? value / scaleMax.value : 0)
+const clicks = computed(() => clicksFromOrder(props.revealOrder, props.items.length))
 const valueText = (value: number): string =>
   props.valueFormat === 'share' ? formatShare(value, total.value) : value.toFixed(props.digits)
 </script>
@@ -39,8 +43,8 @@ const valueText = (value: number): string =>
 <template>
   <div class="bar-chart">
     <template v-for="(item, index) in items" :key="index">
-      <ChartLabel :text="item.label" />
-      <div class="bar-track">
+      <ChartLabel v-click="clicks[index] ?? false" :text="item.label" />
+      <div v-click="clicks[index] ?? false" class="bar-track">
         <div
           class="bar"
           :style="{
