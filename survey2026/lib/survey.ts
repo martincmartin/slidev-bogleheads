@@ -39,6 +39,8 @@ export interface Survey {
   readonly otherTopicsAnswered: number
   /** The number of respondents who answered STRUGGLE_QUESTION. */
   readonly struggleAnswered: number
+  /** The number of respondents who answered COMMENTS_QUESTION. */
+  readonly commentsAnswered: number
   /** For each set of format options, the number of respondents who ticked exactly that set. */
   readonly formatChoices: readonly FormatChoice[]
   /** The number of respondents who wrote in a format of their own. */
@@ -100,6 +102,7 @@ export function loadSurvey(summary: Summary): Survey {
     talks,
     otherTopicsAnswered: summary.otherTopicsAnswered,
     struggleAnswered: summary.struggleAnswered,
+    commentsAnswered: summary.commentsAnswered,
     formatChoices,
     formatWriteIns: summary.formatWriteIns,
     presenting: withCounts(PRESENTING_ANSWERS, summary.presenting),

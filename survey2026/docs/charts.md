@@ -76,6 +76,11 @@ change a chart, a chart component or a chart token. Tasks:
   the highlighted items have a colour (`--chart-highlight-N`) in every row,
   and a legend names them. `featuredTalks` (`lib/slides.ts`) chooses the
   talks of both level charts.
+- `PhraseCloud.vue`: short phrases in tilted bubbles that fill the slide,
+  shorter phrases larger. On a step from a neighbouring slide they appear
+  one after another; on a jump, and in print, the full cloud shows at once
+  (`onSlideEnter` gives the slide the viewer came from). It is not a chart:
+  it has no scale, and the phrases are quotes chosen by hand.
 - `ChartRuler.vue`: the ruler of `BarChart`, `DotPlot` and `StripPlot`: a
   line with a label centred on each tick.
 

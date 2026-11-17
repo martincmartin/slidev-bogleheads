@@ -30,6 +30,8 @@ export interface Summary {
   readonly otherTopicsAnswered: number
   /** The number of respondents who answered STRUGGLE_QUESTION. */
   readonly struggleAnswered: number
+  /** The number of respondents who answered COMMENTS_QUESTION. */
+  readonly commentsAnswered: number
   /**
    * For each set of FORMAT_OPTIONS that respondents ticked, the number who
    * ticked exactly that set. A set is the indexes of its options, in order;

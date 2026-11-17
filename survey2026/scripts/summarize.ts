@@ -10,6 +10,7 @@ import type { FormatChoiceSummary, Summary } from '../lib/summary.ts'
 import {
   APPROACH_ANSWERS,
   APPROACH_QUESTION,
+  COMMENTS_QUESTION,
   FORMAT_OPTIONS,
   FORMAT_QUESTION,
   INTEREST_LEVELS,
@@ -40,6 +41,7 @@ export function summarize(rows: readonly Row[], columns: readonly string[]): Sum
   for (const [question, name] of [
     [OTHER_TOPICS_QUESTION, 'OTHER_TOPICS_QUESTION'],
     [STRUGGLE_QUESTION, 'STRUGGLE_QUESTION'],
+    [COMMENTS_QUESTION, 'COMMENTS_QUESTION'],
     [FORMAT_QUESTION, 'FORMAT_QUESTION'],
     [PRESENTING_QUESTION, 'PRESENTING_QUESTION'],
   ] as const) {
@@ -61,6 +63,7 @@ export function summarize(rows: readonly Row[], columns: readonly string[]): Sum
     })),
     otherTopicsAnswered: answeredCount(rows, OTHER_TOPICS_QUESTION),
     struggleAnswered: answeredCount(rows, STRUGGLE_QUESTION),
+    commentsAnswered: answeredCount(rows, COMMENTS_QUESTION),
     formatChoices: countChoices(formats.map((format) => format.options)),
     formatWriteIns: formats.filter((format) => format.writeIn).length,
     presenting: countAnswers(rows, PRESENTING_QUESTION, PRESENTING_ANSWERS),

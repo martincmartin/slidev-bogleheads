@@ -12,6 +12,7 @@ function makeSummary(levelCounts: (talkIndex: number, approachIndex: number) => 
     interestLevels: INTEREST_LEVELS.map((level) => level.answer),
     otherTopicsAnswered: 0,
     struggleAnswered: 0,
+    commentsAnswered: 0,
     formatChoices: [],
     formatWriteIns: 0,
     presenting: [0, 0, 0],

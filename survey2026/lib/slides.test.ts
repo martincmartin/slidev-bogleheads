@@ -34,6 +34,7 @@ test('talkExtremes gives the best and the worst talks, best first, and the numbe
     interestLevels: INTEREST_LEVELS.map((level) => level.answer),
     otherTopicsAnswered: 0,
     struggleAnswered: 0,
+    commentsAnswered: 0,
     formatChoices: [],
     formatWriteIns: 0,
     presenting: [0, 0, 0],
@@ -63,6 +64,7 @@ test('featuredTalks gives the top talks, then the talks with the largest gap bet
     interestLevels: INTEREST_LEVELS.map((level) => level.answer),
     otherTopicsAnswered: 0,
     struggleAnswered: 0,
+    commentsAnswered: 0,
     formatChoices: [],
     formatWriteIns: 0,
     presenting: [0, 0, 0],
@@ -122,6 +124,7 @@ test('format helpers count each option once per person, and the discussion share
     talks: TALKS.map((talk) => ({ topic: talk.topic, levelCounts: APPROACH_ANSWERS.map(() => [0, 0, 0, 0, 0]) })),
     otherTopicsAnswered: 0,
     struggleAnswered: 0,
+    commentsAnswered: 0,
     // 3 people: options 0 and 2, option 0 only, a write-in only.
     formatChoices: [
       { options: [0, 2], count: 1 },

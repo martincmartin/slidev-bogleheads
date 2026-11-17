@@ -65,3 +65,30 @@ export const FORMAT_WRITE_INS: FormatWriteIns = {
     'Discussions based on scenarios',
   ],
 }
+
+/** The answers to COMMENTS_QUESTION: the short thanks that a slide quotes. */
+export interface Comments {
+  /** The number of answers read. It must equal Survey.commentsAnswered. */
+  readonly answered: number
+  /**
+   * Short phrases of thanks, quoted or nearly so. Each is generic: no one can
+   * be recognised from it. The user agreed to quote them.
+   */
+  readonly thanks: readonly string[]
+}
+
+// Read from the CSV with SHA-256 52a3dad4…, in task tasks/2026-11-17-comments/.
+export const COMMENTS: Comments = {
+  answered: 17,
+  thanks: [
+    'Thank you',
+    'Enjoyed the meetings',
+    'Great job!',
+    'Thanks for the efforts',
+    'Grateful',
+    'Having a blast!',
+    'Thank you for the many years of education',
+    'Comfortable, thanks to Boglehead principles',
+    'Great group!',
+  ],
+}

@@ -231,6 +231,8 @@ import { positiveCount, positiveText, respondentCount } from './lib/slides.ts'
   </div>
 </div>
 
+<p v-click class="volunteer-note">Not ready to give a 90-minute talk? Lead a discussion, or tell us what you would tell your younger self before your first meeting.</p>
+
 <style>
 .volunteer {
   display: flex;
@@ -253,10 +255,18 @@ import { positiveCount, positiveText, respondentCount } from './lib/slides.ts'
   display: block;
   color: var(--chart-ink-muted);
 }
+.volunteer-note {
+  margin-top: 3rem;
+  font-size: 1.4rem;
+  line-height: 1.4;
+  color: var(--chart-ink);
+}
 </style>
 
 <!--
-Thank you to everyone who said yes or maybe. The organisers will follow up with each of you. If you said no, but would try a short talk or lead one discussion, tell us.
+Thank you to everyone who said yes or maybe. The organisers will follow up with each of you.
+
+[click] Several of you wrote that you have learned a lot and want to give back, but do not know enough to give a talk. You probably are not alone. A talk does not have to be 90 polished minutes. You can lead a discussion: that takes a good question, not expertise. Or tell us what you would tell your younger self, before your first meeting. And if you are busy now, we will check in again next year.
 -->
 
 ---
@@ -274,6 +284,7 @@ import { featuredTalks, formatAnswered, formatDiscussionShare, formatItems, resp
   <li v-click>Three of the four levels want the same talks, with {{ featuredTalks(survey, 2, 0).map((talk) => talk.shortName).join(' and ') }} at the top.</li>
   <li v-click>Keep the talk ({{ formatShare(formatItems(survey)[0]?.value ?? 0, formatAnswered(survey)) }}), and add time to talk with each other ({{ formatDiscussionShare(survey) }}).</li>
   <li v-click>{{ STRUGGLES.offering }} of the {{ respondentCount(survey) }} respondents offered a question or a talk: the group is its own best resource.</li>
+  <li v-click>Keep posting the slides and notes: they reach those who can't come.</li>
 </ol>
 
 <style>
@@ -298,6 +309,24 @@ import { featuredTalks, formatAnswered, formatDiscussionShare, formatItems, resp
 [click] Second, how to meet. Nine in ten want the talk to stay, and six in ten also want time to talk with each other. The write-ins suggest a shorter talk and 30 minutes of discussion.
 
 [click] Third, who. One in three offered a question of their own, or to present or lead a discussion. We have the questions and the people in this room.
+
+[click] And fourth, what lasts after the meeting. Several of you wrote, without being asked, that you rely on the slides and notes when you cannot come. So presenters: please share your slides.
+-->
+
+---
+layout: center
+---
+
+<script setup lang="ts">
+import { COMMENTS } from './lib/free-text.ts'
+</script>
+
+<PhraseCloud :phrases="COMMENTS.thanks" />
+
+<!--
+Many of you used the last box to thank the organisers and the speakers. Thank you, too: for coming, and for answering.
+
+And some of you wrote that the Boglehead approach has worked for you.
 -->
 
 ---

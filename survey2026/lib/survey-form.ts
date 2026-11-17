@@ -42,6 +42,9 @@ export const FORMAT_OPTIONS: readonly FormatOption[] = [
 ]
 
 /** A free-text question. The summary counts its answers only; lib/free-text.ts summarises them. */
+export const COMMENTS_QUESTION = 'Any other comments/feedback?'
+
+/** A free-text question. The summary counts its answers only; lib/free-text.ts summarises them. */
 export const STRUGGLE_QUESTION =
   'Is there a financial topic or question that you are currently struggling with that you would be willing to share with the group?'
 
