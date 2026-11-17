@@ -1,8 +1,16 @@
 import assert from 'node:assert/strict'
 import { test } from 'node:test'
-import { layoutPie, rankLinks, stackLabels, type RankColumn } from './charts.ts'
+import { formatShare, layoutPie, rankLinks, stackLabels, type RankColumn } from './charts.ts'
 
-const GEOMETRY = { width: 800, height: 400, radius: 100, labelWidth: 250, labelHeight: 50, headingCenter: 10 }
+const GEOMETRY = {
+  width: 800,
+  height: 400,
+  radius: 100,
+  labelWidth: 250,
+  labelHeight: 50,
+  headingCenter: 10,
+  valueText: { charWidth: 10, height: 20 },
+}
 
 test('layoutPie puts each label on the side of its wedge, with its heading level with the wedge', () => {
   // Middles: 90° (3 o'clock, y 200) and 270° (9 o'clock, y 200).
@@ -53,13 +61,42 @@ test('layoutPie rejects a sum of 0 and a negative value', () => {
   assert.throws(() => layoutPie([3, -1], GEOMETRY), /positive sum/)
 })
 
+test('layoutPie puts a value inside its wedge if the value box fits, else outside', () => {
+  // Centre (400, 200), radius 100. A half pie: the value is at 60% of the radius, at 3 o'clock.
+  const [half] = layoutPie([1, 1], GEOMETRY)
+  assert.deepEqual(half?.value, { center: { x: 460, y: 200 }, inside: true })
+  // A wedge of 3.6° ("4%", a box of 20 × 20): too thin for the box, so the value is outside the rim.
+  const [thin] = layoutPie([1, 24], GEOMETRY)
+  assert.ok(thin)
+  const reach = Math.hypot(20, 20) / 2
+  assert.equal(thin.value.inside, false)
+  assert.equal(Math.round(Math.hypot(thin.value.center.x - 400, thin.value.center.y - 200)), Math.round(100 + 6 + reach))
+  // The leader starts outside the value box, on the line from the value to the label.
+  const { leaderStart, leaderEnd, value } = thin
+  const along = { x: leaderStart.x - value.center.x, y: leaderStart.y - value.center.y }
+  const toLabel = { x: leaderEnd.x - value.center.x, y: leaderEnd.y - value.center.y }
+  assert.ok(Math.abs(along.x * toLabel.y - along.y * toLabel.x) < 1e-6, 'on the line')
+  assert.ok(along.x * toLabel.x + along.y * toLabel.y > 0, 'towards the label')
+  assert.ok(Math.abs(along.x) > 10 || Math.abs(along.y) > 10, 'outside the box')
+  // A wedge of 36° ("10%"): the box fits inside, further out than 60% of the radius.
+  const [narrow] = layoutPie([1, 9], GEOMETRY)
+  assert.equal(narrow?.value.inside, true)
+  // A single value: in the centre.
+  assert.deepEqual(layoutPie([4], GEOMETRY)[0]?.value, { center: { x: 400, y: 200 }, inside: true })
+})
+
+test('formatShare rounds to a whole percentage', () => {
+  assert.equal(formatShare(4, 51), '8%')
+  assert.equal(formatShare(11, 51), '22%')
+})
+
 test('rankLinks links the same item in neighbouring columns only', () => {
   const [a, b, c] = [{}, {}, {}]
   const column = (items: readonly object[]): RankColumn => ({
     heading: '',
     count: 0,
     color: '',
-    entries: items.map((item) => ({ item, label: '', value: 0 })),
+    entries: items.map((item) => ({ item, label: '' })),
   })
   // a is in columns 0 and 2 only: no link, because the columns are not neighbours.
   const links = rankLinks([column([a, b]), column([c, b]), column([b, a, c])])

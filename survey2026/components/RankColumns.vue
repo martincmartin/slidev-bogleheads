@@ -5,14 +5,7 @@
 import { computed } from 'vue'
 import { rankLinks, type RankColumn } from '../lib/charts.ts'
 
-const props = withDefaults(
-  defineProps<{
-    columns: readonly RankColumn[]
-    /** The number of decimals of each value. */
-    digits?: number
-  }>(),
-  { digits: 1 },
-)
+const props = defineProps<{ columns: readonly RankColumn[] }>()
 
 // In CSS px of the Slidev canvas: the content width of a default layout.
 const WIDTH = 868
@@ -64,7 +57,6 @@ const links = computed(() =>
         }"
       >
         <span class="rank-label">{{ entry.label }}</span>
-        <span class="rank-value">{{ entry.value.toFixed(digits) }}</span>
       </div>
     </template>
   </div>
@@ -108,8 +100,6 @@ const links = computed(() =>
   position: absolute;
   display: flex;
   align-items: center;
-  justify-content: space-between;
-  gap: 0.4em;
   padding: 0 0.6em;
   border-radius: 4px;
   background: var(--chart-box);
@@ -118,10 +108,5 @@ const links = computed(() =>
   font-size: var(--chart-description-size);
   font-weight: 700;
   line-height: 1.15;
-}
-.rank-value {
-  font-size: var(--chart-small-size);
-  font-variant-numeric: tabular-nums;
-  color: var(--chart-ink-muted);
 }
 </style>

@@ -6,6 +6,9 @@
  * The approach colours are an ordinal ramp of one hue (least to most
  * advanced), checked with the dataviz skill's validate_palette.js --ordinal
  * against the slide background (#ffffff light, #121212 dark).
+ *
+ * --chart-approach-N-text is the colour of text on approach N: of the ink
+ * and white, the one with the higher contrast (each is 4.2:1 or more).
  */
 :root {
   --chart-ink: #181818;
@@ -18,6 +21,10 @@
   --chart-approach-2: #3987e5;
   --chart-approach-3: #1c5cab;
   --chart-approach-4: #0d366b;
+  --chart-approach-1-text: #181818;
+  --chart-approach-2-text: #181818;
+  --chart-approach-3-text: #ffffff;
+  --chart-approach-4-text: #ffffff;
   --chart-heading-size: 20px;
   --chart-description-size: 16px;
   --chart-small-size: 14px;
@@ -34,4 +41,8 @@ html.dark {
   --chart-approach-2: #2a78d6;
   --chart-approach-3: #6da7ec;
   --chart-approach-4: #b7d3f6;
+  --chart-approach-1-text: #ffffff;
+  --chart-approach-2-text: #ffffff;
+  --chart-approach-3-text: #121212;
+  --chart-approach-4-text: #121212;
 }

@@ -11,6 +11,8 @@ export interface Approach {
   readonly count: number
   /** The CSS colour of this approach in every chart. */
   readonly color: string
+  /** The CSS colour of text on `color`. */
+  readonly textColor: string
 }
 
 export interface Talk {
@@ -44,6 +46,7 @@ export function loadSurvey(summary: Summary): Survey {
     answer: approach.answer,
     count: approach.count,
     color: `var(--chart-approach-${String(index + 1)})`,
+    textColor: `var(--chart-approach-${String(index + 1)}-text)`,
   }))
   const talks = TALKS.map((talkTopic, talkIndex) => {
     const levelCounts = summary.talks[talkIndex]?.levelCounts ?? []
@@ -84,15 +87,10 @@ export interface RankedTalk {
 }
 
 /**
- * The talks with the highest mean score over `group`, best first. A tie goes
- * to the higher score over `everyone`, then to the form's order.
+ * All the talks, ranked by their mean score over `group`, best first. A tie
+ * goes to the higher score over `everyone`, then to the form's order.
  */
-export function topTalks(
-  talks: readonly Talk[],
-  group: readonly Approach[],
-  everyone: readonly Approach[],
-  count: number,
-): RankedTalk[] {
+export function rankTalks(talks: readonly Talk[], group: readonly Approach[], everyone: readonly Approach[]): RankedTalk[] {
   return talks
     .map((talk, formIndex) => ({
       talk,
@@ -101,6 +99,5 @@ export function topTalks(
       formIndex,
     }))
     .sort((left, right) => right.score - left.score || right.overall - left.overall || left.formIndex - right.formIndex)
-    .slice(0, count)
     .map(({ talk, score }) => ({ talk, score }))
 }

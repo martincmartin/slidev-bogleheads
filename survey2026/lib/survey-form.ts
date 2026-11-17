@@ -15,17 +15,19 @@ export const APPROACH_ANSWERS: readonly string[] = [
 export interface InterestLevel {
   /** The answer text in the CSV. An empty string is no answer. */
   readonly answer: string
+  /** The name on a chart's scale, where a caption gives the rest ("Interest in attending"). */
+  readonly shortName: string
   /** The score that ranks the talks. */
   readonly score: number
 }
 
 /** The answers to each interest question, from the least to the most interest. */
 export const INTEREST_LEVELS: readonly InterestLevel[] = [
-  { answer: '', score: 0 },
-  { answer: 'Unlikely to attend', score: 0 },
-  { answer: 'Might attend', score: 1 },
-  { answer: 'Probably attend', score: 2 },
-  { answer: 'Definitely attend', score: 3 },
+  { answer: '', shortName: 'No answer', score: 0 },
+  { answer: 'Unlikely to attend', shortName: 'Unlikely', score: 0 },
+  { answer: 'Might attend', shortName: 'Might', score: 1 },
+  { answer: 'Probably attend', shortName: 'Probably', score: 2 },
+  { answer: 'Definitely attend', shortName: 'Definitely', score: 3 },
 ]
 
 export interface TalkTopic {

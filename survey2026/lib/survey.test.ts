@@ -3,7 +3,7 @@ import { test } from 'node:test'
 import { splitLabel } from './labels.ts'
 import type { Summary } from './summary.ts'
 import { APPROACH_ANSWERS, INTEREST_LEVELS, TALKS } from './survey-form.ts'
-import { loadSurvey, meanScore, topTalks } from './survey.ts'
+import { loadSurvey, meanScore, rankTalks } from './survey.ts'
 
 /** A summary in which talk `index` has `levelCounts(index, approachIndex)`. */
 function makeSummary(levelCounts: (talkIndex: number, approachIndex: number) => number[]): Summary {
@@ -36,7 +36,7 @@ test('meanScore uses only the respondents of the given approaches', () => {
   assert.equal(meanScore(talk, survey.approaches), 6 / 20)
 })
 
-test('topTalks breaks a tie by the score of everyone, then by the form order', () => {
+test('rankTalks breaks a tie by the score of everyone, then by the form order', () => {
   // In approach 0, talks 0, 1 and 2 tie. Over everyone, talk 2 is best (mean 3),
   // and talks 0 and 1 tie (mean 1.5).
   const survey = loadSurvey(
@@ -48,7 +48,7 @@ test('topTalks breaks a tie by the score of everyone, then by the form order', (
   )
   const [first] = survey.approaches
   assert.ok(first)
-  const ranked = topTalks(survey.talks, [first], survey.approaches, 3)
+  const ranked = rankTalks(survey.talks, [first], survey.approaches).slice(0, 3)
   assert.deepEqual(
     ranked.map((entry) => entry.talk),
     [survey.talks[2], survey.talks[0], survey.talks[1]],

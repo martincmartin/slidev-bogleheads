@@ -11,8 +11,8 @@ survey data, or add an analysis for a chart. Tasks:
 - `survey.csv` is not in git (`.gitignore`). Each person who has it puts it in
   the project root.
 - `lib/survey-form.ts` declares the questions that the charts use: each
-  answer text, in the form's order, and for each talk its short name.
-  The interest score of each level is there too.
+  answer text, in the form's order, and for each talk and each interest
+  level its short name. The interest score of each level is there too.
 - `scripts/summarize.ts` reads the CSV, checks it against the form, and
   writes `data/summary.json` (format: `lib/summary.ts`). The JSON holds counts
   only. It is in git, so the deck builds without the CSV.
@@ -37,7 +37,7 @@ A talk's score is the mean, over a group of respondents, of each
 respondent's level score (`INTEREST_LEVELS` in `lib/survey-form.ts`). No
 answer scores the same as "Unlikely to attend". A tie in a ranking goes to
 the higher score over all respondents, then to the form's order
-(`topTalks` in `lib/survey.ts`).
+(`rankTalks` in `lib/survey.ts`).
 
 The approach groups are small (the smallest has 4 respondents in the 2026
 data), so their scores have large steps and many ties.

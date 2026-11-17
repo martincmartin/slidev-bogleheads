@@ -291,3 +291,23 @@ The user decided these on 2026-11-16:
   Every click exported as PNG in light and dark mode and inspected. The build
   holds no email address and no free-text column title. Only Chromium was
   tested. Firefox and WebKit were not installed.
+
+## Later changes
+
+- 2026-11-17: the user asked for these changes, and they are made.
+  - The pie shows each wedge's percentage, with the label's click. It is
+    inside the wedge if its text fits, else just outside the rim.
+  - The preferred-level bars show percentages.
+  - The talks slide shows no scores. It shows the 5 best and the 5 worst
+    talks, with a ruler (Unlikely, Might, Probably, Definitely) between
+    them.
+  - `topTalks` became `rankTalks`, which ranks all the talks.
+  - The rank columns show no scores. The boxes keep one width: the user
+    judged that a width from the score would confuse more than it shows.
+  - `scripts/browsers.ts` steps through the build in Chromium, Firefox and
+    WebKit, with outside requests blocked.
+- 2026-11-17: `survey.csv` was updated (51 respondents), SHA-256
+  `c1c11718994a10e7f85a2c9fc78364ac2a3b549e447b47680e3335eb00b47624`. The
+  evidence above is from the earlier file.
+- 2026-11-17: `survey.csv` was updated again (52 respondents), SHA-256
+  `4ea59e4970420bdc44cb26b0ae675240e5dc410c138989af3ec4cb37314cee24`.

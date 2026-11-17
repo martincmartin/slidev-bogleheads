@@ -6,6 +6,10 @@ dist
 .remote-assets
 components.d.ts
 
+# Editor backups.
+*~
+
 # Survey responses: names, email addresses and free text. Never commit.
+# The pattern also matches copies, such as survey-2.csv.
 # See docs/survey-data.md.
-survey.csv
+survey*.csv*
