@@ -1,8 +1,8 @@
 # Venue
 
 This doc covers the room and the projector that the deck is shown with, and
-what they require of the slides: the aspect ratio, the room light, and the
-contrast that each colour needs. Read it before you change the aspect ratio,
+what they require of the slides: the aspect ratio, the room light, the
+contrast that each colour needs, and the placeholder theme. Read it before you change the aspect ratio,
 a colour, a text size, the colour scheme or the theme. Tasks:
 `tasks/2026-11-17-venue/`.
 
@@ -47,3 +47,10 @@ at least 9.0:1 on white, and a data mark at least 4.2:1.
 To measure $F$ at the venue: with a phone light meter held at the screen,
 read the light with the projector showing black ($E_b$) and white ($E_w$).
 Then $F = E_b / (E_w - E_b)$.
+
+## Theme
+
+The headmatter's theme, seriph, is a placeholder. The deck gets its own
+theme after the room light is measured: its text and data colours must meet
+the floors above at the measured flare. Until then, keep changes to the
+theme small.

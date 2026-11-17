@@ -160,21 +160,11 @@ export interface RankedTalk {
 }
 
 /**
- * All the talks, ranked by their mean score over `group`, best first. A tie
- * goes to the higher score over `everyone`, then to the form's order.
+ * The talks, ranked by their mean score over `approaches`, best first. A tie
+ * keeps the order of `talks` (the form's order): the sort is stable.
  */
-export function rankTalks(
-  talks: readonly Talk[],
-  group: readonly Approach[],
-  everyone: readonly Approach[],
-): RankedTalk[] {
+export function rankTalks(talks: readonly Talk[], approaches: readonly Approach[]): RankedTalk[] {
   return talks
-    .map((talk, formIndex) => ({
-      talk,
-      score: meanScore(talk, group),
-      overall: meanScore(talk, everyone),
-      formIndex,
-    }))
-    .sort((left, right) => right.score - left.score || right.overall - left.overall || left.formIndex - right.formIndex)
-    .map(({ talk, score }) => ({ talk, score }))
+    .map((talk) => ({ talk, score: meanScore(talk, approaches) }))
+    .sort((left, right) => right.score - left.score)
 }

@@ -32,7 +32,7 @@ test('"Most Want Depth Beyond the Basics": the two deepest approaches have more 
 })
 
 test('"Taxes and Open Discussion Top the List"', () => {
-  const ranked = rankTalks(survey.talks, survey.approaches, survey.approaches)
+  const ranked = rankTalks(survey.talks, survey.approaches)
   assert.deepEqual(
     ranked.slice(0, 2).map((entry) => entry.talk.shortName),
     ['Taxes', 'Open Discussion'],

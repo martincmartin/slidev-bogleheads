@@ -3,7 +3,7 @@
 // click shows one more label and its percentage, in the order of the items.
 // See docs/charts.md.
 import { computed } from 'vue'
-import { CONTENT_WIDTH, formatShare, layoutPie, type PieItem } from '../lib/charts.ts'
+import { CONTENT_WIDTH, layoutPie, type PieItem } from '../lib/charts.ts'
 import ChartLabel from './ChartLabel.vue'
 
 const props = defineProps<{ items: readonly PieItem[] }>()
@@ -28,12 +28,11 @@ const slices = computed(() =>
     GEOMETRY,
   ),
 )
-const total = computed(() => props.items.reduce((sum, item) => sum + item.value, 0))
 const callouts = computed(() =>
   props.items.map((item, index) => {
     const slice = slices.value[index]
     if (slice === undefined) throw new Error('layoutPie must return one slice for each item')
-    return { item, slice, share: formatShare(item.value, total.value) }
+    return { item, slice }
   }),
 )
 </script>
@@ -71,7 +70,7 @@ const callouts = computed(() =>
           color: callout.slice.value.inside ? callout.item.textColor : 'var(--chart-ink)',
         }"
       >
-        {{ callout.share }}
+        {{ callout.slice.value.text }}
       </div>
     </div>
   </div>

@@ -47,9 +47,8 @@ in another language can write its own JSON of numbers.
 
 A talk's score is the mean, over a group of respondents, of each
 respondent's level score (`INTEREST_LEVELS` in `lib/survey-form.ts`). No
-answer scores the same as "Unlikely to attend". A tie in a ranking goes to
-the higher score over all respondents, then to the form's order
-(`rankTalks` in `lib/survey.ts`).
+answer scores the same as "Unlikely to attend". A tie in a ranking keeps
+the form's order (`rankTalks` in `lib/survey.ts`).
 
 The approach groups are small (the smallest has 5 respondents in the 2026
 data), so their scores have large steps and many ties. Before you say on a

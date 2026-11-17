@@ -1,15 +1,6 @@
 // The chart inputs for each slide, made from the survey.
 
-import {
-  formatShare,
-  type BarItem,
-  type DotRow,
-  type DotSeries,
-  type PieItem,
-  type StripHighlight,
-  type StripRow,
-  type Tick,
-} from './charts.ts'
+import { formatShare, type BarItem, type DotRow, type DotSeries, type PieItem, type Tick } from './charts.ts'
 import { splitLabel } from './labels.ts'
 import type { OtherTopics } from './free-text.ts'
 import { FORMAT_OPTIONS, INTEREST_LEVELS, type FormatOption } from './survey-form.ts'
@@ -107,7 +98,7 @@ export interface TalkExtremes {
 }
 
 export function talkExtremes(survey: Survey, count: number): TalkExtremes {
-  const ranked = rankTalks(survey.talks, survey.approaches, survey.approaches)
+  const ranked = rankTalks(survey.talks, survey.approaches)
   if (!Number.isInteger(count) || count < 1 || 2 * count > ranked.length) {
     throw new Error(`talkExtremes needs a count from 1 to ${String(Math.floor(ranked.length / 2))}: ${String(count)}`)
   }
@@ -129,7 +120,7 @@ export function featuredTalks(survey: Survey, top: number, contrasts: number): T
   const first = approaches[0]
   const last = approaches[approaches.length - 1]
   if (first === undefined || last === undefined) throw new Error('featuredTalks needs approaches')
-  const topTalks = rankTalks(survey.talks, approaches, approaches)
+  const topTalks = rankTalks(survey.talks, approaches)
     .slice(0, top)
     .map((ranked) => ranked.talk)
   const gap = (talk: Talk): number => Math.abs(meanScore(talk, [first]) - meanScore(talk, [last]))
@@ -156,48 +147,13 @@ export interface InterestByLevel {
 
 /** Each approach's mean score for each featured talk (featuredTalks), one row for each talk. */
 export function interestByLevel(survey: Survey, top: number, contrasts: number): InterestByLevel {
-  const series = new Map(
-    survey.approaches.map((approach) => [
-      approach,
-      { label: splitLabel(approach.answer).heading, count: approach.count, color: approach.color },
-    ]),
-  )
+  const groups = survey.approaches.map((approach) => ({
+    approach,
+    series: { label: splitLabel(approach.answer).heading, count: approach.count, color: approach.color },
+  }))
   const rows = featuredTalks(survey, top, contrasts).map((talk) => ({
     label: talk.shortName,
-    points: survey.approaches.flatMap((approach) => {
-      const dotSeries = series.get(approach)
-      return dotSeries === undefined ? [] : [{ series: dotSeries, value: meanScore(talk, [approach]) }]
-    }),
+    points: groups.map(({ approach, series }) => ({ series, value: meanScore(talk, [approach]) })),
   }))
-  return { series: [...series.values()], rows }
-}
-
-/** The input of a StripPlot of interest in every talk, one row for each approach. */
-export interface LevelStrips {
-  readonly highlights: StripHighlight[]
-  readonly rows: StripRow[]
-}
-
-/**
- * For each approach, the mean score of every talk. The featured talks
- * (featuredTalks) are highlights, coloured --chart-highlight-1, -2, … in order.
- */
-export function levelStrips(survey: Survey, top: number, contrasts: number): LevelStrips {
-  const highlights = new Map(
-    featuredTalks(survey, top, contrasts).map((talk, index) => [
-      talk,
-      { label: talk.shortName, color: `var(--chart-highlight-${String(index + 1)})` },
-    ]),
-  )
-  const rows = survey.approaches.map((approach) => ({
-    label: splitLabel(approach.answer).heading,
-    count: approach.count,
-    color: approach.color,
-    points: survey.talks.map((talk) => {
-      const highlight = highlights.get(talk)
-      const value = meanScore(talk, [approach])
-      return highlight === undefined ? { value } : { value, highlight }
-    }),
-  }))
-  return { highlights: [...highlights.values()], rows }
+  return { series: groups.map((group) => group.series), rows }
 }

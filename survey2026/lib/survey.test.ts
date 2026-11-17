@@ -23,7 +23,7 @@ test('meanScore uses only the respondents of the given approaches', () => {
   assert.equal(meanScore(talk, survey.approaches), 6 / 20)
 })
 
-test('rankTalks breaks a tie by the score of everyone, then by the form order', () => {
+test('rankTalks ranks by the mean score of the given approaches, and a tie keeps the form order', () => {
   // In approach 0, talks 0, 1 and 2 tie. Over everyone, talk 2 is best (mean 3),
   // and talks 0 and 1 tie (mean 1.5).
   const survey = loadSurvey(
@@ -35,15 +35,16 @@ test('rankTalks breaks a tie by the score of everyone, then by the form order', 
   )
   const [first] = survey.approaches
   assert.ok(first)
-  const ranked = rankTalks(survey.talks, [first], survey.approaches).slice(0, 3)
+  const ranked = rankTalks(survey.talks, [first]).slice(0, 3)
   assert.deepEqual(
     ranked.map((entry) => entry.talk),
-    [survey.talks[2], survey.talks[0], survey.talks[1]],
+    [survey.talks[0], survey.talks[1], survey.talks[2]],
   )
   assert.deepEqual(
     ranked.map((entry) => entry.score),
     [3, 3, 3],
   )
+  assert.equal(rankTalks(survey.talks, survey.approaches)[0]?.talk, survey.talks[2])
 })
 
 test('loadSurvey rejects a summary that does not match the form', () => {

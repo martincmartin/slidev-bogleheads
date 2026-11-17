@@ -326,3 +326,11 @@ The user decided these on 2026-11-16:
   `@typescript/typescript6`, and `@typescript/native` (TypeScript 7) gives
   `tsc`. The fonts are bundled (`@fontsource/pt-serif`), so the deck makes
   no outside request; `pnpm browsers` passes in all three engines.
+- 2026-11-17: a simplicity review removed what no slide uses: `StripPlot`
+  and its swarm layout (with the backup slide), `BarItem.color` and
+  BarChart's `digits`, the "all at once" reveal order of `DotPlot` (its
+  `revealOrder` is now required), `@slidev/theme-default`, and the cloud
+  slide's `layout: center` (`PhraseCloud` centres itself; the page is
+  pixel-identical). `scaleFraction` holds the value-to-position rule of
+  BarChart, DotPlot and ChartRuler, and `layoutPie` returns each value's
+  text. Every exported click was pixel-identical before and after.

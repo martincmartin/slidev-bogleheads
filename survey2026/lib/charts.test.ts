@@ -1,6 +1,6 @@
 import assert from 'node:assert/strict'
 import { test } from 'node:test'
-import { clicksFromOrder, formatShare, layoutPie, stackLabels, swarmLevels } from './charts.ts'
+import { clicksFromOrder, formatShare, layoutPie, scaleFraction, stackLabels } from './charts.ts'
 
 const GEOMETRY = {
   width: 800,
@@ -64,7 +64,7 @@ test('layoutPie rejects a sum of 0 and a negative value', () => {
 test('layoutPie puts a value inside its wedge if the value box fits, else outside', () => {
   // Centre (400, 200), radius 100. A half pie: the value is at 60% of the radius, at 3 o'clock.
   const [half] = layoutPie([1, 1], GEOMETRY)
-  assert.deepEqual(half?.value, { center: { x: 460, y: 200 }, inside: true })
+  assert.deepEqual(half?.value, { text: '50%', center: { x: 460, y: 200 }, inside: true })
   // A wedge of 3.6° ("4%", a box of 20 × 20): too thin for the box, so the value is outside the rim.
   const [thin] = layoutPie([1, 24], GEOMETRY)
   assert.ok(thin)
@@ -85,7 +85,7 @@ test('layoutPie puts a value inside its wedge if the value box fits, else outsid
   const [narrow] = layoutPie([1, 9], GEOMETRY)
   assert.equal(narrow?.value.inside, true)
   // A single value: in the centre.
-  assert.deepEqual(layoutPie([4], GEOMETRY)[0]?.value, { center: { x: 400, y: 200 }, inside: true })
+  assert.deepEqual(layoutPie([4], GEOMETRY)[0]?.value, { text: '100%', center: { x: 400, y: 200 }, inside: true })
 })
 
 test('formatShare rounds to a whole percentage', () => {
@@ -93,21 +93,15 @@ test('formatShare rounds to a whole percentage', () => {
   assert.equal(formatShare(11, 51), '22%')
 })
 
-test('swarmLevels keeps dots apart, nearest the line first', () => {
-  // Far apart: all on the line.
-  assert.deepEqual(swarmLevels([0, 20, 40], 10), [0, 0, 0])
-  // Three at one x: on the line, then above, then below.
-  assert.deepEqual(swarmLevels([5, 5, 5], 10), [0, 1, -1])
-  // A dot 6 from another: the line clashes (6 < 10), level 1 does not (hypot(6, 10) > 10).
-  assert.deepEqual(swarmLevels([0, 6], 10), [0, 1])
-  // The result is in the order of the input.
-  assert.deepEqual(swarmLevels([6, 0], 10), [1, 0])
+test('scaleFraction gives the place of a value on a scale from 0 to max, and 0 for a max of 0', () => {
+  assert.equal(scaleFraction(1.5, 3), 0.5)
+  assert.equal(scaleFraction(2, 0), 0)
 })
 
 test('clicksFromOrder gives each series the click of its place in the order', () => {
   // Series 3 first, then 2, 4 and 1.
   assert.deepEqual(clicksFromOrder([3, 2, 4, 1], 4), [4, 2, 1, 3])
-  assert.deepEqual(clicksFromOrder([], 3), [false, false, false])
+  assert.throws(() => clicksFromOrder([], 3), /each of 1 to 3 once/)
   assert.throws(() => clicksFromOrder([1, 1, 2], 3), /each of 1 to 3 once/)
   assert.throws(() => clicksFromOrder([1, 2], 3), /each of 1 to 3 once/)
 })

@@ -6,7 +6,6 @@ import {
   formatItems,
   interestByLevel,
   interestTicks,
-  levelStrips,
   noAnswerEquivalent,
   otherTopicItems,
   positiveCount,
@@ -65,17 +64,6 @@ test('featuredTalks gives the top talks, then the talks with the largest gap bet
     row.points.forEach((point, index) => {
       assert.equal(point.series, result.series[index])
     })
-  }
-  // levelStrips highlights the same talks, in the same order, and has a dot for every talk in each row.
-  const strips = levelStrips(loadSurvey(summary), 2, 1)
-  assert.deepEqual(
-    strips.highlights.map((highlight) => highlight.label),
-    result.rows.map((row) => row.label),
-  )
-  assert.equal(strips.rows.length, APPROACH_ANSWERS.length)
-  for (const row of strips.rows) {
-    assert.equal(row.points.length, TALKS.length)
-    assert.equal(row.points.filter((point) => point.highlight !== undefined).length, 3)
   }
 })
 

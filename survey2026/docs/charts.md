@@ -19,7 +19,8 @@ change a chart, a chart component or a chart token. Tasks:
 - Colours and text sizes are CSS variables (`--chart-*`) in
   `styles/index.css`, set for light mode on `:root` and for dark mode on
   `html.dark`. A component never writes a colour or a text size as a literal.
-  When the deck gets a theme, set the variables from it.
+  When the deck gets its own theme, set the variables from it. The seriph
+  theme in the headmatter is a placeholder (`docs/venue.md`).
 - An entity keeps its colour in every chart. Each approach has its colour on
   the `Approach` object (`lib/survey.ts`), and the colour of text on it
   (`textColor`): of white and a near-black, the one with the higher contrast.
@@ -71,18 +72,13 @@ change a chart, a chart component or a chart token. Tasks:
   order, so a line would show a trend that is not there. `revealOrder`
   (from the slide's frontmatter) shows each series, its dots and its legend
   entry, on a click of its own, in the given order (`clicksFromOrder`).
-- `StripPlot.vue`: one row for each group, with a dot for each item (for
-  example all 25 talks) on one scale. `swarmLevels` (`lib/charts.ts`) moves
-  dots up and down so that none hides another. Most dots are grey context;
-  the highlighted items have a colour (`--chart-highlight-N`) in every row,
-  and a legend names them. `featuredTalks` (`lib/slides.ts`) chooses the
-  talks of both level charts.
+  `featuredTalks` (`lib/slides.ts`) chooses its talks.
 - `PhraseCloud.vue`: short phrases in tilted bubbles that fill the slide,
   shorter phrases larger. On a step from a neighbouring slide they appear
   one after another; on a jump, and in print, the full cloud shows at once
   (`onSlideEnter` gives the slide the viewer came from). It is not a chart:
   it has no scale, and the phrases are quotes chosen by hand.
-- `ChartRuler.vue`: the ruler of `BarChart`, `DotPlot` and `StripPlot`: a
+- `ChartRuler.vue`: the ruler of `BarChart` and `DotPlot`: a
   line with a label centred on each tick.
 
 ## Check a chart

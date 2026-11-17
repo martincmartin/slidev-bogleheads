@@ -51,14 +51,14 @@ export const STRUGGLES: Struggles = { answered: 14, questions: 11, volunteers: 9
 /** The formats that respondents wrote in for FORMAT_QUESTION, summarised. */
 export interface FormatWriteIns {
   /** The number of write-ins summarised. It must equal Survey.formatWriteIns. */
-  readonly count: number
+  readonly answered: number
   /** One short phrase for each idea, in our own words, as a line on a slide. */
   readonly ideas: readonly string[]
 }
 
 // Summarised from the CSV with SHA-256 52a3dad4…, in task tasks/2026-11-17-meeting-format/.
 export const FORMAT_WRITE_INS: FormatWriteIns = {
-  count: 3,
+  answered: 3,
   ideas: [
     '45-minute talk, then 30 minutes of Q&A',
     '1-hour video or talk, then 30 minutes of discussion',

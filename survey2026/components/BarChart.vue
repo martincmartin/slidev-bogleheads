@@ -3,7 +3,7 @@
 // bar and its value. An optional ruler under the bars marks the scale; the
 // slot "ruler-label" fills the cell to its left. See docs/charts.md.
 import { computed } from 'vue'
-import { formatShare, type BarItem, type Tick } from '../lib/charts.ts'
+import { formatShare, scaleFraction, type BarItem, type Tick } from '../lib/charts.ts'
 import ChartLabel from './ChartLabel.vue'
 import ChartRuler from './ChartRuler.vue'
 
@@ -13,17 +13,16 @@ const props = withDefaults(
     /** The value at the full width of a bar. The default is the largest value. */
     max?: number
     /**
-     * The text after each bar: the value with `digits` decimals ('number'),
-     * its percentage of `total` ('share'), or no text ('none').
+     * The text after each bar: the value as a whole number ('number'), its
+     * percentage of `total` ('share'), or no text ('none').
      */
     valueFormat?: 'number' | 'share' | 'none'
     /** The 100% of a share. The default is the sum of the values; give it when one person can be in several bars. */
     total?: number
-    digits?: number
     /** The marks of the ruler. No ruler if there are none. */
     ticks?: readonly Tick[]
   }>(),
-  { valueFormat: 'number', digits: 0, ticks: () => [] },
+  { valueFormat: 'number', ticks: () => [] },
 )
 
 // The width of the value text after the longest bar, in CSS px.
@@ -33,9 +32,8 @@ const scaleMax = computed(() => props.max ?? Math.max(...props.items.map((item) 
 const total = computed(() => props.total ?? props.items.reduce((sum, item) => sum + item.value, 0))
 // The width of a bar at scaleMax. The ruler has the same width.
 const scaleWidth = computed(() => (props.valueFormat === 'none' ? '100%' : `calc(100% - ${String(VALUE_WIDTH)}px)`))
-const fraction = (value: number): number => (scaleMax.value > 0 ? value / scaleMax.value : 0)
 const valueText = (value: number): string =>
-  props.valueFormat === 'share' ? formatShare(value, total.value) : value.toFixed(props.digits)
+  props.valueFormat === 'share' ? formatShare(value, total.value) : value.toFixed(0)
 </script>
 
 <template>
@@ -43,13 +41,7 @@ const valueText = (value: number): string =>
     <template v-for="(item, index) in items" :key="index">
       <ChartLabel :text="item.label" />
       <div class="bar-track">
-        <div
-          class="bar"
-          :style="{
-            width: `calc(${scaleWidth} * ${fraction(item.value)})`,
-            background: item.color ?? 'var(--chart-bar)',
-          }"
-        />
+        <div class="bar" :style="{ width: `calc(${scaleWidth} * ${scaleFraction(item.value, scaleMax)})` }" />
         <span v-if="valueFormat !== 'none'" class="bar-value">{{ valueText(item.value) }}</span>
       </div>
     </template>
@@ -75,6 +67,7 @@ const valueText = (value: number): string =>
 }
 .bar {
   flex: none;
+  background: var(--chart-bar);
   height: var(--chart-bar-height, 1.6rem);
   border-radius: 0 4px 4px 0;
 }

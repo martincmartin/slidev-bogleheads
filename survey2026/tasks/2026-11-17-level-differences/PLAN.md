@@ -230,3 +230,10 @@ narration above and adds Medicare as an answer to a question only.
   That was 47 of 53, a count from the 52-respondent CSV; with 53 it is 48
   (91%). The notes now say "nine in ten". `lib/claims.test.ts` now fails
   when `data/summary.json` changes, so that the notes are checked again.
+- 2026-11-17: the user removed the hidden backup slide "How Each Level
+  Rates All 25 Talks", with `StripPlot.vue`, `levelStrips`, `swarmLevels`
+  and the `--chart-highlight-N` colours that only it used. The evidence of
+  this task is unchanged. `rankTalks` now ranks by the score of one list of
+  approaches, and a tie keeps the form's order: every caller passed the same
+  list as the group and as "everyone", so the second tie-break could never
+  act.

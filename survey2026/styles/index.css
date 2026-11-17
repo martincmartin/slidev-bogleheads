@@ -7,7 +7,8 @@
 /*
  * The chart tokens. Every chart takes its colours and text sizes from these
  * variables, so a theme can set them. The values here are placeholders until
- * the deck has a theme. See docs/charts.md.
+ * the deck has its own theme: seriph, in the headmatter, is a placeholder too
+ * (docs/venue.md). See docs/charts.md.
  *
  * The approach colours are an ordinal ramp of one hue (least to most
  * advanced), checked with the dataviz skill's validate_palette.js --ordinal
@@ -16,12 +17,7 @@
  * --chart-approach-N-text is the colour of text on approach N: of white and
  * a near-black (the ink in light mode, the surface in dark mode), the one
  * with the higher contrast (each is 4.2:1 or more).
- *
- * --chart-highlight-N are categorical colours for highlighted items (orange,
- * violet, aqua: slots 2, 7 and 3 of the dataviz skill's palette), not blue,
- * so that they do not look like an approach. Checked with
- * validate_palette.js in both modes. Aqua is 2.8:1 on white, so a chart
- * that uses it names each highlight in a legend.
+
  */
 :root {
   --chart-ink: #181818;
@@ -38,9 +34,6 @@
   --chart-approach-2-text: #181818;
   --chart-approach-3-text: #ffffff;
   --chart-approach-4-text: #ffffff;
-  --chart-highlight-1: #eb6834;
-  --chart-highlight-2: #6250d6;
-  --chart-highlight-3: #1baf7a;
   --chart-heading-size: 20px;
   --chart-description-size: 16px;
   --chart-small-size: 14px;
@@ -61,7 +54,4 @@ html.dark {
   --chart-approach-2-text: #ffffff;
   --chart-approach-3-text: #121212;
   --chart-approach-4-text: #121212;
-  --chart-highlight-1: #d95926;
-  --chart-highlight-2: #9085e9;
-  --chart-highlight-3: #199e70;
 }

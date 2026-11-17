@@ -198,7 +198,7 @@ Share of the {{ formatAnswered(survey) }} people who answered. Each could choose
 
 <p v-click class="format-note">{{ formatDiscussionShare(survey) }} chose a format where members talk with each other.</p>
 <div v-click class="format-note">
-  <div>Write-ins ({{ peopleText(FORMAT_WRITE_INS.count) }}):</div>
+  <div>Write-ins ({{ peopleText(FORMAT_WRITE_INS.answered) }}):</div>
   <ul class="format-ideas">
     <li v-for="idea in FORMAT_WRITE_INS.ideas" :key="idea">{{ idea }}</li>
   </ul>
@@ -274,8 +274,6 @@ import { TALK_FORMAT } from './lib/survey-form.ts'
 [click] And fourth, what lasts after the meeting. Several of you wrote, without being asked, that you rely on the slides and notes when you cannot come. So presenters: please share your slides.
 -->
 
----
-layout: center
 ---
 
 <script setup lang="ts">
@@ -376,26 +374,3 @@ Thank you to everyone who said yes or maybe. And 13 of you would help plan the p
 
 [click] Several of you wrote that you have learned a lot and want to give back, but do not know enough to give a talk. You probably are not alone. A talk does not have to be 90 polished minutes. It can be 45. You can lead a discussion: that takes a good question, not expertise. Or share what you have learned and what you still wonder about: what would you tell your younger self, before your first meeting? And if you are busy now, we will check in again next year.
 -->
-
----
-# Backup, for questions: the talks that the level charts leave out. Hidden:
-# to show it, remove "hide" while `pnpm dev` runs.
-hide: true
-top: 2
-contrasts: 1
----
-
-# How Each Level Rates All 25 Talks
-
-<script setup lang="ts">
-import { survey } from './lib/survey-data.ts'
-import { MAX_INTEREST_SCORE, interestTicks, levelStrips } from './lib/slides.ts'
-</script>
-
-Each dot is one talk: the average interest of the group in it.
-
-<StripPlot
-  v-bind="levelStrips(survey, $frontmatter.top, $frontmatter.contrasts)"
-  :max="MAX_INTEREST_SCORE"
-  :ticks="interestTicks()"
-/>

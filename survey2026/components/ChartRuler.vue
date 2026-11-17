@@ -2,10 +2,10 @@
 // A horizontal ruler: a line across the parent's width, with a tick and a
 // label centred on it at each value. 0 is at the left, `max` at the right.
 // See docs/charts.md.
-import type { Tick } from '../lib/charts.ts'
+import { scaleFraction, type Tick } from '../lib/charts.ts'
 
 const props = defineProps<{ ticks: readonly Tick[]; max: number }>()
-const left = (value: number): string => `${String(props.max > 0 ? (value / props.max) * 100 : 0)}%`
+const left = (value: number): string => `${String(scaleFraction(value, props.max) * 100)}%`
 </script>
 
 <template>

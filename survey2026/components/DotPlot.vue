@@ -1,10 +1,10 @@
 <script setup lang="ts">
 // Rows of dots on one scale: for each row, one dot for each series, all on
 // one line. A legend above names the series; a ruler below marks the scale.
-// With a reveal order, each series (its dots and its legend entry) appears
-// on a click of its own. See docs/charts.md.
+// Each series (its dots and its legend entry) appears on a click of its own,
+// in the reveal order. See docs/charts.md.
 import { computed } from 'vue'
-import { clicksFromOrder, type DotRow, type DotSeries, type Tick } from '../lib/charts.ts'
+import { clicksFromOrder, scaleFraction, type DotRow, type DotSeries, type Tick } from '../lib/charts.ts'
 import { peopleText } from '../lib/labels.ts'
 import ChartLabel from './ChartLabel.vue'
 import ChartRuler from './ChartRuler.vue'
@@ -15,20 +15,24 @@ const props = defineProps<{
   /** The value at the right end of the scale. 0 is at the left end. */
   max: number
   ticks: readonly Tick[]
-  /** The 1-based positions of the series in the order they appear, one click each. Empty: all at once. */
-  revealOrder?: readonly number[]
+  /** The 1-based positions of the series in the order they appear, one click each. */
+  revealOrder: readonly number[]
 }>()
 
 const clicks = computed(() => {
-  const bySeries = clicksFromOrder(props.revealOrder ?? [], props.series.length)
-  return new Map(props.series.map((item, index) => [item, bySeries[index] ?? false]))
+  const bySeries = clicksFromOrder(props.revealOrder, props.series.length)
+  return new Map(props.series.map((item, index) => [item, bySeries[index]]))
 })
-const clickOf = (item: DotSeries): number | false => clicks.value.get(item) ?? false
+const clickOf = (item: DotSeries): number => {
+  const click = clicks.value.get(item)
+  if (click === undefined) throw new Error('DotPlot: each point must name one of `series`')
+  return click
+}
 
 // In CSS px: the height of a row of dots.
 const ROW_HEIGHT = 16
 
-const left = (value: number): string => `${String(props.max > 0 ? (value / props.max) * 100 : 0)}%`
+const left = (value: number): string => `${String(scaleFraction(value, props.max) * 100)}%`
 </script>
 
 <template>

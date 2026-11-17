@@ -11,7 +11,7 @@ test('the other-topics grouping covers the answers in data/summary.json', () => 
 })
 
 test('the format write-in summary covers the write-ins in data/summary.json', () => {
-  assert.equal(FORMAT_WRITE_INS.count, survey.formatWriteIns)
+  assert.equal(FORMAT_WRITE_INS.answered, survey.formatWriteIns)
 })
 
 test('the judgement of the struggle answers covers the answers and the volunteers in data/summary.json', () => {

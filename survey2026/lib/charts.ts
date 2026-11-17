@@ -18,14 +18,17 @@ export interface PieItem {
 export interface BarItem {
   readonly label: string
   readonly value: number
-  /** A CSS colour. If it is not given, the bar is var(--chart-bar). */
-  readonly color?: string
 }
 
-/** A mark on the value scale of a BarChart, with its label. */
+/** A mark on the scale of a chart's ruler (ChartRuler), with its label. */
 export interface Tick {
   readonly value: number
   readonly label: string
+}
+
+/** Where `value` is on a scale from 0 to `max`, from 0 to 1. A `max` of 0 gives 0. */
+export function scaleFraction(value: number, max: number): number {
+  return max > 0 ? value / max : 0
 }
 
 /** A value as a whole percentage of `total`, for example "23%". */
@@ -46,29 +49,6 @@ export interface DotSeries {
 export interface DotPoint {
   readonly series: DotSeries
   readonly value: number
-}
-
-/** A highlighted item of a StripPlot, for example one talk, with its colour in every row. */
-export interface StripHighlight {
-  readonly label: string
-  /** A CSS colour. */
-  readonly color: string
-}
-
-/** One dot of a StripPlot. A dot with no highlight is context, in grey. */
-export interface StripPoint {
-  readonly value: number
-  readonly highlight?: StripHighlight
-}
-
-/** One row of a StripPlot: a group, and one dot for each item. */
-export interface StripRow {
-  readonly label: string
-  /** The number of respondents in the group. */
-  readonly count: number
-  /** The group's CSS colour. */
-  readonly color: string
-  readonly points: readonly StripPoint[]
 }
 
 /** One row of a DotPlot: a label, and one dot for each series. */
@@ -105,8 +85,8 @@ export interface PieSlice {
   /** The leader line, from the wedge (or from the value, if it is outside) to the heading of the label. */
   readonly leaderStart: Point
   readonly leaderEnd: Point
-  /** The centre of the value text: inside the wedge if the value box fits there, else just outside the rim. */
-  readonly value: { readonly center: Point; readonly inside: boolean }
+  /** The value text (formatShare), and its centre: inside the wedge if its box fits there, else just outside the rim. */
+  readonly value: { readonly text: string; readonly center: Point; readonly inside: boolean }
 }
 
 const LEADER_OFFSET = 6
@@ -153,8 +133,9 @@ export function layoutPie(values: readonly number[], geometry: PieGeometry): Pie
   }
 
   return wedges.map((wedge, index) => {
+    const text = formatShare(values[index] ?? 0, total)
     const valueBox = {
-      width: formatShare(values[index] ?? 0, total).length * geometry.valueText.charWidth,
+      width: text.length * geometry.valueText.charWidth,
       height: geometry.valueText.height,
     }
     // The half diagonal of the value box: the box fits in a circle of this radius.
@@ -174,7 +155,7 @@ export function layoutPie(values: readonly number[], geometry: PieGeometry): Pie
       leaderStart:
         inner === undefined ? boxExit(outer, leaderEnd, valueBox) : at(wedge.middle, geometry.radius + LEADER_OFFSET),
       leaderEnd,
-      value: inner === undefined ? { center: outer, inside: false } : { center: inner, inside: true },
+      value: inner === undefined ? { text, center: outer, inside: false } : { text, center: inner, inside: true },
     }
   })
 }
@@ -279,46 +260,12 @@ function p(point: Point): string {
 }
 
 /**
- * Lays out dots on a line as a swarm: each dot keeps its x, and moves up or
- * down by whole steps of `diameter` until it is at least `diameter` from each
- * dot placed before it. Dots are placed from left to right, and each takes
- * the free level nearest the line (0, then 1, -1, 2, -2, …). Returns the
- * level of each dot, in the order of `xs`: its offset is level × diameter.
- */
-export function swarmLevels(xs: readonly number[], diameter: number): number[] {
-  const order = xs.map((x, index) => ({ x, index })).sort((a, b) => a.x - b.x || a.index - b.index)
-  const placed: { readonly x: number; readonly level: number }[] = []
-  const levels = new Array<number>(xs.length).fill(0)
-  for (const { x, index } of order) {
-    const near = placed.filter((dot) => x - dot.x < diameter)
-    let level = 0
-    for (let step = 0; near.some((dot) => clash(dot, x, level, diameter)); step++) {
-      level = step % 2 === 0 ? step / 2 + 1 : -(step + 1) / 2
-    }
-    placed.push({ x, level })
-    levels[index] = level
-  }
-  return levels
-}
-
-function clash(
-  dot: { readonly x: number; readonly level: number },
-  x: number,
-  level: number,
-  diameter: number,
-): boolean {
-  return Math.hypot(x - dot.x, (level - dot.level) * diameter) < diameter - 1e-9
-}
-
-/**
  * The click at which each of `count` series appears, from the order in which
  * they appear: their 1-based positions, for example [3, 2, 4, 1] shows the
- * third series at click 1. An empty order gives false for each series, which
- * v-click reads as "no click": all show at once. Throws if the order is not
- * each of 1 to `count` once.
+ * third series at click 1. Throws if the order is not each of 1 to `count`
+ * once.
  */
-export function clicksFromOrder(order: readonly number[], count: number): (number | false)[] {
-  if (order.length === 0) return new Array<false>(count).fill(false)
+export function clicksFromOrder(order: readonly number[], count: number): number[] {
   const sorted = [...order].sort((a, b) => a - b)
   if (sorted.length !== count || sorted.some((position, index) => position !== index + 1)) {
     throw new Error(`The reveal order must hold each of 1 to ${String(count)} once: ${JSON.stringify(order)}`)
