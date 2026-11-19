@@ -1,0 +1,21 @@
+{
+  "name": "bogleheads-theme-comparison",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "slides": "node scripts/make-slides.ts",
+    "dev": "node scripts/make-slides.ts && slidev --open",
+    "build": "node scripts/make-slides.ts && slidev build",
+    "colours": "node scripts/colours.ts"
+  },
+  "dependencies": {
+    "@fontsource/inter": "5.3.0",
+    "@fontsource/source-serif-4": "5.3.1",
+    "@slidev/cli": "53.1.0",
+    "@slidev/theme-default": "0.25.0",
+    "vue": "^3.5.33"
+  },
+  "devDependencies": {
+    "playwright": "1.65.1"
+  }
+}

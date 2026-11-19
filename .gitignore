@@ -1,0 +1,11 @@
+node_modules
+dist
+.DS_Store
+*.local
+
+# Survey responses hold names, email addresses and free text. Never commit
+# them. Each talk with survey data also ignores its CSVs in its own
+# .gitignore (survey2026/docs/survey-data.md); this rule covers a talk that
+# does not have one yet.
+*.csv
+*.csv~
