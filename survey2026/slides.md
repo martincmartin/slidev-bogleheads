@@ -35,13 +35,13 @@ Preferred level of a talk. Share of all {{ respondentCount(survey) }} who answer
 <PieChart :items="approachItems(survey)" />
 
 <!--
-53 of you answered the survey. Thank you. You are probably the more engaged members, so keep that in mind for all of the results. The first question: how deep should a talk go?
+56 of you answered the survey. Thank you. You are probably the more engaged members, so keep that in mind for all of the results. The first question: how deep should a talk go?
 
 [click] 5 of you want mostly the foundations.
 
 [click] 11 want the foundations, then intermediate material.
 
-[click] Half of you, 26, want a brief recap of the basics, then depth.
+[click] Half of you, 29, want a brief recap of the basics, then depth.
 
 [click] And 11 want advanced material. So seven in ten of us want depth beyond the basics.
 -->
@@ -98,9 +98,9 @@ Average interest of all {{ respondentCount(survey) }}. No answer counts as {{ NO
 </style>
 
 <!--
-Each bar is the average interest in a talk, from "unlikely" to "definitely". Tax planning is first. And second is not a talk at all: the open discussion, where members bring their own questions. So two separate questions in the survey point the same way: you want time to talk with each other. The format slide comes back to that. Roth conversions, withdrawal rates and AI are a tie for third: the gaps between them are smaller than the noise in 53 answers.
+Each bar is the average interest in a talk, from "unlikely" to "definitely". Tax planning is first. And second is not a talk at all: the open discussion, where members bring their own questions. So two separate questions in the survey point the same way: you want time to talk with each other. The format slide comes back to that. Withdrawal rates and Roth conversions are a tie for third, and AI and Medicare are close behind: with 56 answers, gaps this small are noise.
 
-[click] At the bottom: annuities, the Boglehead basics, insurance, gold and buying a house. Annuities split the room: 10 of you would definitely come, but 18 are unlikely to. The basics are low because most of the room is past them, not because they do not matter. The next slide shows who does want them.
+[click] At the bottom: annuities, the Boglehead basics, insurance, gold and buying a house. Annuities split the room: 11 of you would definitely come, but 19 are unlikely to. The basics are low because most of the room is past them, not because they do not matter. The next slide shows who does want them.
 -->
 
 ---
@@ -141,7 +141,7 @@ Average interest of each group in the most wanted talks, and in {{ contrastNames
 <!--
 These are the six most wanted talks overall, and Boglehead Basics. Each dot is the average interest of one group.
 
-[click] The largest group, mostly intermediate, 26 people: taxes at the top, then the open discussion.
+[click] The largest group, mostly intermediate, 29 people: taxes at the top, then the open discussion.
 
 [click] Foundations plus intermediate, 11 people, land close to them.
 
@@ -149,7 +149,7 @@ These are the six most wanted talks overall, and Boglehead Basics. Each dot is t
 
 [click] So the three larger groups, nine in ten of us, want much the same talks. Only five people asked for the most foundational level, too few to say much about their order. But they do differ from the advanced members, most of all on the Boglehead basics and withdrawal rates.
 
-If asked about Medicare: its dots rise with the level, but a pattern that strong comes about one time in six by chance.
+If asked about Medicare: its dots rise with the level, but a pattern that strong comes about one time in seven by chance.
 -->
 
 ---
@@ -176,7 +176,7 @@ Number of people who named each theme. {{ survey.otherTopicsAnswered }} of {{ re
 </style>
 
 <!--
-16 people wrote in other topics. One theme stands out: estate planning, from five people. It was not on the form because we covered it recently, in a two-part talk of five hours. Still, it came up again among the questions people are struggling with: 6 people in all.
+17 people wrote in other topics. One theme stands out: estate planning, from five people. It was not on the form because we covered it recently, in a two-part talk of five hours. Still, it came up again among the questions people are struggling with: 6 people in all.
 -->
 
 ---
@@ -220,7 +220,7 @@ Nine in ten of us want the talk with a Q&A. That stays the core of the meeting.
 
 [click] And the write-ins point the same way. Two of them ask for 30 minutes of Q&A or discussion, not 15: after a 45-minute talk, or after a 1-hour video or talk. The third asks for discussions built on scenarios. So one idea: a talk of 45 to 60 minutes, then 30 minutes of discussion.
 
-[click] 11 of you offered a question of your own to share with the group, and most of you also chose the group discussion. That is enough for an anonymous discussion session. Most of the questions match talks already on the list: asset allocation, Medicare, withdrawals and when to retire, and taxes. Several start from a change in life.
+[click] 13 of you offered a question of your own to share with the group, and most of you also chose the group discussion. That is enough for an anonymous discussion session. Most of the questions match talks already on the list: asset allocation, Medicare, withdrawals and when to retire, and taxes. Several start from a change in life.
 -->
 
 ---
@@ -261,7 +261,7 @@ import { TALK_FORMAT } from './lib/survey-form.ts'
 
 [click] Second, how to meet. Nine in ten want the talk to stay, and six in ten also want time to talk with each other. The write-ins suggest a shorter talk and 30 minutes of discussion.
 
-[click] Third, who. 17 of you offered a question of your own, or to present or lead a discussion. That is 17 possible talks or discussions, from us.
+[click] Third, who. 19 of you offered a question of your own, or to present or lead a discussion. That is 19 possible talks or discussions, from us.
 
 [click] And fourth, what lasts after the meeting. Several of you wrote, without being asked, that you rely on the slides and notes when you cannot come. So presenters: please share your slides.
 -->
@@ -360,7 +360,7 @@ import { positiveCount, positiveText, respondentCount } from './lib/slides.ts'
 </style>
 
 <!--
-Thank you to everyone who said yes or maybe. And 13 of you would help plan the programs, with 13 more happy to suggest ideas. The organizers will follow up.
+Thank you to everyone who said yes or maybe. And 15 of you would help plan the programs, with 13 more happy to suggest ideas. The organizers will follow up.
 
 [click] Several of you wrote that you have learned a lot and want to give back, but do not know enough to give a talk. You probably are not alone. A talk does not have to be 90 polished minutes. It can be 45. You can lead a discussion: that takes a good question, not expertise. Or share what you have learned and what you still wonder about: what would you tell your younger self, before your first meeting? And if you are busy now, we will check in again next year.
 -->

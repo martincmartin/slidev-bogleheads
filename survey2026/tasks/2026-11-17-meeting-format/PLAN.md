@@ -176,3 +176,10 @@ the struggle answers and the volunteers.
   why the basics are near the bottom. The Volunteers notes now say only
   "The organizers will follow up": the respondents had a chance to give
   contact details.
+- 2026-11-18: the CSV `b9008b1e…` (56 responses) adds two struggle answers,
+  both real questions (retirement tax optimisation; the transition to
+  retirement), from respondents who would not present: questions 13,
+  offering 19. No new format write-in. Shares: the talk 91%, a discussion
+  format 62%. Of the 16 struggle answers, 10 come from people who chose the
+  group discussion, so "most" of the 13 questions still holds. Planning:
+  15 would help plan (yes or maybe), 13 more would suggest ideas.

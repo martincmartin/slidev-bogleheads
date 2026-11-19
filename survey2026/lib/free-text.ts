@@ -18,9 +18,9 @@ export interface OtherTopics {
   readonly themes: readonly TopicTheme[]
 }
 
-// Grouped from the CSV with SHA-256 52a3dad4…, in task tasks/2026-11-17-other-topics/.
+// Grouped from the CSV with SHA-256 b9008b1e…, in task tasks/2026-11-17-other-topics/.
 export const OTHER_TOPICS: OtherTopics = {
-  answered: 16,
+  answered: 17,
   themes: [
     { name: 'Estate planning', description: 'Wills, trusts, passing on wealth', count: 5 },
     { name: 'Planning software', description: 'For example MaxiFi and Boldin', count: 2 },
@@ -30,6 +30,7 @@ export const OTHER_TOPICS: OtherTopics = {
     { name: 'Climate risk', description: 'Its effect on a portfolio, and how to hedge it', count: 1 },
     { name: 'Early retirement', description: 'FIRE, and topics for those still saving', count: 1 },
     { name: 'Order of withdrawals', description: 'Which accounts first, with ACA subsidies and IRMAA', count: 1 },
+    { name: 'Transition to retirement', description: 'The money, and staying busy, connected and well', count: 1 },
   ],
 }
 
@@ -45,8 +46,8 @@ export interface Struggles {
   readonly offering: number
 }
 
-// Judged from the CSV with SHA-256 52a3dad4…, in task tasks/2026-11-17-meeting-format/.
-export const STRUGGLES: Struggles = { answered: 14, questions: 11, volunteers: 9, offering: 17 }
+// Judged from the CSV with SHA-256 b9008b1e…, in task tasks/2026-11-17-meeting-format/.
+export const STRUGGLES: Struggles = { answered: 16, questions: 13, volunteers: 9, offering: 19 }
 
 /** The formats that respondents wrote in for FORMAT_QUESTION, summarised. */
 export interface FormatWriteIns {
@@ -56,7 +57,8 @@ export interface FormatWriteIns {
   readonly ideas: readonly string[]
 }
 
-// Summarised from the CSV with SHA-256 52a3dad4…, in task tasks/2026-11-17-meeting-format/.
+// Summarised from the CSV with SHA-256 52a3dad4…, in task tasks/2026-11-17-meeting-format/. The CSV
+// b9008b1e… adds no write-in.
 export const FORMAT_WRITE_INS: FormatWriteIns = {
   answered: 3,
   ideas: [
@@ -77,9 +79,9 @@ export interface Comments {
   readonly thanks: readonly string[]
 }
 
-// Read from the CSV with SHA-256 52a3dad4…, in task tasks/2026-11-17-comments/.
+// Read from the CSV with SHA-256 b9008b1e…, in task tasks/2026-11-17-comments/.
 export const COMMENTS: Comments = {
-  answered: 17,
+  answered: 18,
   thanks: [
     'Thank you',
     'Enjoyed the meetings',
@@ -90,5 +92,6 @@ export const COMMENTS: Comments = {
     'Thank you for the many years of education',
     'Comfortable, thanks to Boglehead principles',
     'Great group!',
+    'Fantastic job!',
   ],
 }

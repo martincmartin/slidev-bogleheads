@@ -83,3 +83,10 @@ the slide: it asks a different question.
   others, each with "1". They are now themes with a count of 1, and the
   line under the chart is gone. The slide uses smaller text and rows to
   fit eight rows.
+- 2026-11-18: a new CSV (SHA-256
+  `b9008b1e7bff53f29140f257d588e8fbd9ccdba4994c37a18c657c056980de3f`, 56
+  responses: the first 53 rows give the old summary byte for byte) adds one
+  answer. It is a new theme, "Transition to retirement" (the money, and
+  staying busy, connected and well), with a count of 1. The same answer is
+  also in the struggle column, so that respondent read the two questions as
+  one: evidence for clearer wording next year. The slide fits nine rows.

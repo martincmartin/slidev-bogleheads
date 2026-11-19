@@ -245,3 +245,11 @@ narration above and adds Medicare as an answer to a question only.
   CSV every number is the same. The level slide's notes said that Advanced
   "agree on the top three", but their third is Medicare: the notes now say
   "the top two", and `lib/claims.test.ts` checks it.
+- 2026-11-18: the CSV `b9008b1e…` adds three respondents, all to "Mostly
+  intermediate/deeper" (now 29 of 56). The conclusions hold: Foundational
+  against Advanced, which talks: p = 0.005 (solid after Bonferroni, 0.05/6);
+  no other pair differs; the three larger groups agree well above unrelated
+  tastes (p ≤ 0.001). The largest gaps are the same. The Medicare trend is
+  now p = 0.139 (`evidence/trend.ts`), "one time in seven". Withdrawal Rates
+  (1.82) and Roth Conversions (1.80) now tie for third, with AI (1.68) and
+  Medicare (1.66) close behind; the ranking slide's notes say so.

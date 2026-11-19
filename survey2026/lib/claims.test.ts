@@ -13,7 +13,7 @@ import { meanScore, rankTalks } from './survey.ts'
 
 // The SHA-256 of data/summary.json for which someone last checked each
 // number in the titles and the notes, and ran pnpm level-differences.
-const CHECKED_SUMMARY = 'fab77cfa2035003bc7b9a571909d53b5412172728aaebd9407ec428858d6efb8'
+const CHECKED_SUMMARY = 'acff360f39231da48a75d4a296f103edf1631765ff2e07b812757702f46e652a'
 
 test('the titles and the notes were checked against this data/summary.json', () => {
   const hash = createHash('sha256')

@@ -60,3 +60,6 @@ them); no other answer text is copied here.
   places now give a theme of several answers instead (for example "some of
   you wrote that the Boglehead approach has worked for you"). `docs/survey-data.md` now applies the
   free-text rules to the notes.
+- 2026-11-18: the CSV `b9008b1e…` adds one comment, a thank-you that praises
+  the organisers' work. The user agreed to quote "Fantastic job!" from it:
+  the cloud now has ten phrases.
