@@ -183,3 +183,11 @@ the struggle answers and the volunteers.
   format 62%. Of the 16 struggle answers, 10 come from people who chose the
   group discussion, so "most" of the 13 questions still holds. Planning:
   15 would help plan (yes or maybe), 13 more would suggest ideas.
+- 2026-11-19: the CSV `23b85cb7…` (57 responses) adds one respondent who
+  answers yes to presenting, offers a real question (the move from work to
+  retirement), would maybe help plan, and ticks the panel and the
+  roundtable but not the talk. No new format write-in. Questions 14,
+  volunteers 10, both 4, offering 20. Shares: the talk 89% (50 of 56), a
+  discussion format 63% (35). At least 8 of the 14 questions come from
+  people who chose the group discussion, so "most" holds. Planning: 16
+  would help plan, 13 more would suggest ideas.

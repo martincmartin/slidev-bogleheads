@@ -90,3 +90,7 @@ the slide: it asks a different question.
   staying busy, connected and well), with a count of 1. The same answer is
   also in the struggle column, so that respondent read the two questions as
   one: evidence for clearer wording next year. The slide fits nine rows.
+- 2026-11-19: the CSV `23b85cb7…` (57 responses; the first 56 rows give
+  the same counts) adds one answer. It is a new theme, "Business
+  ownership" (owning and selling a small business), with a count of 1. The
+  slide has ten rows: their gap is now 0.2rem, so that the tenth fits.

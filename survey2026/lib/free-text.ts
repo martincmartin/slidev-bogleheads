@@ -18,9 +18,9 @@ export interface OtherTopics {
   readonly themes: readonly TopicTheme[]
 }
 
-// Grouped from the CSV with SHA-256 b9008b1e…, in task tasks/2026-11-17-other-topics/.
+// Grouped from the CSV with SHA-256 23b85cb7…, in task tasks/2026-11-17-other-topics/.
 export const OTHER_TOPICS: OtherTopics = {
-  answered: 17,
+  answered: 18,
   themes: [
     { name: 'Estate planning', description: 'Wills, trusts, passing on wealth', count: 5 },
     { name: 'Planning software', description: 'For example MaxiFi and Boldin', count: 2 },
@@ -31,6 +31,7 @@ export const OTHER_TOPICS: OtherTopics = {
     { name: 'Early retirement', description: 'FIRE, and topics for those still saving', count: 1 },
     { name: 'Order of withdrawals', description: 'Which accounts first, with ACA subsidies and IRMAA', count: 1 },
     { name: 'Transition to retirement', description: 'The money, and staying busy, connected and well', count: 1 },
+    { name: 'Business ownership', description: 'Owning and selling a small business', count: 1 },
   ],
 }
 
@@ -46,8 +47,8 @@ export interface Struggles {
   readonly offering: number
 }
 
-// Judged from the CSV with SHA-256 b9008b1e…, in task tasks/2026-11-17-meeting-format/.
-export const STRUGGLES: Struggles = { answered: 16, questions: 13, volunteers: 9, offering: 19 }
+// Judged from the CSV with SHA-256 23b85cb7…, in task tasks/2026-11-17-meeting-format/.
+export const STRUGGLES: Struggles = { answered: 17, questions: 14, volunteers: 10, offering: 20 }
 
 /** The formats that respondents wrote in for FORMAT_QUESTION, summarised. */
 export interface FormatWriteIns {
@@ -58,7 +59,7 @@ export interface FormatWriteIns {
 }
 
 // Summarised from the CSV with SHA-256 52a3dad4…, in task tasks/2026-11-17-meeting-format/. The CSV
-// b9008b1e… adds no write-in.
+// b9008b1e… and the CSV 23b85cb7… add no write-in.
 export const FORMAT_WRITE_INS: FormatWriteIns = {
   answered: 3,
   ideas: [
@@ -79,7 +80,8 @@ export interface Comments {
   readonly thanks: readonly string[]
 }
 
-// Read from the CSV with SHA-256 b9008b1e…, in task tasks/2026-11-17-comments/.
+// Read from the CSV with SHA-256 b9008b1e…, in task tasks/2026-11-17-comments/. The CSV 23b85cb7…
+// adds no comment.
 export const COMMENTS: Comments = {
   answered: 18,
   thanks: [

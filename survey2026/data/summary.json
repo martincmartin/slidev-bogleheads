@@ -6,7 +6,7 @@
     },
     {
       "answer": "Foundations + intermediate — Clearly explain the fundamentals, then spend substantial time on intermediate material.",
-      "count": 11
+      "count": 12
     },
     {
       "answer": "Mostly intermediate/deeper — Briefly establish the fundamentals, then focus primarily on applications, evidence, trade-offs, and deeper insights.",
@@ -29,7 +29,7 @@
       "topic": "Asset Allocation: What Percentage Should Be in Stocks vs. Bonds?",
       "levelCounts": [
         [0, 1, 1, 2, 1],
-        [1, 1, 2, 3, 4],
+        [1, 2, 2, 3, 4],
         [2, 4, 6, 13, 4],
         [0, 3, 4, 1, 3]
       ]
@@ -38,7 +38,7 @@
       "topic": "Safe Withdrawal Rates: The 4% Rule, When to Retire, Withdrawal Strategies & Sequence of Returns",
       "levelCounts": [
         [0, 0, 1, 2, 2],
-        [0, 1, 2, 3, 5],
+        [0, 1, 2, 4, 5],
         [1, 3, 6, 8, 11],
         [0, 4, 2, 4, 1]
       ]
@@ -47,7 +47,7 @@
       "topic": "Emotions and Investing: Financial News, FOMO, Panic Selling & Staying the Course",
       "levelCounts": [
         [0, 1, 1, 3, 0],
-        [2, 2, 3, 1, 3],
+        [3, 2, 3, 1, 3],
         [1, 7, 7, 8, 6],
         [0, 5, 3, 2, 1]
       ]
@@ -56,7 +56,7 @@
       "topic": "If AI's So Smart, Should I Still Index?",
       "levelCounts": [
         [0, 0, 3, 1, 1],
-        [0, 1, 2, 2, 6],
+        [0, 1, 3, 2, 6],
         [1, 5, 5, 11, 7],
         [1, 3, 2, 3, 2]
       ]
@@ -65,7 +65,7 @@
       "topic": "REITs: Real Estate Investment Trusts",
       "levelCounts": [
         [1, 0, 0, 4, 0],
-        [0, 4, 1, 4, 2],
+        [1, 4, 1, 4, 2],
         [1, 9, 7, 8, 4],
         [0, 5, 4, 1, 1]
       ]
@@ -74,7 +74,7 @@
       "topic": "How to Write an Investment Policy Statement",
       "levelCounts": [
         [0, 1, 3, 1, 0],
-        [0, 4, 2, 3, 2],
+        [1, 4, 2, 3, 2],
         [1, 6, 7, 9, 6],
         [0, 3, 4, 3, 1]
       ]
@@ -83,7 +83,7 @@
       "topic": "Understanding Disability & Life Insurance",
       "levelCounts": [
         [0, 1, 3, 0, 1],
-        [1, 1, 6, 2, 1],
+        [1, 1, 7, 2, 1],
         [1, 13, 10, 3, 2],
         [1, 3, 4, 2, 1]
       ]
@@ -92,7 +92,7 @@
       "topic": "Understanding Bonds",
       "levelCounts": [
         [0, 0, 2, 3, 0],
-        [0, 0, 3, 3, 5],
+        [0, 1, 3, 3, 5],
         [1, 6, 7, 8, 7],
         [0, 2, 7, 0, 2]
       ]
@@ -101,7 +101,7 @@
       "topic": "Understanding Stocks",
       "levelCounts": [
         [1, 0, 2, 2, 0],
-        [1, 2, 2, 3, 3],
+        [1, 3, 2, 3, 3],
         [1, 7, 11, 7, 3],
         [0, 2, 7, 1, 1]
       ]
@@ -110,7 +110,7 @@
       "topic": "Tax Planning & Estimated Taxes",
       "levelCounts": [
         [1, 2, 0, 1, 1],
-        [1, 0, 0, 3, 7],
+        [1, 0, 0, 4, 7],
         [1, 1, 3, 12, 12],
         [0, 1, 2, 4, 4]
       ]
@@ -119,7 +119,7 @@
       "topic": "Tax-Loss Harvesting",
       "levelCounts": [
         [1, 1, 2, 1, 0],
-        [1, 1, 2, 3, 4],
+        [2, 1, 2, 3, 4],
         [1, 7, 8, 8, 5],
         [0, 3, 4, 3, 1]
       ]
@@ -128,7 +128,7 @@
       "topic": "Buying a House",
       "levelCounts": [
         [1, 1, 1, 2, 0],
-        [2, 4, 2, 2, 1],
+        [3, 4, 2, 2, 1],
         [1, 16, 6, 5, 1],
         [0, 8, 1, 2, 0]
       ]
@@ -137,7 +137,7 @@
       "topic": "Social Security",
       "levelCounts": [
         [1, 0, 1, 2, 1],
-        [1, 1, 1, 5, 3],
+        [2, 1, 1, 5, 3],
         [1, 5, 11, 8, 4],
         [0, 3, 1, 4, 3]
       ]
@@ -146,7 +146,7 @@
       "topic": "Gold Investing",
       "levelCounts": [
         [1, 2, 2, 0, 0],
-        [1, 4, 3, 1, 2],
+        [2, 4, 3, 1, 2],
         [1, 12, 10, 2, 4],
         [0, 6, 3, 1, 1]
       ]
@@ -155,7 +155,7 @@
       "topic": "Long-Term Care Insurance",
       "levelCounts": [
         [1, 1, 2, 1, 0],
-        [0, 1, 3, 3, 4],
+        [1, 1, 3, 3, 4],
         [1, 10, 7, 5, 6],
         [0, 3, 4, 1, 3]
       ]
@@ -164,7 +164,7 @@
       "topic": "Navigating Medicare",
       "levelCounts": [
         [1, 1, 1, 1, 1],
-        [1, 1, 4, 3, 2],
+        [2, 1, 4, 3, 2],
         [1, 4, 8, 7, 9],
         [0, 2, 1, 3, 5]
       ]
@@ -173,7 +173,7 @@
       "topic": "Sharing Financial Resources: Books, Blogs, Podcasts, Videos, Emails, Social Media, etc.",
       "levelCounts": [
         [0, 1, 3, 0, 1],
-        [0, 3, 2, 3, 3],
+        [0, 3, 2, 4, 3],
         [1, 10, 4, 8, 6],
         [0, 2, 4, 2, 3]
       ]
@@ -182,7 +182,7 @@
       "topic": "Roth Conversions",
       "levelCounts": [
         [0, 1, 3, 1, 0],
-        [0, 0, 3, 5, 3],
+        [0, 0, 4, 5, 3],
         [1, 3, 8, 6, 11],
         [0, 2, 0, 6, 3]
       ]
@@ -191,7 +191,7 @@
       "topic": "Required Minimum Distributions (RMDs)",
       "levelCounts": [
         [0, 0, 3, 1, 1],
-        [1, 1, 5, 3, 1],
+        [2, 1, 5, 3, 1],
         [1, 4, 9, 9, 6],
         [1, 2, 0, 4, 4]
       ]
@@ -200,7 +200,7 @@
       "topic": "Charitable Giving Strategies",
       "levelCounts": [
         [1, 2, 0, 1, 1],
-        [1, 3, 5, 1, 1],
+        [2, 3, 5, 1, 1],
         [1, 6, 13, 5, 4],
         [0, 4, 3, 1, 3]
       ]
@@ -209,7 +209,7 @@
       "topic": "Annuities",
       "levelCounts": [
         [0, 1, 3, 1, 0],
-        [0, 3, 5, 0, 3],
+        [1, 3, 5, 0, 3],
         [1, 10, 8, 3, 7],
         [0, 5, 4, 1, 1]
       ]
@@ -218,7 +218,7 @@
       "topic": "TIPS",
       "levelCounts": [
         [0, 1, 1, 2, 1],
-        [0, 2, 4, 1, 4],
+        [1, 2, 4, 1, 4],
         [1, 5, 9, 5, 9],
         [0, 1, 5, 2, 3]
       ]
@@ -227,7 +227,7 @@
       "topic": "Cybersecurity",
       "levelCounts": [
         [0, 3, 0, 2, 0],
-        [1, 1, 3, 2, 4],
+        [2, 1, 3, 2, 4],
         [1, 5, 7, 9, 7],
         [0, 4, 2, 1, 4]
       ]
@@ -236,7 +236,7 @@
       "topic": "Open Discussion: Sharing Financial Questions, Challenges & Brainstorming With Other Members",
       "levelCounts": [
         [0, 1, 3, 0, 1],
-        [0, 0, 2, 3, 6],
+        [0, 0, 2, 3, 7],
         [2, 2, 4, 10, 11],
         [0, 1, 2, 3, 5]
       ]
@@ -245,14 +245,14 @@
       "topic": "Understanding the Basic Philosophies of Boglehead Investing",
       "levelCounts": [
         [1, 0, 0, 3, 1],
-        [1, 2, 2, 3, 3],
+        [1, 2, 3, 3, 3],
         [1, 9, 12, 5, 2],
         [0, 7, 3, 0, 1]
       ]
     }
   ],
-  "otherTopicsAnswered": 17,
-  "struggleAnswered": 16,
+  "otherTopicsAnswered": 18,
+  "struggleAnswered": 17,
   "commentsAnswered": 18,
   "formatChoices": [
     {
@@ -298,9 +298,13 @@
     {
       "options": [1, 2, 3],
       "count": 3
+    },
+    {
+      "options": [1, 3],
+      "count": 1
     }
   ],
   "formatWriteIns": 3,
-  "presenting": [3, 6, 43],
-  "planning": [3, 12, 13, 25]
+  "presenting": [4, 6, 43],
+  "planning": [3, 13, 13, 25]
 }

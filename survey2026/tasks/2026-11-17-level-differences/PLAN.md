@@ -253,3 +253,13 @@ narration above and adds Medicare as an answer to a question only.
   now p = 0.139 (`evidence/trend.ts`), "one time in seven". Withdrawal Rates
   (1.82) and Roth Conversions (1.80) now tie for third, with AI (1.68) and
   Medicare (1.66) close behind; the ranking slide's notes say so.
+- 2026-11-19: the CSV `23b85cb7…` (57 responses) adds one respondent, to
+  "Foundations + intermediate" (now 12). Every other count is unchanged.
+  The conclusions hold: Foundational against Advanced, which talks:
+  p = 0.005 (solid after Bonferroni); no other pair differs (p ≥ 0.11); the
+  three larger groups agree well above unrelated tastes (p ≤ 0.001;
+  agreement 0.76, 0.57 and 0.79). The largest gaps are the same. Trends:
+  Boglehead Basics p = 0.005, Withdrawal Rates p = 0.048, Medicare
+  p = 0.111 ("one time in nine"). The top six overall keep their order:
+  Withdrawal Rates 1.82 and Roth Conversions 1.79 for third, AI 1.67 and
+  Medicare 1.63 close behind.
