@@ -6,30 +6,32 @@
 
 /*
  * The chart tokens. Every chart takes its colours and text sizes from these
- * variables, so a theme can set them. The values here are placeholders until
- * the deck has its own theme (docs/venue.md, "Theme"). See docs/charts.md.
+ * variables, so a theme can set them. See docs/charts.md.
  *
- * The approach colours are an ordinal ramp of one hue (least to most
- * advanced), checked with the dataviz skill's validate_palette.js --ordinal
- * against the slide background (#ffffff light, #121212 dark).
+ * The light-mode colours hold the venue's floors at the measured room light
+ * (docs/venue.md); lib/venue.test.ts checks each one. The approach colours
+ * are four hues, not a ramp of one hue: in the room, no ramp keeps four
+ * levels apart on small marks (tasks/2026-11-17-venue/). They also pass the
+ * dataviz skill's validate_palette.js with --pairs all. The dark-mode
+ * colours are not checked against the room.
  *
- * --chart-approach-N-text is the colour of text on approach N: of white and
- * a near-black (the ink in light mode, the surface in dark mode), the one
- * with the higher contrast (each is 4.2:1 or more).
+ * --chart-approach-N-text is the colour of text on approach N.
+ * --slidev-theme-primary is the seriph theme's title colour.
  */
 :root {
+  --slidev-theme-primary: #2b4a5a;
   --chart-ink: #181818;
-  --chart-ink-muted: #555b61;
-  --chart-rule: #a9afb5;
+  --chart-ink-muted: #34373a;
+  --chart-rule: #5a5e62;
   --chart-box: #eef1f4;
   --chart-surface: #ffffff;
-  --chart-bar: #3987e5;
-  --chart-approach-1: #86b6ef;
-  --chart-approach-2: #3987e5;
-  --chart-approach-3: #1c5cab;
-  --chart-approach-4: #0d366b;
-  --chart-approach-1-text: #181818;
-  --chart-approach-2-text: #181818;
+  --chart-bar: #0050c0;
+  --chart-approach-1: #006800;
+  --chart-approach-2: #0050c0;
+  --chart-approach-3: #6800f8;
+  --chart-approach-4: #903058;
+  --chart-approach-1-text: #ffffff;
+  --chart-approach-2-text: #ffffff;
   --chart-approach-3-text: #ffffff;
   --chart-approach-4-text: #ffffff;
   --chart-heading-size: 20px;
@@ -37,6 +39,12 @@
   --chart-small-size: 14px;
   --chart-cloud-largest-size: 2.5rem;
   --chart-cloud-smallest-size: 1.5rem;
+}
+
+/* The subtitle (the paragraph after a title): seriph draws it at 50 % opacity, below the venue's text floor. */
+.slidev-layout h1 + p {
+  opacity: 1;
+  color: var(--chart-ink-muted);
 }
 
 /* A note under a chart, at the size of a chart's headings. */

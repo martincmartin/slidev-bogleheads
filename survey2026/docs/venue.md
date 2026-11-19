@@ -1,10 +1,10 @@
 # Venue
 
 This doc covers the room and the projector that the deck is shown with, and
-what they require of the slides: the aspect ratio, the room light, the
-contrast that each colour needs, and the placeholder theme. Read it before
-you change the aspect ratio, a colour, a text size, the colour scheme or the
-theme. Tasks:
+what they require of the slides: the aspect ratio, the measured room light,
+the floor that each colour must hold and its check, and the placeholder
+theme. Read it before you change the aspect ratio, a colour, a text size,
+the colour scheme or the theme. Tasks:
 `tasks/2026-11-17-venue/`.
 
 ## The venue
@@ -14,7 +14,10 @@ Bogleheads meet in a public library meeting room, at 10:30 on a Saturday.
 The lights are on, and the windows are not shaded, but direct sun does not
 come in. The projector is a Panasonic PT-RZ570, 1920 × 1200 (16:10).
 
-The screen size and the distance to the back row are not known yet.
+The room light was measured on 2026-11-18 with the calibration deck
+(`~/Develop/slidev/calibration`; how to measure is in its
+`docs/measuring.md`). The readings and their analysis are in the task. The
+screen size and the distance to the back row are not known yet.
 
 ## Aspect ratio
 
@@ -25,38 +28,62 @@ CSS px on this canvas (`docs/charts.md`).
 ## Room light
 
 Room light lands on the screen and adds to each pixel, in linear light, a
-flare $F$ in units of the projector's white. The contrast of a colour of
-relative luminance $L$ on a white background is then
+flare $F$ in units of the projector's white. The contrast of two colours of
+relative luminance $L_1 > L_2$ is then
 
-$$\frac{1.05 + F}{L + 0.05 + F}$$
+$$\frac{L_1 + 0.05 + F}{L_2 + 0.05 + F}$$
 
-So the room puts a ceiling on any design, the contrast of black ($L = 0$):
+So the room puts a ceiling on any design, the contrast of black on white:
 $(1.05 + F) / (0.05 + F)$, for example 6.0:1 at $F = 0.15$ and 3.9:1 at
-$F = 0.3$. No design reaches 3:1 above $F = 0.45$. The model and the name
-$F_{max}$ come from the STEM talks' `docs/legibility.md`
+$F = 0.3$. The model comes from the STEM talks' `docs/legibility.md`
 (`~/Develop/slidev/stem`).
 
-$F_{max}$ of a colour is the flare at which it falls through its floor: 4.5:1
-for text, 3:1 for a mark that carries data (a wedge, a bar, a dot, a line).
-A colour that only separates areas (a box background) has no floor.
+The design flare is the measured flare of the venue: `DESIGN_FLARE` in
+`lib/venue.ts`. The pairs of readings gave $F$ from 0.24 to 0.34, and the
+daylight changed during the visit (see the task).
 
-The rule: each text colour and each data mark has $F_{max}$ at least the
-design flare. Until the room is measured, the design flare is 0.15, an
-assumption for a lit room with daylight (see the task). At 0.15, text needs
-at least 9.0:1 on white, and a data mark at least 4.2:1.
+## The floors
 
-The current colours do not all meet these floors yet: among others, the
-slide titles, the subtitles, `--chart-ink-muted`, `--chart-bar` and the two
-lighter approach colours fail. The fix waits for the measurement (see the
-task). Check a colour against the floors before you use it in a new place.
+Each colour has a role, and each role has a floor: the contrast that the
+colour must reach, at the design flare, on what it is seen on. The floor is
+the WCAG floor, but never more than a share of the ceiling:
 
-To measure $F$ at the venue: with a phone light meter held at the screen,
-read the light with the projector showing black ($E_b$) and white ($E_w$).
-Then $F = E_b / (E_w - E_b)$.
+$$\text{floor} = \min(\text{WCAG floor},\ \text{share} \times \text{ceiling})$$
+
+- Text: WCAG 4.5:1, share 90 %.
+- Large text (24 px, or bold 18.7 px): WCAG 3:1, share 90 %.
+- A mark that carries data (a wedge, a bar, a dot, a ruler): WCAG 3:1,
+  share 75 %.
+- A colour that only separates areas (a box background): no floor.
+
+The WCAG floors alone do not fit a lit room: above $F = 0.24$, even black
+text on white is under 4.5:1, and the audience still reads it. In a dark
+room, the share of the ceiling is far above the WCAG floor, so the WCAG
+floor applies.
+
+So, in this room, text is near black, and a lighter grey is not a way to
+make text less important: use size, weight or position. A data mark is
+mid-dark or darker.
+
+**Small marks.** The colours of marks that a viewer must tell apart at a
+glance (the dots of a dot plot) differ by at least `SMALL_MARK_DELTA_E` in
+the room: CIE76, with the flare added in linear light, against the room's
+white. The value is provisional: two level colours 27 apart (on a laptop)
+did not separate at a glance. The calibration deck's dots slide measures it
+at the venue. This rule rules out a ramp of one hue for the four levels: in
+this room, no ramp keeps four levels that far apart (see the task). Large
+touching areas (the wedges of a pie) separate with much less.
+
+**The check.** `lib/venue.test.ts` (part of `pnpm test`) reads the
+light-mode colours in `styles/index.css`, and checks each against its floor
+and the level colours against each other. To use a colour in a new place,
+add the use to its list.
+
+The dark-mode colours are not checked against the room.
 
 ## Theme
 
-The headmatter's theme (`slides.md`) is a placeholder. The deck gets its own
-theme after the room light is measured: its text and data colours must meet
-the floors above at the measured flare. Until then, keep changes to the
-theme small.
+The headmatter's theme (`slides.md`) is a placeholder. A theme for the deck
+must give colours that pass the check. `styles/index.css` sets the seriph
+theme's title colour (`--slidev-theme-primary`) and draws the subtitle at
+full opacity, because the theme's defaults are under the floors.

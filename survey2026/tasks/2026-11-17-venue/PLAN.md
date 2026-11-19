@@ -1,7 +1,7 @@
 # Plan: make the deck work at the Boston Bogleheads venue
 
-Status: 16:10 done. The room-light changes are proposed, for the user to
-decide.
+Status: 16:10 done. Room light measured on 2026-11-18, and the light-mode
+colours changed to the measured flare (the last section).
 
 ## The venue
 
@@ -105,3 +105,127 @@ than a wedge, or a second cue (an outline, a shape).
   3:1. The headmatter now sets `background: ""`, so the title slide is the
   normal ink on the normal surface. The fonts now come from
   `@fontsource/pt-serif`, not from Google.
+
+## The measurement, 2026-11-18
+
+The user measured the room with the calibration deck
+(`~/Develop/slidev/calibration`), with phyphox on a Pixel 10 Pro, in daylight.
+The readings, in lux, as the user gave them:
+
+- Ambient, projector off: about 150 at first, about 290 at the end
+  (daylight). Another reading of 240.
+- `W100` (white field) about 800, `K96` (black patch on white) 200.
+- `W10` 560 to 670, `K10` 130 to 142 (both at 10 % picture level).
+- `gray50` 300 to 600, `gray20` 127 to 162, `red` 255, `green` 400,
+  `blue` 130. Blue looked purple.
+- Step wedge: 20 differs from black (barely), 16 does not; 251 differs from
+  255 (barely).
+
+The phone readings jumped by up to a factor of 2 on one slide, and the
+ambient light changed during the visit. So readings from different times do
+not agree: `gray20` and `blue` are less than `K96`, which cannot be true at one
+time. The grey and colour readings are not used.
+
+**The flare.** A pair read one after the other gives $F = K / (W - K)$,
+with no ambient reading:
+
+- `W100` / `K96`: 4.0:1 in the room, $F = 0.33$.
+- `W10` / `K10`: 4.5:1 (3.9 to 5.2), $F = 0.28$ (0.24 to 0.34).
+- The step wedge, if the visibility threshold is the same at both ends and
+  the projector follows the sRGB curve: $F$ = 0.17 to 0.25, with a threshold
+  of about 3 %.
+
+Design flare: 0.3.
+
+**A check of the model.** At $F = 0.3$, the model makes the step between the
+two light level colours (`#86b6ef`, `#3987e5`) 0.52 of its size on a laptop
+($F \approx 0.02$; contrast minus 1). The user saw it at "about half".
+
+**Blue looked purple.** Full blue gives about 7 % of the white's light, and
+the room adds about 30 %. In CIELAB against the room's white, `#0000ff` goes
+from L\* 36 and chroma 124 to L\* 60 and chroma 69: a pale blue-violet.
+
+## The floors, 2026-11-18
+
+At $F = 0.3$ the ceiling is 3.9:1, so the WCAG floors (4.5:1 for text, and
+3:1 for marks) fail every colour, black text too. The user reads black text
+in this room. Options for the floors:
+
+1. WCAG floors at the design flare, as before. Every design fails.
+2. A floor that is the WCAG floor, but never more than a share of the
+   ceiling (chosen). Text 90 %, marks 75 %. The shares are a judgement, not
+   a measurement: at $F = 0.3$, text then needs luminance 0.039 or less
+   (about `#383838`) and a mark 0.117 or less (about `#5f5f5f`).
+3. Floors from the measured visibility threshold (about 3 % for large
+   patches) times a margin. This needs a margin for text size and "at a
+   glance", which no reading gives yet.
+
+Ranking: 2, 3, 1. Option 1 cannot be met. Option 3 is the most principled
+but has no data for its margin. Option 2 holds in a dark room (the WCAG
+floor applies) and in this room, and the user's experience (black text is
+legible) passes it.
+
+## The level colours, 2026-11-18
+
+In the room, at $F = 0.3$, the steps of the old ramp were CIE76 16.1, 13.1
+and 14.2 (on a laptop 27, 17 and 21). A 12 px dot needs more than 27, since 27
+failed on the laptop. Provisional floor: 30, until the dots slide of the
+calibration deck measures it.
+
+`tools/search-levels.ts` searches sRGB for four colours with luminance at
+most 0.10 (a mark, and white text on the colour, pass) and maximises the
+smallest difference in the room, over all pairs, among sets that pass the
+dataviz validator (`tools/validate_palette.js`, a copy, with
+`--pairs all`). With no validator, the best set reaches 39.1 (green beside
+crimson, a colour-blind trap). Options:
+
+1. A ramp of one hue, all dark enough for the mark floor. A blue ramp from
+   L\* 40 to 10 (luminance 0.113 to 0.011) has steps of 4 to 11 in the room.
+   Fails the small-mark rule.
+2. A ramp across two hues (for example teal to navy). Not computed: its
+   steps fall between those of options 1 and 3.
+3. Four hues (chosen): `#006800` green, `#0050c0` blue, `#6800f8` violet,
+   `#903058` wine. Smallest difference in the room 32.9 (blue and violet);
+   validator: colour-blind 8.0 (target 8), normal vision 15.1 (floor 15).
+   The order of the levels is no longer in the colour; the legend and the
+   labels give it.
+4. Keep colour, add a second cue: a shape for each level on the dot plot.
+   Works in any room; needs a change to `DotPlot.vue` and its legend.
+
+Ranking: 3, 4, 2, 1. Option 3 is the only colour-only option that passes;
+option 4 is the fallback if the dots slide shows that 33 is not enough. Both
+validator margins of option 3 are thin.
+
+Changed in `styles/index.css` (light mode): the four level colours (text on
+each is white), `--chart-bar` to the level-2 blue, `--chart-ink-muted`
+`#555b61` to `#34373a`, `--chart-rule` `#a9afb5` to `#5a5e62`, the title
+colour `#5d8392` to `#2b4a5a`, and the subtitle to full opacity.
+`lib/venue.test.ts` now checks the floors. Not changed: dark mode, which is
+not checked against the room (`colorSchema` is not set, so the deck follows
+the laptop's setting).
+
+
+## The dots calibration, 2026-11-18
+
+The user looked at the calibration deck's dots slide on a laptop at half
+brightness (not at the venue). Two colours of 12 px dots separate at a
+glance at CIE76 30 when they differ in lightness, and at 45 when they differ
+in hue. So one threshold for $\Delta E$ is not enough: small marks need a
+pair to reach the ellipse $(\Delta L^* / 30)^2 + (\Delta_{ab} / 45)^2 \ge 1$,
+in the room, where $\Delta_{ab}$ is the difference in $a^*$ and $b^*$.
+
+With this rule, at $F = 0.3$ (1 is the threshold; searches over sRGB, not
+checked for colour blindness):
+
+- The four hues chosen above: 1.32 on a laptop, 0.73 in the room. They fail.
+- White background, mark floor: the best 2 colours reach 1.90, 3 reach 1.13,
+  4 reach 0.96.
+- Navy background (`#0f1c33`), mark floor: 2 reach 2.15, 3 reach 1.34, 4
+  reach 1.22, but only with neon colours.
+- A ramp that is ordered (lightness and chroma both rise with the level)
+  reaches a smallest step of $\Delta E$ 2.6 to 7.4 with the mark floor, in
+  either mode, in yellow or in blue; 16 to 20 for large areas.
+
+So no colour scheme gives four ordered levels on small marks in this room.
+The rule in `lib/venue.ts` is not changed yet: the user is choosing a theme
+first.
