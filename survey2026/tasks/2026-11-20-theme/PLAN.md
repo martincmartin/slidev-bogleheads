@@ -108,3 +108,12 @@ A bar is a large area, like a wedge, so the check holds it to `LEVEL_FLOOR`,
 not to the mark floor. The cost: the bars have the colour of the "Mostly
 intermediate/deeper" level; the bar slides have no legend, and their titles
 say what the bars are. The neutral grey is now for lines only.
+
+2026-11-20: the user chose linked accents (`../../../docs/theme.md`, "Visual
+style"): on most slides a headline word in the accent, and the chart's items
+that it names in the accent too. The words: "conversation", "depth", "Taxes
+and open discussion" (the top two bars), "Three", "life changes" (five topic
+bars), "discussion" (the two discussion formats). "What we heard" and the
+volunteers slide (its numbers are in the accent) have none. Options ranked:
+linked accents (chosen); a headline word only; the accent on the volunteer
+numbers only. The headlines have no full stop: the user rejected it.

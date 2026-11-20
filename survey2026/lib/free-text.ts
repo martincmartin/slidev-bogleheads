@@ -9,6 +9,8 @@ export interface TopicTheme {
   readonly description: string
   /** The number of respondents whose answer is in this theme. One answer can be in two themes. */
   readonly count: number
+  /** The theme starts from a change in life: retiring, moving, ageing, selling a business. Judged by hand. */
+  readonly lifeChange: boolean
 }
 
 export interface OtherTopics {
@@ -22,16 +24,31 @@ export interface OtherTopics {
 export const OTHER_TOPICS: OtherTopics = {
   answered: 18,
   themes: [
-    { name: 'Estate planning', description: 'Wills, trusts, passing on wealth', count: 5 },
-    { name: 'Planning software', description: 'For example MaxiFi and Boldin', count: 2 },
-    { name: 'State taxes', description: 'Moving to a state with lower taxes', count: 2 },
-    { name: 'Health and ageing', description: 'Cognitive decline, health and wealth', count: 2 },
-    { name: 'Real estate', description: 'Rental properties, selling a house', count: 2 },
-    { name: 'Climate risk', description: 'Its effect on a portfolio, and how to hedge it', count: 1 },
-    { name: 'Early retirement', description: 'FIRE, and topics for those still saving', count: 1 },
-    { name: 'Order of withdrawals', description: 'Which accounts first, with ACA subsidies and IRMAA', count: 1 },
-    { name: 'Transition to retirement', description: 'The money, and staying busy, connected and well', count: 1 },
-    { name: 'Business ownership', description: 'Owning and selling a small business', count: 1 },
+    { name: 'Estate planning', description: 'Wills, trusts, passing on wealth', count: 5, lifeChange: false },
+    { name: 'Planning software', description: 'For example MaxiFi and Boldin', count: 2, lifeChange: false },
+    { name: 'State taxes', description: 'Moving to a state with lower taxes', count: 2, lifeChange: true },
+    { name: 'Health and ageing', description: 'Cognitive decline, health and wealth', count: 2, lifeChange: true },
+    { name: 'Real estate', description: 'Rental properties, selling a house', count: 2, lifeChange: false },
+    {
+      name: 'Climate risk',
+      description: 'Its effect on a portfolio, and how to hedge it',
+      count: 1,
+      lifeChange: false,
+    },
+    { name: 'Early retirement', description: 'FIRE, and topics for those still saving', count: 1, lifeChange: true },
+    {
+      name: 'Order of withdrawals',
+      description: 'Which accounts first, with ACA subsidies and IRMAA',
+      count: 1,
+      lifeChange: false,
+    },
+    {
+      name: 'Transition to retirement',
+      description: 'The money, and staying busy, connected and well',
+      count: 1,
+      lifeChange: true,
+    },
+    { name: 'Business ownership', description: 'Owning and selling a small business', count: 1, lifeChange: true },
   ],
 }
 

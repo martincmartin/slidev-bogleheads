@@ -486,3 +486,16 @@ deck the room added three roles: muted text must hold the text floor
 (`#222222`), chart lines get their own role, neutral (`#555555`, at the mark
 floor), and fills get panel (`#ece8df`). This deck's `#6b6b6b` for lines and
 the tag is under the mark floor.
+
+2026-11-20: the visual style is now in `../../docs/theme.md`, "Visual style".
+Sentence case comes from this deck's samples; their full stop does not: the
+user wants no full stop on a slide's title. The survey deck follows it:
+sentence-case headlines with no full stop, and the cover left-aligned with a
+kicker.
+
+2026-11-20: where the visual style came from. An agent proposed its bullets
+on 2026-11-18, for the user's request for a "less is more / smart brevity"
+style; the user approved the comparison deck, not each bullet. The user has
+since confirmed "direct labels, not legend boxes" and "no bullets by
+default", and the linked accents in headlines; and rejected the samples'
+full stop.

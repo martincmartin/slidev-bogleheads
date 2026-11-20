@@ -33,6 +33,28 @@
   font-weight: 600;
 }
 
+/* The headline's key word or phrase, in the accent (../docs/theme.md, "Visual style"). */
+.slidev-layout .accent {
+  color: var(--palette-accent);
+}
+
+/* The cover: left-aligned, a kicker above a large headline (../docs/theme.md, "Visual style"). seriph centres it. */
+.slidev-layout.cover {
+  text-align: left;
+}
+.slidev-layout.cover h1 {
+  max-width: 760px;
+  font-size: 64px;
+  line-height: 1.1;
+}
+.slidev-layout .kicker {
+  margin-bottom: 24px;
+  font-size: 18px;
+  font-weight: 600;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+
 /* The subtitle (the paragraph after a title): seriph draws it at 50 % opacity, below the venue's text floor. */
 .slidev-layout h1 + p {
   opacity: 1;

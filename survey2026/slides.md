@@ -20,13 +20,13 @@ favicon: "data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='
 background: ''
 ---
 
-# Keep the Talk, Add the Conversation
+<p class="kicker">Boston Bogleheads · 2026 member survey</p>
 
-Boston Bogleheads 2026 Survey Results
+# Keep the talk, add the <span class="accent">conversation</span>
 
 ---
 
-# Most Want Depth Beyond the Basics
+# Most want <span class="accent">depth</span> beyond the basics
 
 <script setup lang="ts">
 import { survey } from './lib/survey-data.ts'
@@ -51,16 +51,18 @@ Preferred level of a talk. Share of all {{ respondentCount(survey) }} who answer
 
 ---
 top: 5
+# The two talks that the headline names, in the accent.
+featured: 2
 ---
 
-# Taxes and Open Discussion Top the List
+# <span class="accent">Taxes and open discussion</span> top the list
 
 <script setup lang="ts">
 import { survey } from './lib/survey-data.ts'
 import { MAX_INTEREST_SCORE, INTEREST_TICKS, NO_ANSWER_EQUIVALENT, respondentCount, talkExtremes } from './lib/slides.ts'
 
 // Slidev declares $frontmatter in each slide's script setup.
-const talks = talkExtremes(survey, $frontmatter.top)
+const talks = talkExtremes(survey, $frontmatter.top, $frontmatter.featured)
 </script>
 
 Average interest of all {{ respondentCount(survey) }}. No answer counts as {{ NO_ANSWER_EQUIVALENT }}.
@@ -115,7 +117,7 @@ contrasts: 1
 reveal: [3, 2, 4, 1]
 ---
 
-# Three of Four Levels Want the Same Talks
+# <span class="accent">Three</span> of four levels want the same talks
 
 <script setup lang="ts">
 import { survey } from './lib/survey-data.ts'
@@ -157,7 +159,7 @@ If asked about Medicare: its dots rise with the level, but a pattern that strong
 
 ---
 
-# Estate Planning Is Still Wanted
+# Many other ideas are about <span class="accent">life changes</span>
 
 <script setup lang="ts">
 import { survey } from './lib/survey-data.ts'
@@ -179,12 +181,12 @@ Number of people who named each theme. {{ survey.otherTopicsAnswered }} of {{ re
 </style>
 
 <!--
-18 people wrote in other topics. One theme stands out: estate planning, from five people. It was not on the form because we covered it recently, in a two-part talk of five hours. Still, it came up again among the questions people are struggling with: 6 people in all.
+18 people wrote in other topics. Estate planning is at the top, from five people, only because we left it off the form: we covered it recently, in a two-part talk of five hours. Among the other ideas, no single topic came from more than two people, but many start from a change in life: retiring, early or not, moving to a state with lower taxes, health as we age, and selling a business. The questions that people are struggling with point the same way: several start from a change in life.
 -->
 
 ---
 
-# The Talk Stays, and Most Want Discussion Too
+# The talk stays, and most want <span class="accent">discussion</span> too
 
 <script setup lang="ts">
 import { survey } from './lib/survey-data.ts'
@@ -228,7 +230,7 @@ Nine in ten of us want the talk with a Q&A. That stays the core of the meeting.
 
 ---
 
-# What We Heard
+# What we heard
 
 <script setup lang="ts">
 import { survey } from './lib/survey-data.ts'
@@ -285,7 +287,7 @@ And some of you wrote that the Boglehead approach has worked for you.
 
 ---
 
-# Many of You Offered to Help
+# Many of you offered to help
 
 <script setup lang="ts">
 import { survey } from './lib/survey-data.ts'

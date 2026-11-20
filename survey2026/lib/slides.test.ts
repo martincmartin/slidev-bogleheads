@@ -26,10 +26,10 @@ test('INTEREST_TICKS names each score by its answer, lowest first', () => {
   ])
 })
 
-test('talkExtremes gives the best and the worst talks, best first, and the number between', () => {
+test('talkExtremes gives the best and the worst talks, best first, the number between, and the featured best', () => {
   // Talk n has n respondents at "Definitely attend" and 1 at "Unlikely", so a later talk scores higher.
   const summary = makeSummary((talkIndex) => [0, 1, 0, 0, talkIndex])
-  const extremes = talkExtremes(loadSurvey(summary), 2)
+  const extremes = talkExtremes(loadSurvey(summary), 2, 1)
   const last = TALKS.length - 1
   assert.deepEqual(
     extremes.top.map((item) => item.label),
@@ -40,7 +40,12 @@ test('talkExtremes gives the best and the worst talks, best first, and the numbe
     [TALKS[1]?.topic, TALKS[0]?.topic],
   )
   assert.equal(extremes.between, TALKS.length - 4)
-  assert.throws(() => talkExtremes(loadSurvey(summary), Math.floor(TALKS.length / 2) + 1), /needs a count/)
+  assert.deepEqual(
+    [...extremes.top, ...extremes.bottom].map((item) => item.featured),
+    [true, false, false, false],
+  )
+  assert.throws(() => talkExtremes(loadSurvey(summary), Math.floor(TALKS.length / 2) + 1, 0), /needs a count/)
+  assert.throws(() => talkExtremes(loadSurvey(summary), 2, 3), /featured talks/)
 })
 
 test('featuredTalks gives the top talks, then the talks with the largest gap between the end groups', () => {
@@ -67,17 +72,17 @@ test('featuredTalks gives the top talks, then the talks with the largest gap bet
   }
 })
 
-test('otherTopicItems gives a bar for each theme, with its name and description', () => {
+test('otherTopicItems gives a bar for each theme, with its name and description, featuring a life change', () => {
   const items = otherTopicItems({
     answered: 3,
     themes: [
-      { name: 'Wills', description: 'And trusts', count: 2 },
-      { name: 'Bonds', description: 'Ladders', count: 1 },
+      { name: 'Wills', description: 'And trusts', count: 2, lifeChange: true },
+      { name: 'Bonds', description: 'Ladders', count: 1, lifeChange: false },
     ],
   })
   assert.deepEqual(items, [
-    { label: 'Wills — And trusts', value: 2 },
-    { label: 'Bonds — Ladders', value: 1 },
+    { label: 'Wills — And trusts', value: 2, featured: true },
+    { label: 'Bonds — Ladders', value: 1, featured: false },
   ])
 })
 

@@ -74,7 +74,9 @@ areas (the wedges of a pie) separate with much less.
 
 **The accent** (amber) is under the large-text floor by choice: in this
 room no colour both holds it and looks different from the ink (the same
-task). Use it only for large text, such as a large number.
+task). Use it only for large text, such as a large number or a word in a
+headline, and as the fill of a large area, such as a featured bar, which
+the check holds to `LEVEL_FLOOR`, as it does the data colour.
 
 **The check.** `lib/venue.test.ts` (part of `pnpm test`) reads the theme's
 colours in `../theme/palette.css`, and checks each against its floor, and the

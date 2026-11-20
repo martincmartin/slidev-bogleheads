@@ -41,7 +41,11 @@ const valueText = (value: number): string =>
     <template v-for="(item, index) in items" :key="index">
       <ChartLabel :text="item.label" />
       <div class="bar-track">
-        <div class="bar" :style="{ width: `calc(${scaleWidth} * ${scaleFraction(item.value, scaleMax)})` }" />
+        <div
+          class="bar"
+          :class="{ featured: item.featured === true }"
+          :style="{ width: `calc(${scaleWidth} * ${scaleFraction(item.value, scaleMax)})` }"
+        />
         <span v-if="valueFormat !== 'none'" class="bar-value">{{ valueText(item.value) }}</span>
       </div>
     </template>
@@ -70,6 +74,9 @@ const valueText = (value: number): string =>
   background: var(--palette-data);
   height: var(--chart-bar-height, 1.6rem);
   border-radius: 0 4px 4px 0;
+}
+.bar.featured {
+  background: var(--palette-accent);
 }
 .bar-value {
   font-size: var(--chart-heading-size);

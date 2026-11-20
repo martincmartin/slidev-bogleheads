@@ -73,10 +73,13 @@ for (const use of USES) {
 const LEVELS = [1, 2, 3, 4].map((level) => `sequential-${String(level)}`)
 
 // The bars are large areas, like the wedges of a pie: they need the level floor, not the mark floor.
-test('--palette-data, the colour of bars, is visible on the background', () => {
-  const contrast = roomContrast(colour('data'), colour('background'), DESIGN_FLARE)
-  assert.ok(contrast >= LEVEL_FLOOR, `${contrast.toFixed(2)}:1, needs ${String(LEVEL_FLOOR)}:1`)
-})
+// A featured bar is the accent: a large area too.
+for (const role of ['data', 'accent']) {
+  test(`--palette-${role}, a colour of bars, is visible on the background`, () => {
+    const contrast = roomContrast(colour(role), colour('background'), DESIGN_FLARE)
+    assert.ok(contrast >= LEVEL_FLOOR, `${contrast.toFixed(2)}:1, needs ${String(LEVEL_FLOOR)}:1`)
+  })
+}
 
 test('each level of the ordered scale is visible on the background, and darker than the one before', () => {
   const background = colour('background')

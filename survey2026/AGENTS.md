@@ -13,6 +13,8 @@ HTML build, for example on GitHub Pages.
 - Before you change the aspect ratio, a colour, a text size, the colour
   scheme or the theme: `docs/venue.md`, and for colours and fonts
   `../docs/theme.md`.
+- Before you write or change a slide's headline or layout:
+  `../docs/theme.md`, "Visual style".
 - Before you edit slides, a component or a style: the `slidev-practices`
   skill.
 - Before you write or review TypeScript: the `typescript-practices` skill.

@@ -20,7 +20,12 @@ change a chart, a chart component or a chart token. Tasks:
   text sizes are CSS variables (`--chart-*`) in `styles/index.css`. A
   component never writes a colour or a text size as a literal. Single-series
   bars are `--palette-data` (a blue); rulers and leader lines are
-  `--palette-neutral` (a grey).
+  `--palette-neutral` (a grey). A bar whose item has `featured` is
+  `--palette-accent`: the item that the headline names in the accent
+  (`../docs/theme.md`, "Visual style"). The function that makes a chart's
+  items sets `featured` from data, not the slide's markup: the top talks
+  (`talkExtremes`, its `featured` count), the discussion formats, the themes
+  of a life change (`lifeChange` in `lib/free-text.ts`).
 - An entity keeps its colour in every chart. Each approach (a preferred
   level) has its colour on the `Approach` object (`lib/survey.ts`): the
   theme's sequential colour of its level. No text goes on these colours: in

@@ -94,3 +94,15 @@ the slide: it asks a different question.
   the same counts) adds one answer. It is a new theme, "Business
   ownership" (owning and selling a small business), with a count of 1. The
   slide has ten rows: their gap is now 0.2rem, so that the tenth fits.
+- 2026-11-20: the user: estate planning on this slide corrects our taking
+  it off the form, and says nothing new: the two-part talk was well
+  attended. The title is now about the other answers: "Many other ideas are
+  about life changes". After estate planning, no theme has more than two,
+  and 7 of the 13 mentions are of a life change (`lifeChange` in
+  `lib/free-text.ts`, judged by hand: state taxes (moving), health and
+  ageing, early retirement, transition to retirement, business ownership).
+  Left out as not clearly a change in life: planning software, real estate
+  (rental properties as well as selling a house), climate risk, the order
+  of withdrawals. Those five themes' bars are in the accent. Options given:
+  this (chosen); "no other topic was named by more than two" (safe, but no
+  insight); a list of the next themes.

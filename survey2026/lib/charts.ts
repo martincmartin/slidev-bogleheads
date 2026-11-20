@@ -16,6 +16,8 @@ export interface PieItem {
 export interface BarItem {
   readonly label: string
   readonly value: number
+  /** Drawn in the accent: an item that the slide's headline names (../docs/theme.md, "Visual style"). */
+  readonly featured?: boolean
 }
 
 /** A mark on the scale of a chart's ruler (ChartRuler), with its label. */

@@ -21,7 +21,11 @@ export function respondentCount(survey: Survey): number {
 
 /** One bar for each theme of the other topics, with its number of respondents. */
 export function otherTopicItems(topics: OtherTopics): BarItem[] {
-  return topics.themes.map((theme) => ({ label: `${theme.name} — ${theme.description}`, value: theme.count }))
+  return topics.themes.map((theme) => ({
+    label: `${theme.name} — ${theme.description}`,
+    value: theme.count,
+    featured: theme.lifeChange,
+  }))
 }
 
 /** The number of respondents who answered the format question. */
@@ -51,7 +55,11 @@ export function formatOptionShare(survey: Survey, option: FormatOption): string 
 
 /** One bar for each format option, with the number of respondents who ticked it. */
 export function formatItems(survey: Survey): BarItem[] {
-  return FORMAT_OPTIONS.map((option) => ({ label: option.answer, value: formatOptionCount(survey, option) }))
+  return FORMAT_OPTIONS.map((option) => ({
+    label: option.answer,
+    value: formatOptionCount(survey, option),
+    featured: option.discussion,
+  }))
 }
 
 /** The number of respondents to the format question who ticked a discussion option. */
@@ -110,15 +118,22 @@ export interface TalkExtremes {
   readonly between: number
 }
 
-export function talkExtremes(survey: Survey, count: number): TalkExtremes {
+export function talkExtremes(survey: Survey, count: number, featured: number): TalkExtremes {
   const ranked = rankTalks(survey.talks, survey.approaches)
   if (!Number.isInteger(count) || count < 1 || 2 * count > ranked.length) {
     throw new Error(`talkExtremes needs a count from 1 to ${String(Math.floor(ranked.length / 2))}: ${String(count)}`)
   }
-  const item = (entry: RankedTalk): BarItem => ({ label: entry.talk.topic, value: entry.score })
+  if (!Number.isInteger(featured) || featured < 0 || featured > count) {
+    throw new Error(`talkExtremes needs from 0 to ${String(count)} featured talks: ${String(featured)}`)
+  }
+  const item = (entry: RankedTalk, index: number): BarItem => ({
+    label: entry.talk.topic,
+    value: entry.score,
+    featured: index < featured,
+  })
   return {
     top: ranked.slice(0, count).map(item),
-    bottom: ranked.slice(-count).map(item),
+    bottom: ranked.slice(-count).map((entry) => item(entry, count)),
     between: ranked.length - 2 * count,
   }
 }

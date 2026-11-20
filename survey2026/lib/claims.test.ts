@@ -26,12 +26,12 @@ test('the titles and the notes were checked against this data/summary.json', () 
   )
 })
 
-test('"Most Want Depth Beyond the Basics": the two deepest approaches have more than half', () => {
+test('"Most want depth beyond the basics": the two deepest approaches have more than half', () => {
   const deepest = survey.approaches.slice(-2).reduce((sum, approach) => sum + approach.count, 0)
   assert.ok(2 * deepest > respondentCount(survey))
 })
 
-test('"Taxes and Open Discussion Top the List"', () => {
+test('"Taxes and open discussion top the list"', () => {
   const ranked = rankTalks(survey.talks, survey.approaches)
   assert.deepEqual(
     ranked.slice(0, 2).map((entry) => entry.talk.shortName),
@@ -93,14 +93,16 @@ test('the level slide shows Medicare sixth and Boglehead Basics as its contrast,
   )
 })
 
-test('"Estate Planning Is Still Wanted": it is the theme most named', () => {
-  const [first, second] = OTHER_TOPICS.themes
-  assert.ok(first && second)
+test('"Many other ideas are about life changes": after estate planning, most mentions are of a life change, and no theme has more than two', () => {
+  const [first, ...others] = OTHER_TOPICS.themes
+  assert.ok(first)
   assert.equal(first.name, 'Estate planning')
-  assert.ok(first.count > second.count)
+  const mentions = (themes: typeof others): number => themes.reduce((sum, theme) => sum + theme.count, 0)
+  assert.ok(2 * mentions(others.filter((theme) => theme.lifeChange)) > mentions(others))
+  assert.ok(others.every((theme) => theme.count <= 2))
 })
 
-test('"The Talk Stays, and Most Want Discussion Too": each has more than half', () => {
+test('"The talk stays, and most want discussion too": each has more than half', () => {
   const answered = formatAnswered(survey)
   assert.ok(2 * formatOptionCount(survey, TALK_FORMAT) > answered)
   assert.ok(2 * formatDiscussionCount(survey) > answered)
