@@ -18,10 +18,8 @@ export interface Approach {
   readonly answer: string
   /** The number of respondents who gave this answer. */
   readonly count: number
-  /** The CSS colour of this approach in every chart. */
+  /** The CSS colour of this approach in every chart: a level of the theme's ordered scale. */
   readonly color: string
-  /** The CSS colour of text on `color`. */
-  readonly textColor: string
 }
 
 export interface Talk {
@@ -86,8 +84,7 @@ export function loadSurvey(summary: Summary): Survey {
   const approaches = summary.approaches.map((approach, index) => ({
     answer: approach.answer,
     count: approach.count,
-    color: `var(--chart-approach-${String(index + 1)})`,
-    textColor: `var(--chart-approach-${String(index + 1)}-text)`,
+    color: `var(--palette-sequential-${String(index + 1)})`,
   }))
   const talks = TALKS.map((talkTopic, talkIndex) => {
     const levelCounts = summary.talks[talkIndex]?.levelCounts ?? []

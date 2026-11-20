@@ -8,10 +8,8 @@ export const CONTENT_WIDTH = 868
 export interface PieItem {
   readonly label: string
   readonly value: number
-  /** A CSS colour, for example var(--chart-approach-1). */
+  /** A CSS colour, for example var(--palette-sequential-1). */
   readonly color: string
-  /** The CSS colour of text on `color`: the value, when it is inside the wedge. */
-  readonly textColor: string
 }
 
 /** One bar of a BarChart. */
@@ -87,16 +85,18 @@ export interface PieSlice {
   readonly side: 'left' | 'right'
   /** The top of the label. */
   readonly labelTop: number
-  /** The leader line, from the wedge (or from the value, if it is outside) to the heading of the label. */
+  /** The leader line, from the edge of the value to the heading of the label. */
   readonly leaderStart: Point
   readonly leaderEnd: Point
-  /** The value text (formatShare), and its centre: inside the wedge if its box fits there, else just outside the rim. */
-  readonly value: { readonly text: string; readonly center: Point; readonly inside: boolean }
+  /**
+   * The value text (formatShare), and its centre: always just outside the
+   * rim. In the venue, no text colour holds the large-text floor on most of
+   * the levels (tasks/2026-11-20-theme/PLAN.md).
+   */
+  readonly value: { readonly text: string; readonly center: Point }
 }
 
 const LEADER_OFFSET = 6
-/** The smallest distance from a value box to the edge of its wedge. */
-const VALUE_MARGIN = 3
 
 /**
  * Lays out a pie with its first wedge at 12 o'clock and the wedges in
@@ -150,17 +150,25 @@ export function layoutPie(values: readonly number[], geometry: PieGeometry): Pie
     const leaderX =
       side === 'right' ? geometry.width - geometry.labelWidth - LEADER_OFFSET : geometry.labelWidth + LEADER_OFFSET
     const leaderEnd = { x: leaderX, y: labelTop + geometry.headingCenter }
-    const inner = innerValueCenter(wedge, valueBox, geometry.radius, center, at)
-    const outer = at(wedge.middle, geometry.radius + LEADER_OFFSET + valueReach)
+    const valueCenter = at(wedge.middle, geometry.radius + LEADER_OFFSET + valueReach)
+    // The value must not run into its label column: the geometry must leave room beside the pie.
+    const intrusion =
+      side === 'right'
+        ? valueCenter.x + valueBox.width / 2 - (geometry.width - geometry.labelWidth - LEADER_OFFSET)
+        : geometry.labelWidth + LEADER_OFFSET - (valueCenter.x - valueBox.width / 2)
+    if (intrusion > 0) {
+      throw new Error(
+        `layoutPie: the value ${text} runs ${intrusion.toFixed(1)} px into the ${side} label column; make the radius or labelWidth smaller`,
+      )
+    }
     return {
       path: wedgePath(wedge.start, wedge.end, geometry.radius, at),
       side,
       labelTop,
-      // From the rim, or from the edge of a value outside the rim, towards the label.
-      leaderStart:
-        inner === undefined ? boxExit(outer, leaderEnd, valueBox) : at(wedge.middle, geometry.radius + LEADER_OFFSET),
+      // From the edge of the value, towards the label.
+      leaderStart: boxExit(valueCenter, leaderEnd, valueBox),
       leaderEnd,
-      value: inner === undefined ? { text, center: outer, inside: false } : { text, center: inner, inside: true },
+      value: { text, center: valueCenter },
     }
   })
 }
@@ -182,44 +190,6 @@ function boxExit(from: Point, to: Point, box: Box): Point {
 interface Box {
   readonly width: number
   readonly height: number
-}
-
-/**
- * The centre of the value box on the middle line of the wedge, as near to
- * 60% of the radius as it can be with the whole box in the wedge, at least
- * VALUE_MARGIN from each edge. Undefined if the box does not fit.
- */
-function innerValueCenter(
-  wedge: { readonly start: number; readonly end: number; readonly middle: number },
-  box: Box,
-  radius: number,
-  center: Point,
-  at: (angle: number, radius: number) => Point,
-): Point | undefined {
-  const sweep = wedge.end - wedge.start
-  if (isFullCircle(sweep)) return center
-  const { width, height } = box
-  const fits = (boxCenter: Point): boolean =>
-    [-1, 1].every((xSign) =>
-      [-1, 1].every((ySign) => {
-        const dx = boxCenter.x + (xSign * width) / 2 - center.x
-        const dy = boxCenter.y + (ySign * height) / 2 - center.y
-        const distance = Math.hypot(dx, dy)
-        // The clockwise angle from 12 o'clock, from the wedge's start.
-        const angle = (((Math.atan2(dx, -dy) - wedge.start) % (2 * Math.PI)) + 2 * Math.PI) % (2 * Math.PI)
-        const toEdge = Math.min(angle, sweep - angle)
-        return (
-          distance <= radius - VALUE_MARGIN &&
-          angle <= sweep &&
-          (toEdge >= Math.PI / 2 || distance * Math.sin(toEdge) >= VALUE_MARGIN)
-        )
-      }),
-    )
-  for (let step = 0; step <= 30; step++) {
-    const candidate = at(wedge.middle, radius * (0.6 + step / 100))
-    if (fits(candidate)) return candidate
-  }
-  return undefined
 }
 
 /**

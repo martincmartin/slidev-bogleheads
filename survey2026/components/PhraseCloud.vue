@@ -70,8 +70,8 @@ const shrink = (phrase: string): number => (longest > shortest ? (phrase.length 
   );
   padding: 0.35em 0.8em;
   border-radius: 1.2em;
-  background: var(--chart-box);
-  color: var(--chart-ink);
+  background: var(--palette-panel);
+  color: var(--palette-ink);
   font-weight: 600;
   line-height: 1.2;
   white-space: nowrap;

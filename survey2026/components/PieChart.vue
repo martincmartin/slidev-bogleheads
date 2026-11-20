@@ -8,16 +8,19 @@ import ChartLabel from './ChartLabel.vue'
 
 const props = defineProps<{ items: readonly PieItem[] }>()
 
-// In CSS px of the Slidev canvas. labelHeight fits a heading and 4 lines of description; headingCenter is
+// In CSS px of the Slidev canvas. labelHeight fits a heading of 2 lines and 5 lines of description; headingCenter is
 // half the heading's line height (--chart-heading-size × 1.25). valueText is
-// for bold text at --chart-heading-size: each character (a digit or "%") is
-// at most 15 px wide, and the line is 20 px high (line-height 1).
+// for the heading font at --chart-heading-size: each character (a digit or
+// "%") is at most 15 px wide, and the line is 20 px high (line-height 1).
+// Each value is outside the rim, so radius and labelWidth leave room for a
+// value at 3 or 9 o'clock between the pie and its label column (layoutPie
+// throws if not).
 const GEOMETRY = {
   width: CONTENT_WIDTH,
   height: 390,
-  radius: 118,
-  labelWidth: 290,
-  labelHeight: 125,
+  radius: 112,
+  labelWidth: 260,
+  labelHeight: 160,
   headingCenter: 12.5,
   valueText: { charWidth: 15, height: 20 },
 }
@@ -67,7 +70,6 @@ const callouts = computed(() =>
         :style="{
           left: `${callout.slice.value.center.x}px`,
           top: `${callout.slice.value.center.y}px`,
-          color: callout.slice.value.inside ? callout.item.textColor : 'var(--chart-ink)',
         }"
       >
         {{ callout.slice.value.text }}
@@ -89,7 +91,7 @@ const callouts = computed(() =>
   overflow: visible;
 }
 .pie-wedges path {
-  stroke: var(--chart-surface);
+  stroke: var(--palette-background);
   stroke-width: 2px;
   stroke-linejoin: round;
 }
@@ -99,7 +101,7 @@ const callouts = computed(() =>
   pointer-events: none;
 }
 .pie-leader line {
-  stroke: var(--chart-rule);
+  stroke: var(--palette-neutral);
   stroke-width: 1.5px;
 }
 .pie-label {
@@ -108,8 +110,10 @@ const callouts = computed(() =>
 .pie-value {
   position: absolute;
   transform: translate(-50%, -50%);
+  font-family: var(--font-heading);
+  color: var(--palette-ink);
   font-size: var(--chart-heading-size);
-  font-weight: 700;
+  font-weight: 600;
   line-height: 1;
   font-variant-numeric: tabular-nums;
   white-space: nowrap;

@@ -352,3 +352,9 @@ The user decided these on 2026-11-16:
   `approachName`, `updateSummary`, `.chart-note`, `.disc-list`). Every
   exported click is pixel-identical, `data/summary.json` is byte-identical,
   and the level test's output is byte-identical.
+
+2026-11-20: the colours are now the shared theme's roles (`--palette-*`), not
+`--chart-*` tokens, and the deck has no dark mode. The pie's percentages are
+always outside the rim, and the approaches have no text colour: in the venue,
+no text colour holds the floor on most of the new level colours
+(`../2026-11-20-theme/PLAN.md`).

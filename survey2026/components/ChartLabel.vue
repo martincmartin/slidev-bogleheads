@@ -17,17 +17,17 @@ const parts = computed(() => splitLabel(props.text))
 
 <style scoped>
 .chart-label {
-  color: var(--chart-ink);
+  color: var(--palette-ink);
 }
 .chart-label-heading {
   font-size: var(--chart-heading-size);
-  font-weight: 700;
+  font-weight: 600;
   line-height: 1.25;
 }
 .chart-label-description {
   margin-top: 0.15em;
   font-size: var(--chart-description-size);
   line-height: 1.3;
-  color: var(--chart-ink-muted);
+  color: var(--palette-muted);
 }
 </style>

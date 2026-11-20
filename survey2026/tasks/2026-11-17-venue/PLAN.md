@@ -229,3 +229,13 @@ checked for colour blindness):
 So no colour scheme gives four ordered levels on small marks in this room.
 The rule in `lib/venue.ts` is not changed yet: the user is choosing a theme
 first.
+
+2026-11-20: the four hues and the small-mark rule are replaced by the shared
+theme's ordered blue ramp, which the user chose knowing it is under this
+rule, until the venue measurement of small marks
+(`../2026-11-20-theme/PLAN.md`).
+
+2026-11-20: the readings of 2026-11-18 (the room and the dots) are now
+recorded in the calibration repository, with their results
+(`~/Develop/slidev/calibration/runs/` and `docs/results.md`); the deck's
+docs cite them there. This task keeps its record as it was.

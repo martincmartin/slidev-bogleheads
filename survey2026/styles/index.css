@@ -1,39 +1,19 @@
-/* The headmatter's fonts (slides.md), from the package: the deck must work offline. */
-@import '@fontsource/pt-serif/400.css';
-@import '@fontsource/pt-serif/400-italic.css';
-@import '@fontsource/pt-serif/700.css';
-@import '@fontsource/pt-serif/700-italic.css';
+/* The theme's fonts (../docs/theme.md), from the packages: the deck must work offline. Each weight and style that the deck uses. */
+@import '@fontsource/inter/400.css';
+@import '@fontsource/inter/400-italic.css';
+@import '@fontsource/inter/600.css';
+@import '@fontsource/source-serif-4/600.css';
+/* The theme's colours: every colour of the deck is a --palette-* role (../docs/theme.md). */
+@import '../../theme/palette.css';
 
 /*
- * The chart tokens. Every chart takes its colours and text sizes from these
- * variables, so a theme can set them. See docs/charts.md.
- *
- * The light-mode colours hold the venue's floors at the measured room light
- * (docs/venue.md); lib/venue.test.ts checks each one. The approach colours
- * are four hues, not a ramp of one hue: in the room, no ramp keeps four
- * levels apart on small marks (tasks/2026-11-17-venue/). They also pass the
- * dataviz skill's validate_palette.js with --pairs all. The dark-mode
- * colours are not checked against the room.
- *
- * --chart-approach-N-text is the colour of text on approach N.
+ * The chart tokens: the text sizes of the charts. See docs/charts.md.
+ * --font-heading is the theme's font for headings and large numbers.
  * --slidev-theme-primary is the seriph theme's title colour.
  */
 :root {
-  --slidev-theme-primary: #2b4a5a;
-  --chart-ink: #181818;
-  --chart-ink-muted: #34373a;
-  --chart-rule: #5a5e62;
-  --chart-box: #eef1f4;
-  --chart-surface: #ffffff;
-  --chart-bar: #0050c0;
-  --chart-approach-1: #006800;
-  --chart-approach-2: #0050c0;
-  --chart-approach-3: #6800f8;
-  --chart-approach-4: #903058;
-  --chart-approach-1-text: #ffffff;
-  --chart-approach-2-text: #ffffff;
-  --chart-approach-3-text: #ffffff;
-  --chart-approach-4-text: #ffffff;
+  --font-heading: 'Source Serif 4', Georgia, serif;
+  --slidev-theme-primary: var(--palette-ink);
   --chart-heading-size: 20px;
   --chart-description-size: 16px;
   --chart-small-size: 14px;
@@ -41,37 +21,32 @@
   --chart-cloud-smallest-size: 1.5rem;
 }
 
+/* The paper and the ink on every slide. */
+.slidev-layout {
+  background: var(--palette-background);
+  color: var(--palette-ink);
+}
+
+/* Headings in the theme's serif. */
+.slidev-layout h1 {
+  font-family: var(--font-heading);
+  font-weight: 600;
+}
+
 /* The subtitle (the paragraph after a title): seriph draws it at 50 % opacity, below the venue's text floor. */
 .slidev-layout h1 + p {
   opacity: 1;
-  color: var(--chart-ink-muted);
+  color: var(--palette-muted);
 }
 
 /* A note under a chart, at the size of a chart's headings. */
 .slidev-layout .chart-note {
   font-size: var(--chart-heading-size);
-  color: var(--chart-ink);
+  color: var(--palette-ink);
 }
 
 /* A bulleted list in a slide's text. Slidev's base list (.slidev-layout ul) has square bullets. */
 .slidev-layout .disc-list {
   padding-left: 1.5rem;
   list-style: disc;
-}
-
-html.dark {
-  --chart-ink: #dddddd;
-  --chart-ink-muted: #a7adb3;
-  --chart-rule: #5c6268;
-  --chart-box: #23272b;
-  --chart-surface: #121212;
-  --chart-bar: #3987e5;
-  --chart-approach-1: #184f95;
-  --chart-approach-2: #2a78d6;
-  --chart-approach-3: #6da7ec;
-  --chart-approach-4: #b7d3f6;
-  --chart-approach-1-text: #ffffff;
-  --chart-approach-2-text: #ffffff;
-  --chart-approach-3-text: #121212;
-  --chart-approach-4-text: #121212;
 }

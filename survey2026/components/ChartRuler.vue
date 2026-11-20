@@ -20,13 +20,13 @@ defineProps<{ ticks: readonly Tick[]; max: number }>()
   position: relative;
   /* The tick labels hang below the line, on one line. */
   height: calc(var(--chart-small-size) * 1.25 + 8px);
-  border-top: 1px solid var(--chart-rule);
+  border-top: 1px solid var(--palette-neutral);
 }
 .chart-tick {
   position: absolute;
   top: 0;
   height: 6px;
-  border-left: 1px solid var(--chart-rule);
+  border-left: 1px solid var(--palette-neutral);
 }
 .chart-tick-label {
   position: absolute;
@@ -36,6 +36,6 @@ defineProps<{ ticks: readonly Tick[]; max: number }>()
   transform: translateX(-50%);
   font-size: var(--chart-small-size);
   line-height: 1.25;
-  color: var(--chart-ink-muted);
+  color: var(--palette-muted);
 }
 </style>

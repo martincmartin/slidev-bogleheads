@@ -1,9 +1,12 @@
 // The room-light model of docs/venue.md: room light adds a flare F (in units of
 // the projector's white) to each colour, in linear light. The floors that a
-// colour must hold at the design flare, and the colour difference of two
-// colours in the room. lib/venue.test.ts applies them to styles/index.css.
+// colour must hold at the design flare. lib/venue.test.ts applies them to the
+// theme's colours (../theme/palette.css).
 
-/** The room light that the deck is designed for, measured at the venue (docs/venue.md). */
+/**
+ * The room light that the deck is designed for: a choice within the venue's
+ * measured range (~/Develop/slidev/calibration/docs/results.md; docs/venue.md).
+ */
 export const DESIGN_FLARE = 0.3
 
 /**
@@ -19,18 +22,17 @@ export interface Role {
 }
 
 export const TEXT: Role = { name: 'text', wcagFloor: 4.5, ceilingShare: 0.9 }
-/** Text of 24 px or more, or bold text of 18.7 px or more. */
-export const LARGE_TEXT: Role = { name: 'large text', wcagFloor: 3, ceilingShare: 0.9 }
 /** A mark that carries data: a wedge, a bar, a dot, a ruler. */
 export const MARK: Role = { name: 'mark', wcagFloor: 3, ceilingShare: 0.75 }
 
 /**
- * The smallest colour difference (CIE76, in the room) between two colours of
- * small marks that a viewer must tell apart at a glance. Provisional: two
- * level colours 27 apart did not separate at a glance on a laptop. The
- * calibration deck's dots slide gives a measured value (docs/venue.md).
+ * The least contrast of each level of an ordered scale (a pie, a dot plot),
+ * and of the data colour (bars), against the background, at the design flare:
+ * the theme's rule, so that the faintest level stays visible
+ * (tasks/2026-11-20-theme/PLAN.md). Not a floor of docs/venue.md: small marks
+ * are still to be measured in the venue.
  */
-export const SMALL_MARK_DELTA_E = 30
+export const LEVEL_FLOOR = 1.3
 
 /** WCAG relative luminance of a colour written as #rrggbb. */
 export function relativeLuminance(hex: string): number {
@@ -52,29 +54,6 @@ export function ceiling(flare: number): number {
 /** The contrast that a colour in `role` must reach at `flare`. */
 export function floor(role: Role, flare: number): number {
   return Math.min(role.wcagFloor, role.ceilingShare * ceiling(flare))
-}
-
-/**
- * The CIE76 difference of two colours in the room: `flare` is added to each
- * in linear light, and CIELAB is taken against the room's white (1 + flare).
- */
-export function roomDeltaE(first: string, second: string, flare: number): number {
-  const [l1, a1, b1] = roomLab(first, flare)
-  const [l2, a2, b2] = roomLab(second, flare)
-  return Math.hypot(l1 - l2, a1 - a2, b1 - b2)
-}
-
-function roomLab(hex: string, flare: number): readonly [number, number, number] {
-  const lit = (channel: number) => (channel + flare) / (1 + flare)
-  const [linearRed, linearGreen, linearBlue] = linearRgb(hex)
-  const red = lit(linearRed)
-  const green = lit(linearGreen)
-  const blue = lit(linearBlue)
-  const x = (0.4124 * red + 0.3576 * green + 0.1805 * blue) / 0.95047
-  const y = 0.2126 * red + 0.7152 * green + 0.0722 * blue
-  const z = (0.0193 * red + 0.1192 * green + 0.9505 * blue) / 1.08883
-  const f = (t: number) => (t > 0.008856 ? Math.cbrt(t) : 7.787 * t + 16 / 116)
-  return [116 * f(y) - 16, 500 * (f(x) - f(y)), 200 * (f(y) - f(z))]
 }
 
 function linearRgb(hex: string): readonly [number, number, number] {

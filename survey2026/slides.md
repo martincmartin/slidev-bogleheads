@@ -1,14 +1,17 @@
 ---
 theme: seriph
 title: Boston Bogleheads 2026 Survey Results
-# The venue's projector is 1920 × 1200: see docs/venue.md.
+# The ratio of the venue's projector: see docs/venue.md.
 aspectRatio: 16/10
-# Offline: PT Serif comes from @fontsource/pt-serif (styles/index.css), not
-# from Google. The deck has no monospaced text; Courier New is on macOS and
-# Windows.
+# The shared theme is light only (../docs/theme.md): the deck does not follow
+# the laptop's dark mode.
+colorSchema: light
+# Offline: Inter and Source Serif 4 come from Fontsource (styles/index.css),
+# not from Google. The deck has no monospaced text; Courier New is on macOS
+# and Windows.
 fonts:
-  sans: PT Serif
-  serif: PT Serif
+  sans: Inter
+  serif: Source Serif 4
   mono: Courier New
   provider: none
 favicon: "data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Crect width='16' height='16' rx='3' fill='%231c5cab'/%3E%3C/svg%3E"
@@ -246,7 +249,7 @@ import { TALK_FORMAT } from './lib/survey-form.ts'
   margin-top: 2.5rem;
   padding-left: 2rem;
   font-size: 1.6rem;
-  color: var(--chart-ink);
+  color: var(--palette-ink);
 }
 .heard li {
   line-height: 1.35;
@@ -329,27 +332,28 @@ import { positiveCount, positiveText, respondentCount } from './lib/slides.ts'
   gap: 1rem;
 }
 .volunteer-number {
+  font-family: var(--font-heading);
   font-size: 6rem;
-  font-weight: 700;
+  font-weight: 600;
   line-height: 1;
-  color: var(--chart-ink);
+  color: var(--palette-accent);
 }
 .volunteer-text {
   font-size: 1.4rem;
   line-height: 1.3;
-  color: var(--chart-ink);
+  color: var(--palette-ink);
 }
 .volunteer-detail {
   display: block;
-  color: var(--chart-ink-muted);
+  color: var(--palette-muted);
 }
 .volunteer-note {
   margin-top: 2.5rem;
   font-size: 1.4rem;
-  color: var(--chart-ink);
+  color: var(--palette-ink);
 }
 .volunteer-lead {
-  font-weight: 700;
+  font-weight: 600;
 }
 .volunteer-sizes {
   margin: 0.3rem 0 0;

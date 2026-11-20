@@ -2,26 +2,23 @@
 
 This doc covers the room and the projector that the deck is shown with, and
 what they require of the slides: the aspect ratio, the measured room light,
-the floor that each colour must hold and its check, and the placeholder
-theme. Read it before you change the aspect ratio, a colour, a text size,
-the colour scheme or the theme. Tasks:
-`tasks/2026-11-17-venue/`.
+the floor that each colour must hold and its check, and how the deck uses
+the shared theme. Read it before you change the aspect ratio, a colour, a
+text size, the colour scheme or the theme. Tasks:
+`tasks/2026-11-17-venue/`, `tasks/2026-11-20-theme/`.
 
 ## The venue
 
-The current venue, as an example of what the rules below serve: the Boston
-Bogleheads meet in a public library meeting room, at 10:30 on a Saturday.
-The lights are on, and the windows are not shaded, but direct sun does not
-come in. The projector is a Panasonic PT-RZ570, 1920 × 1200 (16:10).
-
-The room light was measured on 2026-11-18 with the calibration deck
-(`~/Develop/slidev/calibration`; how to measure is in its
-`docs/measuring.md`). The readings and their analysis are in the task. The
-screen size and the distance to the back row are not known yet.
+The deck is for the Boston Bogleheads venue. What the venue is, and what
+was measured there (the projector, the room light, the step wedge), is in
+the calibration repository: `~/Develop/slidev/calibration/docs/results.md`, "Boston Bogleheads
+venue", with the runs that it cites. This doc holds the deck's decisions
+that use those results, and cites them; it does not copy them.
 
 ## Aspect ratio
 
-The headmatter of `slides.md` sets `aspectRatio` to the projector's ratio.
+The headmatter of `slides.md` sets `aspectRatio` to the ratio of the
+venue's projector.
 At 16:10 the canvas is 980 × 612.5 CSS px. The chart components lay out in
 CSS px on this canvas (`docs/charts.md`).
 
@@ -38,9 +35,9 @@ $(1.05 + F) / (0.05 + F)$, for example 6.0:1 at $F = 0.15$ and 3.9:1 at
 $F = 0.3$. The model comes from the STEM talks' `docs/legibility.md`
 (`~/Develop/slidev/stem`).
 
-The design flare is the measured flare of the venue: `DESIGN_FLARE` in
-`lib/venue.ts`. The pairs of readings gave $F$ from 0.24 to 0.34, and the
-daylight changed during the visit (see the task).
+The design flare, `DESIGN_FLARE` in `lib/venue.ts`, is a choice within
+the venue's measured range of $F$ (`~/Develop/slidev/calibration/docs/results.md`): near its top, since daylight
+changes during a meeting.
 
 ## The floors
 
@@ -65,25 +62,35 @@ So, in this room, text is near black, and a lighter grey is not a way to
 make text less important: use size, weight or position. A data mark is
 mid-dark or darker.
 
-**Small marks.** The colours of marks that a viewer must tell apart at a
-glance (the dots of a dot plot) differ by at least `SMALL_MARK_DELTA_E` in
-the room: CIE76, with the flare added in linear light, against the room's
-white. The value is provisional: two level colours 27 apart (on a laptop)
-did not separate at a glance. The calibration deck's dots slide measures it
-at the venue. This rule rules out a ramp of one hue for the four levels: in
-this room, no ramp keeps four levels that far apart (see the task). Large
-touching areas (the wedges of a pie) separate with much less.
+**The levels of an ordered scale** (the four preferred levels, on the pie
+and the dot plot) are the theme's sequential colours. They do not hold the
+mark floor: each must be 1.3:1 or more against the background
+(`LEVEL_FLOOR`), and darker than the level before. In this room four levels
+of one colour family cannot be told apart at a glance as small dots; the
+user chose this ramp with that known, until small marks are measured in
+the venue (`../tasks/2026-11-18-theme/PLAN.md`, 2026-11-20; the rule for
+small marks: `~/Develop/slidev/calibration/docs/results.md`, "Small marks"). Large touching
+areas (the wedges of a pie) separate with much less.
 
-**The check.** `lib/venue.test.ts` (part of `pnpm test`) reads the
-light-mode colours in `styles/index.css`, and checks each against its floor
-and the level colours against each other. To use a colour in a new place,
-add the use to its list.
+**The accent** (amber) is under the large-text floor by choice: in this
+room no colour both holds it and looks different from the ink (the same
+task). Use it only for large text, such as a large number.
 
-The dark-mode colours are not checked against the room.
+**The check.** `lib/venue.test.ts` (part of `pnpm test`) reads the theme's
+colours in `../theme/palette.css`, and checks each against its floor, and the
+levels and the data colour (bars, large areas like wedges) against
+`LEVEL_FLOOR`, and the levels' order. To use a colour in a new
+place, add the use to its list.
 
 ## Theme
 
-The headmatter's theme (`slides.md`) is a placeholder. A theme for the deck
-must give colours that pass the check. `styles/index.css` sets the seriph
-theme's title colour (`--slidev-theme-primary`) and draws the subtitle at
-full opacity, because the theme's defaults are under the floors.
+The deck uses the shared theme of the Bogleheads talks
+(`../docs/theme.md`): the paper, the colour roles and the fonts. Its colours
+come from `../theme/palette.css`, which `styles/index.css` imports; the deck
+names a colour only by its role (`--palette-*`). The theme is light only, so
+the headmatter sets `colorSchema: light`.
+
+The headmatter's Slidev theme, seriph, gives only the layouts.
+`styles/index.css` sets its title colour (`--slidev-theme-primary`) to the
+ink, its headings to the theme's serif, and draws its subtitle at full
+opacity, because seriph's defaults are under the floors.

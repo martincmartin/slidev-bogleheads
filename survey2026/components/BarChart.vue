@@ -67,14 +67,14 @@ const valueText = (value: number): string =>
 }
 .bar {
   flex: none;
-  background: var(--chart-bar);
+  background: var(--palette-data);
   height: var(--chart-bar-height, 1.6rem);
   border-radius: 0 4px 4px 0;
 }
 .bar-value {
   font-size: var(--chart-heading-size);
   font-variant-numeric: tabular-nums;
-  color: var(--chart-ink);
+  color: var(--palette-ink);
 }
 .bar-ruler,
 .bar-ruler-label {
@@ -88,6 +88,6 @@ const valueText = (value: number): string =>
   padding-right: 2.5em;
   font-size: var(--chart-small-size);
   line-height: 1.25;
-  color: var(--chart-ink-muted);
+  color: var(--palette-muted);
 }
 </style>

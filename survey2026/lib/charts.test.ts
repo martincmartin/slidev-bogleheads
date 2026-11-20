@@ -61,15 +61,18 @@ test('layoutPie rejects a sum of 0 and a negative value', () => {
   assert.throws(() => layoutPie([3, -1], GEOMETRY), /positive sum/)
 })
 
-test('layoutPie puts a value inside its wedge if the value box fits, else outside', () => {
-  // Centre (400, 200), radius 100. A half pie: the value is at 60% of the radius, at 3 o'clock.
+test('layoutPie puts each value just outside the rim, and the leader from its edge', () => {
+  // Centre (400, 200), radius 100. A half pie: "50%" (a box of 30 × 20) at 3 o'clock, outside the rim.
   const [half] = layoutPie([1, 1], GEOMETRY)
-  assert.deepEqual(half?.value, { text: '50%', center: { x: 460, y: 200 }, inside: true })
-  // A wedge of 3.6° ("4%", a box of 20 × 20): too thin for the box, so the value is outside the rim.
+  assert.ok(half)
+  const halfReach = Math.hypot(30, 20) / 2
+  assert.equal(half.value.text, '50%')
+  assert.ok(Math.abs(half.value.center.x - (400 + 100 + 6 + halfReach)) < 1e-9)
+  assert.ok(Math.abs(half.value.center.y - 200) < 1e-9)
+  // A wedge of 3.6° ("4%", a box of 20 × 20): also outside the rim.
   const [thin] = layoutPie([1, 24], GEOMETRY)
   assert.ok(thin)
   const reach = Math.hypot(20, 20) / 2
-  assert.equal(thin.value.inside, false)
   assert.equal(
     Math.round(Math.hypot(thin.value.center.x - 400, thin.value.center.y - 200)),
     Math.round(100 + 6 + reach),
@@ -81,11 +84,11 @@ test('layoutPie puts a value inside its wedge if the value box fits, else outsid
   assert.ok(Math.abs(along.x * toLabel.y - along.y * toLabel.x) < 1e-6, 'on the line')
   assert.ok(along.x * toLabel.x + along.y * toLabel.y > 0, 'towards the label')
   assert.ok(Math.abs(along.x) > 10 || Math.abs(along.y) > 10, 'outside the box')
-  // A wedge of 36° ("10%"): the box fits inside, further out than 60% of the radius.
-  const [narrow] = layoutPie([1, 9], GEOMETRY)
-  assert.equal(narrow?.value.inside, true)
-  // A single value: in the centre.
-  assert.deepEqual(layoutPie([4], GEOMETRY)[0]?.value, { text: '100%', center: { x: 400, y: 200 }, inside: true })
+})
+
+test('layoutPie rejects a geometry where a value runs into its label column', () => {
+  // A value at 3 o'clock needs radius + 6 + its half diagonal + half its width, then 6, before the column.
+  assert.throws(() => layoutPie([1, 1], { ...GEOMETRY, labelWidth: 280 }), /runs .* into the right label column/)
 })
 
 test('formatShare rounds to a whole percentage', () => {

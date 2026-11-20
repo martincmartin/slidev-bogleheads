@@ -21,4 +21,10 @@ function summarizeOnChange(): Plugin {
   }
 }
 
-export default defineConfig({ plugins: [summarizeOnChange()] })
+export default defineConfig({
+  plugins: [summarizeOnChange()],
+  // The theme's colours are shared by the talks, in ../theme/palette.css
+  // (styles/index.css imports it). The dev server serves only the deck's own
+  // directory unless it is allowed more; Slidev adds this list to its own.
+  server: { fs: { allow: ['../theme'] } },
+})

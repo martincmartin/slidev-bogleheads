@@ -81,7 +81,7 @@ const clickOf = (item: DotSeries): number => {
   column-gap: 1.25rem;
   row-gap: 0.25rem;
   font-size: var(--chart-small-size);
-  color: var(--chart-ink);
+  color: var(--palette-ink);
 }
 .dot-legend-item {
   display: flex;
@@ -94,7 +94,7 @@ const clickOf = (item: DotSeries): number => {
   border-radius: 50%;
 }
 .dot-legend-count {
-  color: var(--chart-ink-muted);
+  color: var(--palette-muted);
 }
 .dot-grid {
   grid-column: 2;
@@ -105,7 +105,7 @@ const clickOf = (item: DotSeries): number => {
   position: absolute;
   top: 0;
   bottom: 0;
-  border-left: 1px solid var(--chart-box);
+  border-left: 1px solid var(--palette-panel);
 }
 .dot-row {
   position: relative;
@@ -118,6 +118,6 @@ const clickOf = (item: DotSeries): number => {
   height: 12px;
   margin: -6px 0 0 -6px;
   border-radius: 50%;
-  box-shadow: 0 0 0 1.5px var(--chart-surface);
+  box-shadow: 0 0 0 1.5px var(--palette-background);
 }
 </style>

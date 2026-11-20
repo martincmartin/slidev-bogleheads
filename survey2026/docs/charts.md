@@ -16,15 +16,16 @@ change a chart, a chart component or a chart token. Tasks:
 - A click step is a `v-click` on an element. Do not write code that reads the
   click number or the direction: Slidev's export then gives one page for each
   click with no code from us.
-- Colours and text sizes are CSS variables (`--chart-*`) in
-  `styles/index.css`, set for light mode on `:root` and for dark mode on
-  `html.dark`. A component never writes a colour or a text size as a literal.
-  When the deck gets its own theme, set the variables from it. The
-  headmatter's theme is a placeholder (`docs/venue.md`, "Theme").
-- An entity keeps its colour in every chart. Each approach has its colour on
-  the `Approach` object (`lib/survey.ts`), and the colour of text on it
-  (`textColor`): of white and a near-black, the one with the higher contrast.
-  The near-black is the ink in light mode and the surface in dark mode.
+- Colours are the theme's roles (`--palette-*`, `../docs/theme.md`), and
+  text sizes are CSS variables (`--chart-*`) in `styles/index.css`. A
+  component never writes a colour or a text size as a literal. Single-series
+  bars are `--palette-data` (a blue); rulers and leader lines are
+  `--palette-neutral` (a grey).
+- An entity keeps its colour in every chart. Each approach (a preferred
+  level) has its colour on the `Approach` object (`lib/survey.ts`): the
+  theme's sequential colour of its level. No text goes on these colours: in
+  the venue, no text colour holds the floor on most of them
+  (`tasks/2026-11-20-theme/PLAN.md`).
 - A component takes its data as props (the types are in `lib/charts.ts`). A
   slide makes the props with a function in `lib/slides.ts`. A number that the
   user tunes for one slide (for example `top`, the number of talks) is in that
@@ -43,10 +44,10 @@ change a chart, a chart component or a chart token. Tasks:
   shows.
 - `PieChart.vue`: a pie with the first wedge at 12 o'clock, clockwise. All
   wedges show at once. Each item's label and percentage have a `v-click`, so
-  each click shows one more, in the order of the items. The percentage is in
-  the wedge, in the item's `textColor`, if `layoutPie` finds that its text
-  fits. If not, it is just outside the rim, and the leader line starts at
-  it. Each label is in the left or right column, with its heading level with
+  each click shows one more, in the order of the items. The percentage is
+  just outside the rim, and the leader line starts at it. `layoutPie` throws
+  if a percentage would run into a label column: the radius and the label
+  width leave room for one at 3 or 9 o'clock. Each label is in the left or right column, with its heading level with
   the middle of its wedge's edge, and a leader line to the wedge. `layoutPie` moves labels apart when they
   would overlap: its `labelHeight` is the height of the longest label. If you
   change the text sizes, check that labels do not overlap.
@@ -80,8 +81,7 @@ change a chart, a chart component or a chart token. Tasks:
 ## Check a chart
 
 After a change to a chart, export each click and look at every page:
-`pnpm export --format png --output <dir>`, and with `--dark` for dark mode.
-Then run `pnpm build` and `pnpm browsers <dir>`: it saves each click in
+`pnpm export --format png --output <dir>`. Then run `pnpm build` and `pnpm browsers <dir>`: it saves each click in
 Chromium, Firefox and WebKit, and lists page errors and outside requests.
 Before you look, write what each page must show. The first state of the pie
 (no labels) is the one that a stale picture shows most.

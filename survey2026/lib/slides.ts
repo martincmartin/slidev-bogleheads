@@ -97,7 +97,6 @@ export function approachItems(survey: Survey): PieItem[] {
     label: approach.answer,
     value: approach.count,
     color: approach.color,
-    textColor: approach.textColor,
   }))
 }
 

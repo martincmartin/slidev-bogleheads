@@ -1,17 +1,7 @@
 import assert from 'node:assert/strict'
 import { readFileSync } from 'node:fs'
 import { test } from 'node:test'
-import {
-  ceiling,
-  DESIGN_FLARE,
-  floor,
-  LARGE_TEXT,
-  MARK,
-  roomContrast,
-  roomDeltaE,
-  SMALL_MARK_DELTA_E,
-  TEXT,
-} from './venue.ts'
+import { ceiling, DESIGN_FLARE, floor, LEVEL_FLOOR, MARK, relativeLuminance, roomContrast, TEXT } from './venue.ts'
 import type { Role } from './venue.ts'
 
 test('the ceiling is the contrast of black on white in the room', () => {
@@ -26,58 +16,79 @@ test('a floor is the WCAG floor, but never more than its share of the ceiling', 
   assert.equal(floor(MARK, 0), 3)
 })
 
-test('room light makes colours closer', () => {
-  assert.equal(roomDeltaE('#3987e5', '#3987e5', 0.3), 0)
-  assert.ok(roomDeltaE('#86b6ef', '#3987e5', 0.3) < roomDeltaE('#86b6ef', '#3987e5', 0))
-})
-
-/** The light-mode tokens of styles/index.css (its :root block), by name. */
-function lightTokens(): ReadonlyMap<string, string> {
-  const css = readFileSync(new URL('../styles/index.css', import.meta.url), 'utf8')
+/**
+ * The theme's colours (../theme/palette.css, its :root block), by role. A role
+ * whose value is another role, var(--palette-<role>), gets that role's colour.
+ */
+function paletteColours(): ReadonlyMap<string, string> {
+  const css = readFileSync(new URL('../../theme/palette.css', import.meta.url), 'utf8')
   const block = /:root\s*\{([^}]*)\}/.exec(css)?.[1]
   if (block === undefined) {
-    throw new Error('styles/index.css has no :root block')
+    throw new Error('theme/palette.css has no :root block')
   }
-  return new Map(
-    [...block.matchAll(/--([\w-]+):\s*(#[0-9a-f]{6})\b/gi)].map((match) => [match[1] ?? '', match[2] ?? '']),
+  const values = new Map(
+    [...block.matchAll(/--palette-([\w-]+):\s*([^;]+);/g)].map((match) => [match[1] ?? '', (match[2] ?? '').trim()]),
   )
+  const resolve = (role: string, seen: readonly string[]): string => {
+    const value = values.get(role)
+    if (value === undefined || seen.includes(role)) {
+      throw new Error(`theme/palette.css: --palette-${role} is missing or refers to itself`)
+    }
+    const reference = /^var\(--palette-([\w-]+)\)$/.exec(value)?.[1]
+    return reference === undefined ? value : resolve(reference, [...seen, role])
+  }
+  return new Map([...values.keys()].map((role) => [role, resolve(role, [])]))
 }
 
-const tokens = lightTokens()
-function token(name: string): string {
-  const value = tokens.get(name)
-  if (value === undefined) {
-    throw new Error(`styles/index.css :root has no --${name} as #rrggbb`)
+const palette = paletteColours()
+function colour(role: string): string {
+  const value = palette.get(role)
+  if (value === undefined || !/^#[0-9a-f]{6}$/i.test(value)) {
+    throw new Error(`theme/palette.css :root has no --palette-${role} as #rrggbb`)
   }
   return value
 }
 
-const LEVELS = [1, 2, 3, 4].map((level) => `chart-approach-${String(level)}`)
-
-/** Each colour of the light mode, what it does, and what it is seen on. */
+/**
+ * Each colour that has a floor, what it does, and what it is seen on. Not
+ * here: the accent, which is under the large-text floor by choice (in this
+ * room no colour both holds it and looks different from the ink:
+ * ../tasks/2026-11-18-theme/PLAN.md), and the panel, which only separates
+ * an area.
+ */
 const USES: readonly { readonly colour: string; readonly on: string; readonly role: Role }[] = [
-  { colour: 'chart-ink', on: 'chart-surface', role: TEXT },
-  { colour: 'chart-ink-muted', on: 'chart-surface', role: TEXT },
-  { colour: 'slidev-theme-primary', on: 'chart-surface', role: LARGE_TEXT },
-  { colour: 'chart-rule', on: 'chart-surface', role: MARK },
-  { colour: 'chart-bar', on: 'chart-surface', role: MARK },
-  ...LEVELS.map((level) => ({ colour: level, on: 'chart-surface', role: MARK })),
-  ...LEVELS.map((level) => ({ colour: `${level}-text`, on: level, role: LARGE_TEXT })),
+  { colour: 'ink', on: 'background', role: TEXT },
+  { colour: 'muted', on: 'background', role: TEXT },
+  { colour: 'neutral', on: 'background', role: MARK },
 ]
 
 for (const use of USES) {
-  test(`--${use.colour} on --${use.on} holds the ${use.role.name} floor at the design flare`, () => {
-    const contrast = roomContrast(token(use.colour), token(use.on), DESIGN_FLARE)
+  test(`--palette-${use.colour} on --palette-${use.on} holds the ${use.role.name} floor at the design flare`, () => {
+    const contrast = roomContrast(colour(use.colour), colour(use.on), DESIGN_FLARE)
     const needed = floor(use.role, DESIGN_FLARE)
     assert.ok(contrast >= needed, `${contrast.toFixed(2)}:1, needs ${needed.toFixed(2)}:1`)
   })
 }
 
-test('the level colours differ enough in the room to tell small marks apart', () => {
-  for (const [index, first] of LEVELS.entries()) {
-    for (const second of LEVELS.slice(index + 1)) {
-      const difference = roomDeltaE(token(first), token(second), DESIGN_FLARE)
-      assert.ok(difference >= SMALL_MARK_DELTA_E, `--${first} and --${second}: ${difference.toFixed(1)}`)
-    }
+const LEVELS = [1, 2, 3, 4].map((level) => `sequential-${String(level)}`)
+
+// The bars are large areas, like the wedges of a pie: they need the level floor, not the mark floor.
+test('--palette-data, the colour of bars, is visible on the background', () => {
+  const contrast = roomContrast(colour('data'), colour('background'), DESIGN_FLARE)
+  assert.ok(contrast >= LEVEL_FLOOR, `${contrast.toFixed(2)}:1, needs ${String(LEVEL_FLOOR)}:1`)
+})
+
+test('each level of the ordered scale is visible on the background, and darker than the one before', () => {
+  const background = colour('background')
+  for (const level of LEVELS) {
+    const contrast = roomContrast(colour(level), background, DESIGN_FLARE)
+    assert.ok(contrast >= LEVEL_FLOOR, `--palette-${level}: ${contrast.toFixed(2)}:1, needs ${String(LEVEL_FLOOR)}:1`)
+  }
+  for (const [index, level] of LEVELS.slice(1).entries()) {
+    const before = LEVELS[index] ?? ''
+    assert.ok(
+      relativeLuminance(colour(level)) < relativeLuminance(colour(before)),
+      `--palette-${level} is not darker than --palette-${before}`,
+    )
   }
 })
