@@ -515,3 +515,7 @@ the projector's weak blue made pure blue look purple.
 reason given above for rejecting a brighter headline navy was wrong: "blue
 is for data" holds for graphics (lines, dots, bars, illustrations), not for
 text. The user still prefers the subtle navy.
+
+2026-11-20: the user rejects green for a second reason: it looks odd in a
+talk about finance. The criteria of the colour choices, each with its kind
+and source, are now in `../../docs/theme.md`, "How the colours are chosen".

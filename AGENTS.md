@@ -5,7 +5,7 @@ Slidev talks for the Boston Bogleheads, and the theme that they share.
 ## Read before you act
 
 - Before you write a headline, lay out a slide, use a colour or a font in a
-  talk, or change the theme: `docs/theme.md`.
+  talk, or change or choose a theme colour: `docs/theme.md`.
 - Before you use a measurement of a venue (room light, the projector, what
   the eye can tell apart): `~/Develop/slidev/calibration/docs/results.md`.
   Measurements live there; this repository holds only the decisions that

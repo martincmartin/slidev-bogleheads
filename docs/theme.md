@@ -1,9 +1,10 @@
 # Theme
 
 The shared theme of the Bogleheads talks: the visual style (headlines,
-layout), the colour roles and the rule for using them, and the fonts. Read
-this before you write a slide's headline or lay out a slide, use a colour or
-a font in a talk, or change the theme. Tasks: `../tasks/2026-11-18-theme/`
+layout), the colour roles and the rule for using them, the criteria for
+choosing a colour and where each comes from, and the fonts. Read this before
+you write a slide's headline or lay out a slide, use a colour or a font in a
+talk, or change or choose a theme colour. Tasks: `../tasks/2026-11-18-theme/`
 (the choice of style, colours and fonts: options, room numbers, reasons) and
 `../survey2026/tasks/2026-11-20-theme/` (the first talk in the theme, and the
 roles that the room added: muted, neutral, panel).
@@ -76,6 +77,95 @@ The names follow the STEM talks' house theme
 has one job in all the talks. A new role takes the STEM name when the job is
 the same (`panel`); `neutral`, `data` and `sequential` have no STEM
 equivalent.
+
+## How the colours are chosen
+
+The criteria that a colour of the theme must meet, by kind, each with its
+source. Measured: a reading in a venue. Model: a calculation from the
+readings. Judgement: a value chosen where no reading decides it. Preference:
+the user's taste, or what a colour means to the audience. The search scripts
+that apply the criteria are in `../tasks/2026-11-18-theme/search/` and
+`deck/scripts/colours.ts` there; the dated entries of that task's `PLAN.md`
+give the case behind each rule.
+
+### Measured
+
+The venue's room light, the rule for small marks and the step wedge are in
+`~/Develop/slidev/calibration/docs/results.md`. The rule for small marks was
+measured on a laptop, not yet in a venue.
+
+### Model
+
+- Room light adds to each colour in linear light. Contrast is WCAG
+  contrast with that light added (`../survey2026/docs/venue.md`, "Room
+  light", from the STEM talks' `docs/legibility.md`). Separation is the
+  small-mark rule, in CIELAB, with the same light added.
+- The design flare is a judgement within the venue's measured range, near
+  its top, because daylight changes during a meeting (`DESIGN_FLARE`,
+  `../survey2026/lib/venue.ts`).
+
+### Floors (judgement)
+
+`../survey2026/docs/venue.md`, "The floors", gives the floors and their
+check; they hold for every talk in this venue.
+
+- Text, large text and data marks: the WCAG floor, but never more than a
+  share of the best contrast that the room allows. The shares are a
+  judgement.
+- The levels of an ordered scale, and the data colour of bars: `LEVEL_FLOOR`
+  against the background. The value is between a level that the user found
+  too faint and a dot that the user saw clearly.
+- The accent has no floor: in the venue, no colour both holds the
+  large-text floor and looks different from the ink.
+- A panel has no floor.
+
+### Separation (model)
+
+- An ordered scale: the weakest pair of any two levels in the room, not only
+  neighbours, because a dot plot puts any two side by side. This is the
+  score that the ramp searches make as large as they can.
+- Large areas (pie wedges): the step between neighbouring levels. A step of
+  16 separated on the survey's pie.
+- The accent: its balance (its contrast as a share of 3:1, and its
+  separation from the ink, which pull against each other), and its
+  separation from the nearest level, so that it can mark one item on a
+  chart.
+- Colour blindness: the same scores for simulated deuteranopia and
+  protanopia.
+
+### An ordered scale reads as one colour (judgement, from what viewers saw)
+
+A heatmap must look like one colour that grows stronger, not like several
+colours. Each rule comes from a ramp that a viewer saw as several colours:
+
+- Lightness falls at each step, in near-even steps (each step 0.75 to 1.25
+  of the mean step).
+- Hue moves one way only, by 8 degrees or less per step. A step of 30
+  degrees read as a new colour, and a ramp that went yellow, orange, yellow
+  broke the order.
+- Chroma changes by 20 or less per step. It need not rise at each step: a
+  peak at the middle level does not break the sweep.
+- No change of colour name along the ramp: yellow that darkens to brown or
+  olive does not read as one colour.
+- The dark end keeps its colour on a small dot: CIELAB L\* 34 or more and
+  chroma 40 or more. Darker or greyer, it reads as black.
+- The first level is a pale tint of the ramp's colour, not a grey.
+
+### Preference
+
+- Less saturated colours: the source of the chroma caps in the searches.
+  No neon.
+- Blue is the colour of data graphics (bars, dots, lines, illustrations);
+  amber is the point.
+- No purple, lavender, violet or plum (look); no red, crimson or cerise
+  (loss or warning, in a finance talk); no gold (cheesy in a finance
+  talk); no green (odd in a finance talk); no grey for data (dead).
+- The ink is a navy that stays subtle.
+
+Green, yellow and magenta ramps separate better in the venue than the blue
+one. That is not an oversight: they fail the preferences or the one-colour
+rules above (`../tasks/2026-11-18-theme/PLAN.md`, 2026-11-20). Cyan and
+teal separate worse.
 
 ## The fonts
 
