@@ -31,9 +31,13 @@ HTML build, for example on GitHub Pages.
   The steps run at the same time (the `check:*` scripts, `typecheck`, `lint`
   and `test`): none writes what another reads. Nothing type-checks the
   scripts in `slides.md`: Vite removes their types.
-- `pnpm format`: formats the files with Prettier (`.prettierrc.json`), and
-  `slides.md` with `prettier-plugin-slidev`. `tasks/` is not formatted: its
-  records do not change.
+- `pnpm format`: formats the files with Prettier (`.prettierrc.json`):
+  `slides.md` with `prettier-plugin-slidev`, and the other `.md` files with
+  Prettier's Markdown parser. The config names the Markdown parser because
+  the Slidev plugin otherwise claims every `.md` file, and leaves its prose
+  as it is. The config also loads `scripts/prettier-math.ts`, which refuses
+  a Markdown file with `*` in its math: write `\ast`. `tasks/` is not
+  formatted: its records do not change.
 - `pnpm typecheck`: `tsc` (TypeScript 7) for `lib/`, `scripts/` and
   `vite.config.ts`, and `vue-tsc` for `components/`
   (`tsconfig.components.json`).
