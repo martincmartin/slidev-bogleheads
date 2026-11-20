@@ -1,8 +1,11 @@
 # Plan: a shared theme for the Bogleheads talks
 
-Status: fonts chosen (Source Serif 4 + Inter). Comparison deck built (2
-schemes × 4 samples). The photo scheme is dropped. Next: the user looks at the deck
-on a laptop and at the venue, and chooses.
+Status: fonts chosen (Source Serif 4 + Inter). Scheme chosen (2026-11-20),
+to check at the venue: Paper `#faf7f0`, ink `#161616`, accent text amber
+`#bd7300`, and the blue ramp with a pale blue first for ordered charts. The
+Navy scheme, the saffron ramp and the photo scheme are dropped. The
+comparison deck shows the chosen scheme on four samples. The colour roles
+and their names are in `../../docs/theme.md`. Next: check it at the venue.
 
 ## Requirements (from the user, 2026-11-18)
 
@@ -372,3 +375,114 @@ to strongest colour: saffron on paper 0.91, 1.00, 1.25; blue on paper 0.79,
 dark background needs light dots, and a light blue is darker and less
 saturated than a light yellow, so it sits nearer the navy.
 
+2026-11-20: feedback from a viewer: the saffron ramp on Paper (yellow to
+brown) does not read as shades of one colour, as on a heatmap. The same
+viewer saw the blue ramp as a heatmap (not sure about its grey). The saffron
+ramp fails in three ways: the grey and the saffron have almost the same
+lightness (L\* 82 and 80), so the first step is a change of colour; chroma
+is highest at the second level (6, 69, 60, 47), not at the last; and a dark
+yellow has a different colour name (brown). In a quick grid search (not
+kept), warm ramps with heatmap rules (lightness falls in even steps over all
+four levels, chroma never falls, hue moves one way) reach only 0.30 to 0.39
+in the room.
+
+Is blue the best hue on Paper? `search/hue-sweep.ts --sweep` applies the
+Paper & Blue rules in each 30-degree hue window. It gives 0.47 for hue 250
+to 280, the applied blue. Weakest pair in the room (on a laptop):
+
+- Green, hue 105 to 165: 0.61 to 0.62 (0.79 to 0.80), with a neon light end
+  (`#2ce97f`, chroma 78).
+- Yellow to olive, 60 to 105: 0.58 (0.77 to 0.79); the dark end is olive
+  (`#604e01`), the yellow-to-brown problem again.
+- Purple to magenta, 300 to 345: 0.57 to 0.58 (0.86 to 0.88); the user does
+  not want purple.
+- Red to coral, 0 to 60: 0.48 to 0.50.
+- Blue, 240 to 300: 0.44 to 0.51; to 285 it is 0.49, with a periwinkle light
+  end (`#a6b9ff`).
+- Cyan to teal, 165 to 255: 0.32 to 0.41.
+
+The weakest pair is the grey and the lightest colour. A hue that can be both
+light and strongly saturated (green, yellow, magenta: chroma 78 at L\* 82)
+separates it from the grey by colour; the lightest blue is chroma 34 at
+L\* 76. Green's gain goes with a chroma limit: 0.53 at 60 or less, 0.51 at 50
+or less (blue stays at 0.49 to 60). For colour-blind viewers
+(`search/colour-blind.ts`, deuteranopia and protanopia simulated) green is
+worse than blue: 0.43 for deuteranopia at chroma 80 or 60, against 0.47 for
+the applied blue. Four greys to black (`#d1d1d1`, `#a4a4a4`, `#707070`,
+`#000000`) give 0.36: lightness is their only difference. A pale blue in
+place of the grey costs separation: 0.46 at chroma 12, 0.43 at 18, 0.40 at
+24 (`--first-chroma`, hue 270). The user keeps the applied blue ramp for
+ordered charts.
+
+2026-11-20: accent text on Paper, next to the blue ramp. `search/accent-sweep.ts`
+finds, for each hue, the colour with the best balance (the measure of the
+2026-11-18 entry), and scores how far it is from the nearest ramp level (can
+it mark one item on a blue chart?) and, for simulated deuteranopia, from the
+ink. Balance, from the ramp, from the ink with deuteranopia:
+
+- Violet `#5303c7` 104 %, 0.57, 0.89; ultramarine `#0339d1` 100 %, 0.46,
+  0.96: the only colours that pass both the floor and the separation.
+- Plum `#ac02a5` 92 %; red `#d20401` 88 %, 1.03, 0.55; crimson `#d20443`
+  87 %, deuteranopia 0.48; cerise `#c8007f` 87 %, deuteranopia 0.37.
+- Blue `#0964d2` 87 %, 0.21 from the ramp: it cannot mark an item on a blue
+  chart.
+- Burnt orange `#ce4a02` 81 %, 0.99, 0.65; deep orange `#c76300` 76 %, 0.91,
+  0.71; amber `#bd7300` 74 %, 0.85, 0.74; gold `#b17e01` 72 %.
+- Green `#029024` 77 %, 0.94, 0.52; teal `#0b9c7c` 70 %, 0.72, 0.48.
+
+With chroma 60 or less, each loses 5 to 10 points. The Kambayashi yellow
+darkened at its own hue (83 degrees, `--darken`) peaks at 68 % (L\* 55 to
+60, `#b88903`, `#a87d01`); darker, it turns olive-brown and nears the ink.
+The amber is the best dark member of that family because its hue moves 13
+degrees towards orange.
+
+The user rejected violet, ultramarine and plum (look), red, crimson and
+cerise (they read as loss or warning), and gold (cheesy in a finance talk).
+The deck now shows only Paper with the blue ramp, and the six accents left:
+blue, amber, deep orange, burnt orange, green and teal (`deck/comparison.ts`,
+`ACCENTS`). The slides of one kind come together; the dot plot has no
+accent text, so it comes once.
+
+2026-11-20: two muted colours from the user, scored with
+`search/accent-sweep.ts --colour`: ochre `#9c5d0b` 51 % and a muted burnt
+orange `#aa4c26` 55 % (separation from the ink 0.51 and 0.55: in the room
+they read as near-black text). The best balance at the same hue and chroma
+55 (`--chroma-max 55 --hue 68 --hue 48`) is lighter: light ochre `#bd782b`
+72 % (from the ramp 0.80, from the ink with deuteranopia 0.73) and
+terracotta `#ca663d` 74 % (0.86, 0.67). The user dropped the two dark ones;
+the deck adds light ochre and terracotta, eight accents in all.
+
+2026-11-20: the user chose amber `#bd7300` as the accent: balance 74 %, 0.85
+from the nearest ramp blue (it can mark one item on a blue chart), 0.74 from
+the ink with deuteranopia (the best of the trials). To the user it reads as
+orange, not as the "caution" of a traffic light. Asked to rank the trials
+for authority and competence alone, the assistant gave blue, light ochre,
+teal and terracotta, with low confidence: the research on colour meaning is
+thin. The deck now shows only amber.
+
+2026-11-20: a trial ramp for the venue, at the user's request: a pale blue
+first (chroma 12) instead of the blue-grey, from `search/hue-sweep.ts
+--first-chroma 12 --first-hue 270`: `#c3d0e5`, `#93b6fb`, `#067ddf`,
+`#085192`. Weakest pair 0.46 in the room (0.67 on a laptop), against 0.47
+(0.66) for the applied ramp; pie steps 15.6 to 19.8. The viewer who saw the
+blue ramp as a heatmap was not sure about the grey. The ramps are now data
+(`deck/comparison.ts`, `RAMPS`); the dot plot and the pie show each.
+
+2026-11-20: the user chose the pale-blue-first ramp (`#c3d0e5`, `#93b6fb`,
+`#067ddf`, `#085192`), to check at the venue. The deck now shows only it.
+
+The same day: a rule for all talks, at the user's request: a talk names a
+colour only by its role (`../../docs/theme.md`). The roles take the names of
+the STEM talks' house theme (`--palette-background`, `--palette-ink`,
+`--palette-muted`, `--palette-accent`), so that one name has one job in all
+the talks. The ordered ramp is `--palette-sequential-1` to `-4`:
+"sequential" is the data-visualisation name for an ordered scale (ColorBrewer
+has sequential, diverging and qualitative). The deck uses these names.
+
+2026-11-20: the colours moved to `../../theme/palette.css`, the one place for
+the talks; this task's deck keeps its own copy as the record. The survey deck
+now uses the theme (`../../survey2026/tasks/2026-11-20-theme/`). In that
+deck the room added three roles: muted text must hold the text floor
+(`#222222`), chart lines get their own role, neutral (`#555555`, at the mark
+floor), and fills get panel (`#ece8df`). This deck's `#6b6b6b` for lines and
+the tag is under the mark floor.

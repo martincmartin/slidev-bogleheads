@@ -4,42 +4,18 @@
 @import '@fontsource/source-serif-4/600.css';
 
 /*
- * Colour schemes. scripts/colours.ts gives the contrast of each colour in the
- * measured venue (room light F = 0.3), against the floors of the survey
- * deck's docs/venue.md. Text is near black on Paper and white on Navy: in
- * this room, a lighter or a cream text colour falls under the text floor.
+ * The colour scheme: Paper. The roles and their names are in the repository's
+ * docs/theme.md. Each slide sets --palette-accent and the ramp for ordered
+ * charts (--palette-sequential-1 to -4) from comparison.ts (ACCENTS, RAMPS).
+ * scripts/colours.ts gives the contrast of each colour in the measured venue
+ * (room light F = 0.3), against the floors of the survey deck's
+ * docs/venue.md. Text is near black: in this room, a lighter text colour falls
+ * under the text floor.
  */
-.scheme-paper,
-.scheme-paper-blue {
-  --bg: #faf7f0;
-  --ink: #161616;
-  --rule: #6b6b6b;
-  /* Accent text, amber: it falls short of the large-text floor and of the
-     separation from ink by the same share (74 %). */
-  --accent-text: #bd7300;
-  --ramp-1: #c7ccd7;
-  --ramp-2: #ffba41;
-  --ramp-3: #c88127;
-  --ramp-4: #774300;
-}
-/* Trial: blue accent text at the navy's hue (287), the same balance at 87 %,
-   and a blue ramp after the same grey. */
-.scheme-paper-blue {
-  --accent-text: #0964d2;
-  --ramp-2: #95befa;
-  --ramp-3: #4586e3;
-  --ramp-4: #175092;
-}
-
-.scheme-navy {
-  --bg: #14244a;
-  --ink: #ffffff;
-  --rule: #8a93a6;
-  --accent-text: #ffe08a;
-  --ramp-1: #666666;
-  --ramp-2: #a6721a;
-  --ramp-3: #d6aa4b;
-  --ramp-4: #fee17f;
+.scheme-paper {
+  --palette-background: #faf7f0;
+  --palette-ink: #161616;
+  --palette-muted: #6b6b6b;
 }
 
 /* Font pairings: a serif for headlines and numbers, a sans for the rest. */
@@ -54,8 +30,8 @@
   position: relative;
   height: 100%;
   padding: 56px 64px;
-  background: var(--bg);
-  color: var(--ink);
+  background: var(--palette-background);
+  color: var(--palette-ink);
   font-family: var(--font-body);
 }
 .slidev-layout.sample .sample-body {
@@ -63,7 +39,7 @@
 }
 .slidev-layout.sample h1.headline {
   margin: 0;
-  color: var(--ink);
+  color: var(--palette-ink);
   font-family: var(--font-head);
   font-weight: var(--head-weight);
   font-size: calc(44px * var(--head-scale));
@@ -85,16 +61,16 @@
   text-transform: uppercase;
 }
 
-/* The one highlight: accent text (amber on Paper, pale saffron on Navy, large text only). */
+/* The one highlight: accent text, in the slide's trial colour. */
 .slidev-layout.sample .mark {
-  color: var(--accent-text);
+  color: var(--palette-accent);
 }
 
 .slidev-layout.sample .sample-tag {
   position: absolute;
   right: 16px;
   bottom: 10px;
-  color: var(--rule);
+  color: var(--palette-muted);
   font-family: Arial, sans-serif;
   font-size: 12px;
 }

@@ -5,7 +5,7 @@ import { INTEREST_TICKS, LEVELS, TALKS } from '../comparison.ts'
 
 const MAX = INTEREST_TICKS.length - 1
 const percent = (value: number) => `${String((value / MAX) * 100)}%`
-const colour = (index: number) => `var(--ramp-${String(index + 1)})`
+const colour = (index: number) => `var(--palette-sequential-${String(index + 1)})`
 </script>
 
 <template>
@@ -66,7 +66,7 @@ const colour = (index: number) => `var(--ramp-${String(index + 1)})`
 .track {
   position: relative;
   height: 16px;
-  border-bottom: 1px solid var(--rule);
+  border-bottom: 1px solid var(--palette-muted);
 }
 .track .dot {
   position: absolute;

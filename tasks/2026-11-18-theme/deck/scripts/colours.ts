@@ -2,6 +2,8 @@
 // flare. A copy of the survey deck's room model (lib/venue.ts, 2026-11-18),
 // with the two-threshold rule for small marks (its venue task, "The dots
 // calibration"). Usage: node scripts/colours.ts
+import { ACCENTS, RAMPS } from '../comparison.ts'
+
 const FLARE = 0.3
 const ceiling = (1.05 + FLARE) / (0.05 + FLARE)
 const FLOORS = { text: Math.min(4.5, 0.9 * ceiling), large: Math.min(3, 0.9 * ceiling), mark: Math.min(3, 0.75 * ceiling) }
@@ -47,11 +49,14 @@ interface Scheme {
   /** The pie's colours, also the dot plot's: least to most advanced. */
   readonly ramp: readonly string[]
 }
-const SCHEMES: readonly Scheme[] = [
-  { name: 'Paper', background: '#faf7f0', text: '#161616', accentText: ['#bd7300'], ramp: ['#c7ccd7', '#ffba41', '#c88127', '#774300'] },
-  { name: 'Paper & Blue', background: '#faf7f0', text: '#161616', accentText: ['#0964d2'], ramp: ['#c7ccd7', '#95befa', '#4586e3', '#175092'] },
-  { name: 'Navy', background: '#14244a', text: '#ffffff', accentText: ['#ffe08a'], ramp: ['#666666', '#a6721a', '#d6aa4b', '#fee17f'] },
-]
+// The Paper scheme of styles/index.css, with each accent and each ramp of comparison.ts.
+const SCHEMES: readonly Scheme[] = RAMPS.map((ramp) => ({
+  name: `Paper, ${ramp.name}`,
+  background: '#faf7f0',
+  text: '#161616',
+  accentText: ACCENTS.map((accent) => accent.colour),
+  ramp: ramp.colours,
+}))
 
 const verdict = (value: number, floor: number) => `${value.toFixed(2)} (${value >= floor ? 'pass' : 'FAIL'} ${floor.toFixed(2)})`
 console.log(`F ${String(FLARE)}: ceiling ${ceiling.toFixed(2)}`)

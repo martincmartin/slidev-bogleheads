@@ -18,91 +18,37 @@ layout: default
 
 # Bogleheads theme comparison
 
-Each colour scheme, with each font pairing, on four sample slides: title, one number, a dot plot, a pie.
-The tag at the bottom right names the scheme.
+Each accent colour and each ramp on Paper, on four sample slides: title, one number, a dot plot, a pie.
+The slides of one kind come together. Only the dot plot and the pie use a ramp; the dot plot has no accent text.
+The tag at the bottom right names the accent and the ramp.
 
 This file is made by `scripts/make-slides.ts`. Do not edit it.
 
 ---
 layout: sample
-scheme: paper
+accent: amber
 font: source
 kind: title
 ---
 
 ---
 layout: sample
-scheme: paper
+accent: amber
 font: source
 kind: number
 ---
 
 ---
 layout: sample
-scheme: paper
+ramp: pale-blue-first
 font: source
 kind: dots
 ---
 
 ---
 layout: sample
-scheme: paper
-font: source
-kind: pie
----
-
----
-layout: sample
-scheme: paper-blue
-font: source
-kind: title
----
-
----
-layout: sample
-scheme: paper-blue
-font: source
-kind: number
----
-
----
-layout: sample
-scheme: paper-blue
-font: source
-kind: dots
----
-
----
-layout: sample
-scheme: paper-blue
-font: source
-kind: pie
----
-
----
-layout: sample
-scheme: navy
-font: source
-kind: title
----
-
----
-layout: sample
-scheme: navy
-font: source
-kind: number
----
-
----
-layout: sample
-scheme: navy
-font: source
-kind: dots
----
-
----
-layout: sample
-scheme: navy
+accent: amber
+ramp: pale-blue-first
 font: source
 kind: pie
 ---

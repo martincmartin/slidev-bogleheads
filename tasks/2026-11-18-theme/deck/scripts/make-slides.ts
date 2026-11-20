@@ -1,10 +1,12 @@
-// Writes slides.md: a first slide that says how to read the deck, then one
-// slide for each scheme, font pairing and kind of sample, in that order.
+// Writes slides.md: a first slide that says how to read the deck, then for
+// each kind of sample, one slide for each accent colour, ramp and font
+// pairing, so that the choices of one kind are side by side. A kind with no
+// accent text, or with no ramp, does not repeat for that choice.
 // Usage: node scripts/make-slides.ts
 import { writeFile } from 'node:fs/promises'
 import { fileURLToPath } from 'node:url'
 
-import { FONTS, KINDS, SCHEMES } from '../comparison.ts'
+import { ACCENTS, FONTS, KINDS, KINDS_WITH_RAMP, KINDS_WITHOUT_ACCENT, RAMPS } from '../comparison.ts'
 
 const HEADMATTER = `---
 theme: default
@@ -26,18 +28,25 @@ layout: default
 
 # Bogleheads theme comparison
 
-Each colour scheme, with each font pairing, on four sample slides: title, one number, a dot plot, a pie.
-The tag at the bottom right names the scheme.
+Each accent colour and each ramp on Paper, on four sample slides: title, one number, a dot plot, a pie.
+The slides of one kind come together. Only the dot plot and the pie use a ramp; the dot plot has no accent text.
+The tag at the bottom right names the accent and the ramp.
 
 This file is made by \`scripts/make-slides.ts\`. Do not edit it.
 `
 
 export function slides(): string {
   const parts = [HEADMATTER]
-  for (const scheme of SCHEMES) {
-    for (const font of FONTS) {
-      for (const kind of KINDS) {
-        parts.push(`---\nlayout: sample\nscheme: ${scheme.id}\nfont: ${font.id}\nkind: ${kind}\n---\n`)
+  for (const kind of KINDS) {
+    const accents = KINDS_WITHOUT_ACCENT.includes(kind) ? [undefined] : ACCENTS
+    const ramps = KINDS_WITH_RAMP.includes(kind) ? RAMPS : [undefined]
+    for (const accent of accents) {
+      for (const ramp of ramps) {
+        for (const font of FONTS) {
+          const accentLine = accent === undefined ? '' : `accent: ${accent.id}\n`
+          const rampLine = ramp === undefined ? '' : `ramp: ${ramp.id}\n`
+          parts.push(`---\nlayout: sample\n${accentLine}${rampLine}font: ${font.id}\nkind: ${kind}\n---\n`)
+        }
       }
     }
   }

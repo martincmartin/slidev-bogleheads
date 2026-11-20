@@ -10,8 +10,8 @@ const gradient = computed(() => {
   let start = 0
   const stops = LEVELS.map((_level, index) => {
     const end = start + (levelPercent(index) / 100) * 360
-    const colour = `var(--ramp-${String(index + 1)})`
-    const stop = `${colour} ${String(start + GAP / 2)}deg ${String(end - GAP / 2)}deg, var(--bg) ${String(end - GAP / 2)}deg ${String(end + GAP / 2)}deg`
+    const colour = `var(--palette-sequential-${String(index + 1)})`
+    const stop = `${colour} ${String(start + GAP / 2)}deg ${String(end - GAP / 2)}deg, var(--palette-background) ${String(end - GAP / 2)}deg ${String(end + GAP / 2)}deg`
     start = end
     return stop
   })
@@ -36,7 +36,7 @@ function labelParts(index: number): { before: string; accent: string; after: str
       <div class="pie" :style="{ background: gradient }" />
       <ol class="labels">
         <li v-for="(level, index) in LEVELS" :key="level.name">
-          <span class="swatch" :style="{ background: `var(--ramp-${String(index + 1)})` }" />
+          <span class="swatch" :style="{ background: `var(--palette-sequential-${String(index + 1)})` }" />
           <span class="percent">{{ levelPercent(index) }}%</span>
           <span>{{ labelParts(index).before }}<span class="mark">{{ labelParts(index).accent }}</span>{{ labelParts(index).after }}</span>
         </li>

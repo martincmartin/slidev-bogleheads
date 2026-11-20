@@ -1,8 +1,8 @@
-// What the comparison deck compares: each colour scheme, with each font
+// What the comparison deck compares: each accent colour, with each font
 // pairing, on each kind of sample slide. scripts/make-slides.ts writes
-// slides.md from these lists; layouts/sample.vue draws a slide. The colours
-// of each scheme are in styles/index.css, and their room numbers come from
-// scripts/colours.ts.
+// slides.md from these lists; layouts/sample.vue draws a slide. The rest of
+// the Paper scheme is in styles/index.css; the room numbers of each colour
+// come from scripts/colours.ts.
 
 export interface Choice {
   /** The id that slides.md and the CSS classes use. */
@@ -11,6 +11,15 @@ export interface Choice {
   readonly name: string
 }
 
+/** A colour for accent text on Paper (PLAN.md, 2026-11-20). */
+export interface Accent extends Choice {
+  readonly colour: string
+}
+
+/** An ordered ramp for charts, least to most: --palette-sequential-1 to -4 (PLAN.md, 2026-11-20). */
+export interface Ramp extends Choice {
+  readonly colours: readonly [string, string, string, string]
+}
 
 export const FONTS: readonly Choice[] = [
   { id: 'source', name: 'Source Serif 4 + Inter' },
@@ -18,15 +27,21 @@ export const FONTS: readonly Choice[] = [
 
 export const KINDS = ['title', 'number', 'dots', 'pie'] as const
 export type Kind = (typeof KINDS)[number]
+/** The kinds with no accent text: the deck shows each of them once, not once for each accent. */
+export const KINDS_WITHOUT_ACCENT: readonly Kind[] = ['dots']
+/** The kinds that draw the ramp: the deck shows each of them once for each ramp. */
+export const KINDS_WITH_RAMP: readonly Kind[] = ['dots', 'pie']
 
-export const SCHEMES: readonly Choice[] = [
-  { id: 'paper', name: 'Paper & Saffron' },
-  { id: 'paper-blue', name: 'Paper & Blue' },
-  { id: 'navy', name: 'Navy & Saffron' },
+/** The chosen accent (PLAN.md, 2026-11-20). The trials and their numbers are in PLAN.md. */
+export const ACCENTS: readonly Accent[] = [{ id: 'amber', name: 'Amber', colour: '#bd7300' }]
+
+/** The chosen ramp: a pale blue first (chroma 12), then three blues. PLAN.md, 2026-11-20. */
+export const RAMPS: readonly Ramp[] = [
+  { id: 'pale-blue-first', name: 'Pale blue first', colours: ['#c3d0e5', '#93b6fb', '#067ddf', '#085192'] },
 ]
 
 /** Finds a choice by its id, for a slide's frontmatter. Throws if there is none. */
-export function choice(choices: readonly Choice[], id: string): Choice {
+export function choice<T extends Choice>(choices: readonly T[], id: string): T {
   const found = choices.find((item) => item.id === id)
   if (found === undefined) {
     throw new Error(`no choice "${id}"; the choices are ${choices.map((item) => item.id).join(', ')}`)

@@ -4,8 +4,14 @@ Slidev talks for the Boston Bogleheads, and the theme that they share.
 
 ## Read before you act
 
-- Before you choose or change the shared theme (colours, fonts, visual
-  style): `tasks/2026-11-18-theme/PLAN.md`, until the theme has its own doc.
+- Before you use a colour or a font in a talk, or change a theme colour or
+  font: `docs/theme.md`.
+- Before you use a measurement of a venue (room light, the projector, what
+  the eye can tell apart): `~/Develop/slidev/calibration/docs/results.md`.
+  Measurements live there; this repository holds only the decisions that
+  use them, and cites them.
+- Before you change the theme's visual style (layout, headlines):
+  `tasks/2026-11-18-theme/PLAN.md`, until the theme's doc covers it.
 - Before you edit a deck: the `slidev-practices` skill.
 - Before you write TypeScript: the `typescript-practices` skill.
 - Before you start work that changes files, make a worktree, or commit:
@@ -15,6 +21,7 @@ Slidev talks for the Boston Bogleheads, and the theme that they share.
 
 - `tasks/`: one directory for each decision, with its evidence.
 - `docs/`: the docs for all talks.
+- `theme/`: what the talks share: `palette.css`, the colours.
 - `survey2026/`: the 2026 survey talk, a project of its own (its
   `AGENTS.md`).
 
