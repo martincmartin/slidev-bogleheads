@@ -1,0 +1,14 @@
+ink now                #161616  L*  7 hue 297  contrast F0.3 3.58 F0.15 5.44  chroma laptop  0 F0.15  0 F0.3  0  ΔE from ink: laptop  0 F0.15  0 F0.3  0
+pure black             #000000  L*  0 hue   0  contrast F0.3 3.66 F0.15 5.66  chroma laptop  0 F0.15  0 F0.3  0  ΔE from ink: laptop  7 F0.15  1 F0.3  1
+most navy, hue 250     #00273a  L* 14 hue 253  contrast F0.3 3.49 F0.15 5.20  chroma laptop 17 F0.15  4 F0.3  3  ΔE from ink: laptop 18 F0.15  5 F0.3  3
+most navy, hue 260     #002840  L* 15 hue 262  contrast F0.3 3.47 F0.15 5.17  chroma laptop 19 F0.15  6 F0.3  4  ΔE from ink: laptop 21 F0.15  6 F0.3  4
+most navy, hue 270     #002745  L* 15 hue 271  contrast F0.3 3.47 F0.15 5.17  chroma laptop 22 F0.15  7 F0.3  4  ΔE from ink: laptop 24 F0.15  7 F0.3  5
+most navy, hue 280     #00254c  L* 15 hue 281  contrast F0.3 3.48 F0.15 5.18  chroma laptop 28 F0.15  9 F0.3  6  ΔE from ink: laptop 29 F0.15  9 F0.3  6
+most navy, hue 290     #002258  L* 15 hue 290  contrast F0.3 3.48 F0.15 5.18  chroma laptop 38 F0.15 13 F0.3  9  ΔE from ink: laptop 39 F0.15 13 F0.3  9
+most navy, hue 300     #00196f  L* 15 hue 300  contrast F0.3 3.48 F0.15 5.18  chroma laptop 59 F0.15 22 F0.3 15  ΔE from ink: laptop 59 F0.15 22 F0.3 15
+navy #14244a           #14244a  L* 15 hue 287  contrast F0.3 3.47 F0.15 5.16  chroma laptop 27 F0.15  8 F0.3  5  ΔE from ink: laptop 28 F0.15  9 F0.3  6
+navy #1b2a4a           #1b2a4a  L* 17 hue 283  contrast F0.3 3.43 F0.15 5.05  chroma laptop 22 F0.15  8 F0.3  5  ΔE from ink: laptop 25 F0.15  8 F0.3  5
+navy #0f1c33           #0f1c33  L* 10 hue 281  contrast F0.3 3.54 F0.15 5.34  chroma laptop 17 F0.15  4 F0.3  2  ΔE from ink: laptop 17 F0.15  4 F0.3  2
+midnight #101b30       #101b30  L* 10 hue 281  contrast F0.3 3.55 F0.15 5.36  chroma laptop 16 F0.15  3 F0.3  2  ΔE from ink: laptop 16 F0.15  3 F0.3  2
+candidate              #122040  L* 13 hue 286  contrast F0.3 3.51 F0.15 5.25  chroma laptop 23 F0.15  6 F0.3  4  ΔE from ink: laptop 24 F0.15  6 F0.3  4
+candidate              #111f3c  L* 12 hue 284  contrast F0.3 3.52 F0.15 5.28  chroma laptop 21 F0.15  5 F0.3  4  ΔE from ink: laptop 22 F0.15  6 F0.3  4

@@ -1,6 +1,6 @@
 import assert from 'node:assert/strict'
 import { test } from 'node:test'
-import { clicksFromOrder, formatShare, layoutPie, scaleFraction, stackLabels } from './charts.ts'
+import { clicksFromOrder, formatShare, layoutDotLabels, layoutPie, scaleFraction, stackLabels } from './charts.ts'
 
 const GEOMETRY = {
   width: 800,
@@ -33,15 +33,58 @@ test('layoutPie puts each label on the side of its wedge, with its heading level
   )
 })
 
-test('stackLabels moves labels apart as little as it can, and keeps them in bounds', () => {
-  // Two labels that want the same place: the lower one moves down.
-  assert.deepEqual(stackLabels([100, 100], 50, 350), [100, 150])
+test('stackLabels moves colliding labels apart as a group, centred on where they want to be, and keeps them in bounds', () => {
+  // Two labels that want the same place: they move apart equally.
+  const sizes = (count: number): number[] => new Array<number>(count).fill(50)
+  assert.deepEqual(stackLabels([100, 100], sizes(2), 0, 400), [75, 125])
   // The order of the result is the order of the input.
-  assert.deepEqual(stackLabels([300, 10], 50, 350), [300, 10])
-  // A label below maxTop moves up, and pushes the one above it.
-  assert.deepEqual(stackLabels([320, 360], 50, 350), [300, 350])
-  // A label above 0 moves down.
-  assert.deepEqual(stackLabels([-20], 50, 350), [0])
+  assert.deepEqual(stackLabels([300, 10], sizes(2), 0, 400), [300, 10])
+  // A label past the end moves back, and pushes the one before it.
+  assert.deepEqual(stackLabels([320, 360], sizes(2), 0, 400), [300, 350])
+  // A label before the start moves forward.
+  assert.deepEqual(stackLabels([-20], sizes(1), 0, 400), [0])
+  // Labels of different sizes: each starts at the end of the one before it.
+  assert.deepEqual(stackLabels([0, 10, 20], [100, 30, 50], 0, 400), [0, 100, 130])
+})
+
+const DOT_LABELS = { min: -100, max: 600, gap: 10, labelHeight: 30, linePitch: 36, leaderStart: 20, lines: 2 }
+
+test('layoutDotLabels puts labels that fit under their dots on the first line', () => {
+  const places = layoutDotLabels(
+    [
+      { x: 100, width: 80 },
+      { x: 300, width: 80 },
+    ],
+    DOT_LABELS,
+  )
+  assert.deepEqual(places, [
+    { line: 0, left: 60 },
+    { line: 0, left: 260 },
+  ])
+})
+
+test('layoutDotLabels moves crowded labels apart or down, with no leader through a label', () => {
+  const dots = [
+    { x: 100, width: 120 },
+    { x: 140, width: 120 },
+    { x: 180, width: 120 },
+  ]
+  const places = layoutDotLabels(dots, DOT_LABELS)
+  // No two labels on one line overlap.
+  for (const [index, place] of places.entries()) {
+    for (const [otherIndex, other] of places.entries()) {
+      if (otherIndex <= index || other.line !== place.line) continue
+      const [one, two] = [dots[index], dots[otherIndex]]
+      assert.ok(one && two)
+      assert.ok(place.left + one.width + 10 <= other.left || other.left + two.width + 10 <= place.left)
+    }
+  }
+  assert.ok(places.some((place) => place.line === 1))
+})
+
+test('layoutDotLabels throws when the labels cannot fit', () => {
+  const dots = [0, 1, 2, 3].map(() => ({ x: 250, width: 500 }))
+  assert.throws(() => layoutDotLabels(dots, DOT_LABELS), /do not fit/)
 })
 
 test("layoutPie starts the first wedge at 12 o'clock and goes clockwise", () => {

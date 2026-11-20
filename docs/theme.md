@@ -47,14 +47,18 @@ sets `colorSchema: light`.
 ## The roles
 
 - `--palette-background`: the slide field (the paper).
-- `--palette-ink`: body text and headings.
+- `--palette-ink`: body text and headings. A dark navy, not black: more
+  engaging than black on cream, and still at the text floor. It looks navy
+  on a laptop or in a dim room, and near black in the lit room.
 - `--palette-muted`: secondary text (captions, notes, descriptions). In a
-  lit room it must still hold the text floor, so it is nearly ink: make text
-  less important by size, weight or position, not by a lighter grey.
+  lit room it must still hold the text floor, so it is the ink: make text
+  less important by size, weight or position, not by a lighter colour.
 - `--palette-neutral`: chart lines (axes, rulers, leader lines). Not for
   data: a grey bar looks dead.
 - `--palette-data`: data with no order, such as the bars of a single-series
-  chart. Blue is the colour of data, so it is one of the sequential blues.
+  chart. Blue is the colour of data graphics (bars, dots, lines,
+  illustrations), so it is one of the sequential blues. Text is not a
+  graphic: the navy ink does not conflict with it.
 - `--palette-panel`: a fill that separates an area, such as a bubble or a
   gridline. It has no floor.
 - `--palette-accent`: the one emphasised thing on a slide: a large number, a

@@ -9,10 +9,10 @@
 :root {
   /* The paper. */
   --palette-background: #faf7f0;
-  /* Text: 3.58:1, near the room's ceiling. */
-  --palette-ink: #161616;
-  /* Secondary text: 3.50:1. In this room it must be nearly ink. */
-  --palette-muted: #222222;
+  /* Text: a dark navy, 3.51:1 (the text floor is 3.47:1). Navy on a laptop or in a dim room, near black in the lit room. */
+  --palette-ink: #122040;
+  /* Secondary text: in this room it must be nearly ink, so it is the ink. */
+  --palette-muted: var(--palette-ink);
   /* Chart lines (axes, rulers, leader lines): the lightest neutral grey at the mark floor. */
   --palette-neutral: #555555;
   /* A fill that separates an area. */

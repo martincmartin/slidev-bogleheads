@@ -133,8 +133,9 @@ export function layoutPie(values: readonly number[], geometry: PieGeometry): Pie
     const column = wedges.filter((wedge) => sideOf(wedge.middle) === side)
     const tops = stackLabels(
       column.map((wedge) => at(wedge.middle, geometry.radius).y - geometry.headingCenter),
-      geometry.labelHeight,
-      geometry.height - geometry.labelHeight,
+      column.map(() => geometry.labelHeight),
+      0,
+      geometry.height,
     )
     column.forEach((wedge, index) => labelTops.set(wedge, tops[index] ?? 0))
   }
@@ -195,27 +196,188 @@ interface Box {
 }
 
 /**
- * Moves the labels of one column apart, so that each is at least `spacing`
- * below the one above it, and all are between 0 and `maxTop`. Each label
- * moves as little as it can. Returns the tops in the order of `wanted`.
+ * Moves labels on one axis apart (the tops of a pie's column, the left edges
+ * of a dot plot's line of labels), so that no label overlaps the next, and
+ * all are between `min` and `max`. `wanted` is where each label starts, and
+ * `sizes` its extent on the axis. Labels that collide move as one group,
+ * centred on where they want to be: the least total squared movement.
+ * Returns the starts in the order of `wanted`. If the labels are longer
+ * than the space, they still overlap: the caller checks.
  */
-export function stackLabels(wanted: readonly number[], spacing: number, maxTop: number): number[] {
-  const order = wanted.map((top, index) => ({ top, index })).sort((a, b) => a.top - b.top)
-  const tops = order.map((entry) => entry.top)
-  // Down: each label is at least `spacing` below the one above it, and not above 0.
-  tops.forEach((top, index) => {
-    tops[index] = Math.max(top, index === 0 ? 0 : (tops[index - 1] ?? 0) + spacing)
-  })
-  // Up: each label is at least `spacing` above the one below it, and not below maxTop.
-  for (let index = tops.length - 1; index >= 0; index--) {
-    const limit = index === tops.length - 1 ? maxTop : (tops[index + 1] ?? maxTop) - spacing
-    tops[index] = Math.min(tops[index] ?? 0, limit)
+export function stackLabels(wanted: readonly number[], sizes: readonly number[], min: number, max: number): number[] {
+  if (sizes.length !== wanted.length) throw new Error('stackLabels needs one size for each label')
+  const order = wanted
+    .map((start, index) => ({ start, size: sizes[index] ?? 0, index }))
+    .sort((a, b) => a.start - b.start)
+  // A group of labels that touch: its members in order, and where its first label starts.
+  interface Group {
+    readonly members: {
+      readonly start: number
+      readonly size: number
+      readonly index: number
+      readonly offset: number
+    }[]
+    start: number
+    size: number
+  }
+  const place = (group: Group): void => {
+    const mean = group.members.reduce((sum, member) => sum + member.start - member.offset, 0) / group.members.length
+    group.start = Math.max(min, Math.min(mean, max - group.size))
+  }
+  const groups: Group[] = []
+  for (const entry of order) {
+    let group: Group = { members: [{ ...entry, offset: 0 }], start: entry.start, size: entry.size }
+    place(group)
+    // While the group before this one reaches into it, merge the two.
+    for (
+      let before = groups.at(-1);
+      before !== undefined && before.start + before.size > group.start;
+      before = groups.at(-1)
+    ) {
+      groups.pop()
+      const merged: Group = {
+        members: [
+          ...before.members,
+          ...group.members.map((member) => ({ ...member, offset: member.offset + before.size })),
+        ],
+        start: before.start,
+        size: before.size + group.size,
+      }
+      place(merged)
+      group = merged
+    }
+    groups.push(group)
   }
   const result = new Array<number>(wanted.length)
-  order.forEach((entry, sortedIndex) => {
-    result[entry.index] = tops[sortedIndex] ?? 0
-  })
+  for (const group of groups) {
+    for (const member of group.members) result[member.index] = group.start + member.offset
+  }
   return result
+}
+
+/** The space for the direct labels under a dot plot's last row, in CSS px. x is from the left end of the scale. */
+export interface DotLabelGeometry {
+  /** The x range that a label may use: past the scale's left end, it is under the row labels, which end above it. */
+  readonly min: number
+  readonly max: number
+  /** The least space between two labels on one line, and between a label and a leader that passes it. */
+  readonly gap: number
+  /** The height of a label, and the distance from the top of one line of labels to the next. */
+  readonly labelHeight: number
+  readonly linePitch: number
+  /** The distance from the dots' centre down to the top of the first line of labels: where each leader starts. */
+  readonly leaderStart: number
+  /** The most lines of labels. */
+  readonly lines: number
+}
+
+/** A dot to label: its x, and the width of its label. */
+export interface DotToLabel {
+  readonly x: number
+  readonly width: number
+}
+
+/** Where a dot's label goes: its line (0 is the first, under the dots) and its left edge. */
+export interface DotLabelPlace {
+  readonly line: number
+  readonly left: number
+}
+
+interface Segment {
+  readonly from: Point
+  readonly to: Point
+}
+
+/** Whether two segments cross (touching ends do not count). */
+function segmentsCross(one: Segment, other: Segment): boolean {
+  const side = (a: Point, b: Point, c: Point): number => (b.x - a.x) * (c.y - a.y) - (b.y - a.y) * (c.x - a.x)
+  const d1 = side(other.from, other.to, one.from)
+  const d2 = side(other.from, other.to, one.to)
+  const d3 = side(one.from, one.to, other.from)
+  const d4 = side(one.from, one.to, other.to)
+  return d1 * d2 < 0 && d3 * d4 < 0
+}
+
+/** Whether a segment passes through a box, given as its left, right, top and bottom. */
+function segmentHitsBox(segment: Segment, left: number, right: number, top: number, bottom: number): boolean {
+  const { from, to } = segment
+  const low = Math.max(top, Math.min(from.y, to.y))
+  const high = Math.min(bottom, Math.max(from.y, to.y))
+  if (low > high) return false
+  const xAt = (y: number): number =>
+    to.y === from.y ? from.x : from.x + ((to.x - from.x) * (y - from.y)) / (to.y - from.y)
+  const [x1, x2] = [xAt(low), xAt(high)]
+  return Math.max(x1, x2) > left && Math.min(x1, x2) < right
+}
+
+/**
+ * Places the direct labels of a dot plot's last row: each label on one of
+ * `geometry.lines` lines under the dots, joined to its dot by a straight
+ * leader. Tries each assignment of labels to lines, spreads each line with
+ * stackLabels, and keeps the layouts where no labels overlap, and no leader
+ * crosses another leader or another label. Of those, it returns the one
+ * where the labels move least, a line down counting as `linePitch` across.
+ * Throws if no layout fits. Returns the places in the order of `dots`.
+ */
+export function layoutDotLabels(dots: readonly DotToLabel[], geometry: DotLabelGeometry): DotLabelPlace[] {
+  const { gap, labelHeight, linePitch, leaderStart } = geometry
+  let best: { places: DotLabelPlace[]; cost: number } | undefined
+  for (let assignment = 0; assignment < geometry.lines ** dots.length; assignment++) {
+    const lineOf = dots.map((_, index) => Math.floor(assignment / geometry.lines ** index) % geometry.lines)
+    const lefts = new Array<number>(dots.length)
+    for (let line = 0; line < geometry.lines; line++) {
+      const members = dots.flatMap((dot, index) => (lineOf[index] === line ? [{ dot, index }] : []))
+      const starts = stackLabels(
+        members.map(({ dot }) => dot.x - dot.width / 2 - gap / 2),
+        members.map(({ dot }) => dot.width + gap),
+        geometry.min - gap / 2,
+        geometry.max + gap / 2,
+      )
+      members.forEach(({ index }, memberIndex) => (lefts[index] = (starts[memberIndex] ?? 0) + gap / 2))
+    }
+    const boxes = dots.map((dot, index) => {
+      const left = lefts[index] ?? 0
+      const top = leaderStart + (lineOf[index] ?? 0) * linePitch
+      return { left, right: left + dot.width, top, bottom: top + labelHeight }
+    })
+    const leaders = dots.map((dot, index): Segment => {
+      const box = boxes[index]
+      return { from: { x: dot.x, y: 0 }, to: { x: box ? (box.left + box.right) / 2 : dot.x, y: box?.top ?? 0 } }
+    })
+    const fits = boxes.every((box, index) =>
+      boxes.every(
+        (other, otherIndex) =>
+          otherIndex === index ||
+          ((box.right + gap <= other.left + 1e-6 || other.right + gap <= box.left + 1e-6 || box.top !== other.top) &&
+            !segmentHitsBox(
+              leaders[index] ?? { from: { x: 0, y: 0 }, to: { x: 0, y: 0 } },
+              other.left - gap / 2,
+              other.right + gap / 2,
+              other.top,
+              other.bottom,
+            ) &&
+            !segmentsCross(
+              leaders[index] ?? { from: { x: 0, y: 0 }, to: { x: 0, y: 0 } },
+              leaders[otherIndex] ?? { from: { x: 0, y: 0 }, to: { x: 0, y: 0 } },
+            )),
+      ),
+    )
+    if (!fits || boxes.some((box) => box.left < geometry.min - 1e-6 || box.right > geometry.max + 1e-6)) continue
+    const cost = dots.reduce(
+      (sum, dot, index) =>
+        sum + Math.abs((lefts[index] ?? 0) + dot.width / 2 - dot.x) + (lineOf[index] ?? 0) * linePitch,
+      0,
+    )
+    if (best === undefined || cost < best.cost - 1e-9) {
+      best = { places: dots.map((_, index) => ({ line: lineOf[index] ?? 0, left: lefts[index] ?? 0 })), cost }
+    }
+  }
+  if (best === undefined) {
+    throw new Error(
+      `layoutDotLabels: ${String(dots.length)} labels do not fit on ${String(geometry.lines)} lines; allow more lines, or shorter labels`,
+    )
+  }
+  return best.places
 }
 
 /** Whether a wedge of `sweep` radians is the whole circle (one value only), within rounding. */

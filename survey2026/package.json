@@ -4,7 +4,7 @@
   "private": true,
   "scripts": {
     "summarize": "node scripts/summarize.ts",
-    "dev": "node scripts/summarize.ts --if-present && slidev --open",
+    "dev": "node scripts/summarize.ts --if-present && slidev",
     "build": "node scripts/summarize.ts --if-present && slidev build",
     "export": "node scripts/summarize.ts --if-present && slidev export --with-clicks",
     "pdf": "node scripts/summarize.ts --if-present && slidev export --output survey2026.pdf",

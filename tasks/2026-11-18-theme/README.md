@@ -20,6 +20,9 @@ style. See [PLAN.md](PLAN.md).
 - `search/hue-sweep.ts`: the Paper & Blue search for any hue on Paper, or
   for each 30-degree hue window (`--sweep`). Its first lines give the
   options.
+- `search/navy-ink.ts`: for each navy hue, the ink with the most chroma at
+  the text floor, and how navy it looks at three room lights; its output is
+  `search/navy-ink.out.txt`.
 - `search/accent-sweep.ts`: for each hue, the accent-text colour with the
   best balance on Paper, its separation from the blue ramp, and its
   separation from the ink for colour-blind viewers. Its first lines give the

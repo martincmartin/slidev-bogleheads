@@ -50,7 +50,7 @@ const valueText = (value: number): string =>
       </div>
     </template>
     <template v-if="ticks.length > 0">
-      <div class="bar-ruler-label"><slot name="ruler-label" /></div>
+      <div class="bar-ruler-label chart-ruler-label"><slot name="ruler-label" /></div>
       <ChartRuler class="bar-ruler" :ticks="ticks" :max="scaleMax" :style="{ width: scaleWidth }" />
     </template>
   </div>
@@ -87,14 +87,5 @@ const valueText = (value: number): string =>
 .bar-ruler-label {
   align-self: start;
   margin-top: 0.4rem;
-}
-.bar-ruler-label {
-  /* Level with the tick labels: 8 px below the ruler's 1 px line. */
-  padding-top: 9px;
-  /* Room for the left half of the first tick label, which is centred on its tick. */
-  padding-right: 2.5em;
-  font-size: var(--chart-small-size);
-  line-height: 1.25;
-  color: var(--palette-muted);
 }
 </style>

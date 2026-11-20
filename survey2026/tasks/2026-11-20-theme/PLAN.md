@@ -117,3 +117,15 @@ bars), "discussion" (the two discussion formats). "What we heard" and the
 volunteers slide (its numbers are in the accent) have none. Options ranked:
 linked accents (chosen); a headline word only; the accent on the volunteer
 numbers only. The headlines have no full stop: the user rejected it.
+
+2026-11-20: the dot plot has direct labels (`../../../docs/theme.md`,
+"Visual style"), as the user chose: under the Boglehead Basics row (the last
+row, where the dots spread most), with the ruler moved to the top and its
+labels above its line, so that the line is between the labels and the dots.
+Options ranked: labels under the last row with the ruler on top (chosen);
+the ruler at the bottom with the labels between the last row and the ruler
+(two bands of small text, easy to confuse); labels above the last row (the
+Medicare dots are in the way). Each label keeps the legend's full text, the
+name and the size. The least gap between labels is 28 px: the user asked for
+more than the first 14. The labels run Advanced to Foundational, because the
+basics fall with the level; the user accepts that.

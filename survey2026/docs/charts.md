@@ -72,19 +72,30 @@ change a chart, a chart component or a chart token. Tasks:
   to fit more rows.
 - `DotPlot.vue`: rows on one scale (for example one row for each talk),
   with one dot for each series (for example each level group), all on the
-  row's line. A legend above names the series and their sizes. The dots of
-  one series are not joined across rows: the rows are categories with no
-  order, so a line would show a trend that is not there. `revealOrder`
-  (from the slide's frontmatter) shows each series, its dots and its legend
-  entry, on a click of its own, in the given order (`clicksFromOrder`).
-  `featuredTalks` (`lib/slides.ts`) chooses its talks.
+  row's line. The ruler is on top, with its labels above its line. Under
+  the last row, each series has a direct label (its name and size) joined
+  to its dot by a leader, with no legend. `layoutDotLabels`
+  (`lib/charts.ts`) places the labels: on up to two lines, moved apart as
+  little as it can, with no leader through another label, and it throws if
+  they do not fit. The component measures each label in the page, again
+  whenever its size changes, because a slide that Slidev has mounted but
+  not shown measures 0. The dots of one series are not joined across rows:
+  the rows are categories with no order, so a line would show a trend that
+  is not there. `revealOrder` (from the slide's frontmatter) shows each
+  series, its dots, its label and its leader, on a click of its own, in the
+  given order (`clicksFromOrder`). `featuredTalks` (`lib/slides.ts`)
+  chooses its talks.
 - `PhraseCloud.vue`: short phrases in tilted bubbles that fill the slide,
   shorter phrases larger. On a step from a neighbouring slide they appear
   one after another; on a jump, and in print, the full cloud shows at once
   (`onSlideEnter` gives the slide the viewer came from). It is not a chart:
   it has no scale, and the phrases are quotes chosen by hand.
 - `ChartRuler.vue`: the ruler of `BarChart` and `DotPlot`: a
-  line with a label centred on each tick.
+  line with a label centred on each tick. Its labels hang below the line,
+  or stand above it (`labels="above"`, for a ruler on top): the line is
+  always between the labels and the data. The slot `ruler-label` of either
+  chart puts a label to its left, level with the tick labels
+  (`.chart-ruler-label` in `styles/index.css`).
 
 ## Check a chart
 

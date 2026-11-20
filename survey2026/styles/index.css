@@ -61,6 +61,18 @@
   color: var(--palette-muted);
 }
 
+/* The label left of a chart's ruler (the slot "ruler-label" of BarChart and DotPlot). */
+.slidev-layout .chart-ruler-label {
+  align-self: start;
+  /* Level with the tick labels: 8 px below the ruler's 1 px line. */
+  padding-top: 9px;
+  /* Room for the left half of the first tick label, which is centred on its tick. */
+  padding-right: 2.5em;
+  font-size: var(--chart-small-size);
+  line-height: 1.25;
+  color: var(--palette-muted);
+}
+
 /* A note under a chart, at the size of a chart's headings. */
 .slidev-layout .chart-note {
   font-size: var(--chart-heading-size);

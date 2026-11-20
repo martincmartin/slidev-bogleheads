@@ -499,3 +499,19 @@ style; the user approved the comparison deck, not each bullet. The user has
 since confirmed "direct labels, not legend boxes" and "no bullets by
 default", and the linked accents in headlines; and rejected the samples'
 full stop.
+
+2026-11-20: navy ink, on trial. The user asked for a dark navy text colour,
+to be more engaging than black on cream; it may look black in the lit
+room. `search/navy-ink.ts` (output in `navy-ink.out.txt`): the navy with
+the most chroma at the text floor, for each hue. Chosen: `#122040` (hue
+286, L\* 13): 3.51:1 at F 0.3 (black #161616: 3.58), and from the old ink
+ΔE 24 on a laptop, 6 at F 0.15, 4 at F 0.3. Rejected: a brighter navy for
+headlines only (at the large-text floor it is L\* 30, the twin of the
+darkest data blue `#085192`); bluer hues (300: royal blue, link-like, near
+the data blues). Muted text is now the ink itself. To check at the venue:
+the projector's weak blue made pure blue look purple.
+
+2026-11-20: the user likes the navy ink `#122040`, and keeps it subtle. The
+reason given above for rejecting a brighter headline navy was wrong: "blue
+is for data" holds for graphics (lines, dots, bars, illustrations), not for
+text. The user still prefers the subtle navy.

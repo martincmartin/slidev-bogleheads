@@ -72,7 +72,7 @@ Average interest of all {{ respondentCount(survey) }}. No answer counts as {{ NO
     <template #ruler-label>
       <div class="talk-gap">
         <span v-click="1" class="talk-gap-count">{{ talks.between }} more talks</span>
-        <span>Interest in attending</span>
+        <span>Interest in attending:</span>
       </div>
     </template>
   </BarChart>
@@ -132,8 +132,9 @@ Average interest of each group in the most wanted talks, and in {{ contrastNames
   v-bind="interestByLevel(survey, $frontmatter.top, $frontmatter.contrasts)"
   :max="MAX_INTEREST_SCORE"
   :ticks="INTEREST_TICKS"
-  :reveal-order="$frontmatter.reveal"
-/>
+  :reveal-order="$frontmatter.reveal">
+<template #ruler-label>Interest in attending:</template>
+</DotPlot>
 
 <p v-click="clicksFromOrder($frontmatter.reveal, survey.approaches.length)[0]" class="chart-note dot-note">The exception: Foundational ({{ peopleText(survey.approaches[0]?.count ?? 0) }}), who differ most from Advanced.</p>
 
@@ -153,6 +154,8 @@ These are the six most wanted talks overall, and Boglehead Basics. Each dot is t
 [click] Advanced, 12 people, also put taxes first, and the open discussion ties for second with Medicare and Roth conversions. They rate withdrawal rates and AI a bit lower.
 
 [click] So the three larger groups, nine in ten of us, want much the same talks. Only five people asked for the most foundational level, too few to say much about their order. But they do differ from the advanced members, most of all on the Boglehead basics, which they want more, and on taxes and Roth conversions, which they want less.
+
+On Boglehead Basics the order of the groups flips, Advanced at the left and Foundational at the right: the more advanced the group, the less it wants the basics.
 
 If asked about Medicare: its dots rise with the level, but a pattern that strong comes about one time in ten by chance.
 -->

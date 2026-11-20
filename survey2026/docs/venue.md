@@ -58,8 +58,9 @@ text on white is under 4.5:1, and the audience still reads it. In a dark
 room, the share of the ceiling is far above the WCAG floor, so the WCAG
 floor applies.
 
-So, in this room, text is near black, and a lighter grey is not a way to
-make text less important: use size, weight or position. A data mark is
+So, in this room, text is near black (the theme's ink is a navy that looks
+near black here), and a lighter colour is not a way to make text less
+important: use size, weight or position. A data mark is
 mid-dark or darker.
 
 **The levels of an ordered scale** (the four preferred levels, on the pie
