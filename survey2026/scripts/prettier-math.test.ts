@@ -1,7 +1,7 @@
 import assert from 'node:assert/strict'
 import { test } from 'node:test'
 import { fileURLToPath } from 'node:url'
-import { format, resolveConfig } from 'prettier'
+import { format, getFileInfo, resolveConfig } from 'prettier'
 import * as prettierMath from './prettier-math.ts'
 import { starsInMath } from './prettier-math.ts'
 
@@ -32,6 +32,9 @@ test('the plugin stops Prettier before it changes a file, and passes a file with
   assert.equal(await format('In $a^\\ast$ and $b^\\ast$.\n', options), 'In $a^\\ast$ and $b^\\ast$.\n')
 })
 
+// A deck with frontmatter: the Slidev parser formats its prose, and would change the math.
+const DECK = '---\ntitle: Example\n---\n\n# A slide\n\nIn $a^*$ and $b^*$.\n'
+
 for (const [file, parser] of [
   ['../docs/example.md', 'markdown'],
   ['../slides.md', 'slidev'],
@@ -40,7 +43,8 @@ for (const [file, parser] of [
     const filepath = fileURLToPath(new URL(file, import.meta.url))
     const config = await resolveConfig(filepath)
     assert.ok(config)
-    assert.equal(config.parser, parser)
-    await assert.rejects(format('In $a^*$ and $b^*$.\n', { ...config, filepath }), /Write \\ast instead/)
+    const info = await getFileInfo(filepath, { plugins: config.plugins ?? [] })
+    assert.equal(config.parser ?? info.inferredParser, parser)
+    await assert.rejects(format(DECK, { ...config, filepath }), /Write \\ast instead/)
   })
 }

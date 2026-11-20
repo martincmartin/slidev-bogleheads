@@ -2,9 +2,11 @@
   "printWidth": 120,
   "semi": false,
   "singleQuote": true,
-  "plugins": ["prettier-plugin-slidev", "./scripts/prettier-math.ts"],
+  "plugins": ["./scripts/prettier-math.ts"],
   "overrides": [
-    { "files": ["*.md"], "options": { "parser": "markdown" } },
-    { "files": ["slides.md"], "options": { "parser": "slidev" } }
+    {
+      "files": ["slides.md"],
+      "options": { "parser": "slidev", "plugins": ["prettier-plugin-slidev", "./scripts/prettier-math.ts"] }
+    }
   ]
 }

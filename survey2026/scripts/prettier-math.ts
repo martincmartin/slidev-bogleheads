@@ -1,11 +1,13 @@
 // A Prettier plugin that refuses a Markdown file with `*` in its math, before
 // Prettier changes it. Prettier reads two `*` in one paragraph as emphasis,
 // also inside `$…$` (`$a^*$ and $b^*$`), and writes them as `_`, with no
-// error. Write `\ast` instead: it renders the same. .prettierrc.json loads
-// this plugin after prettier-plugin-slidev, so every run of Prettier checks
-// first: the scripts, a direct `prettier` and an editor's format on save. It
-// wraps both parsers that the config gives a .md file: Slidev's for
-// slides.md, and Prettier's Markdown parser for the others.
+// error. The Slidev parser formats a slide's prose the same way. Write
+// `\ast` instead: it renders the same. .prettierrc.json loads this plugin, so
+// every run of Prettier checks first: the scripts, a direct `prettier` and an
+// editor's format on save. It wraps both parsers that the config gives a .md
+// file: the Slidev parser for slides.md (its override names this plugin
+// again, after prettier-plugin-slidev: an override's plugins replace the
+// top-level list), and Prettier's Markdown parser for the others.
 import type { Parser } from 'prettier'
 import { parsers as markdownParsers } from 'prettier/plugins/markdown'
 import slidevPlugin from 'prettier-plugin-slidev'

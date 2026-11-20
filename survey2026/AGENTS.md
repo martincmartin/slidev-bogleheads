@@ -33,10 +33,12 @@ HTML build, for example on GitHub Pages.
   scripts in `slides.md`: Vite removes their types.
 - `pnpm format`: formats the files with Prettier (`.prettierrc.json`):
   `slides.md` with `prettier-plugin-slidev`, and the other `.md` files with
-  Prettier's Markdown parser. The config names the Markdown parser because
-  the Slidev plugin otherwise claims every `.md` file, and leaves its prose
-  as it is. The config also loads `scripts/prettier-math.ts`, which refuses
-  a Markdown file with `*` in its math: write `\ast`. `tasks/` is not
+  Prettier's Markdown parser. The config loads the Slidev plugin only in the
+  `slides.md` override: loaded for all files, it claims every `.md` file and
+  leaves a doc's prose unformatted. The config also loads
+  `scripts/prettier-math.ts`, at the top level and again in the override (an
+  override's `plugins` replace the top-level list). It refuses a Markdown
+  file or a deck with `*` in its math: write `\ast`. `tasks/` is not
   formatted: its records do not change.
 - `pnpm typecheck`: `tsc` (TypeScript 7) for `lib/`, `scripts/` and
   `vite.config.ts`, and `vue-tsc` for `components/`
