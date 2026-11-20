@@ -38,7 +38,7 @@ Preferred level of a talk. Share of all {{ respondentCount(survey) }} who answer
 <PieChart :items="approachItems(survey)" />
 
 <!--
-57 of you answered the survey. Thank you. You are probably the more engaged members, so keep that in mind for all of the results. The first question: how deep should a talk go?
+58 of you answered the survey. Thank you. You are probably the more engaged members, so keep that in mind for all of the results. The first question: how deep should a talk go?
 
 [click] 5 of you want mostly the foundations.
 
@@ -46,7 +46,7 @@ Preferred level of a talk. Share of all {{ respondentCount(survey) }} who answer
 
 [click] Half of you, 29, want a brief recap of the basics, then depth.
 
-[click] And 11 want advanced material. So seven in ten of us want depth beyond the basics.
+[click] And 12 want advanced material. So seven in ten of us want depth beyond the basics.
 -->
 
 ---
@@ -101,7 +101,7 @@ Average interest of all {{ respondentCount(survey) }}. No answer counts as {{ NO
 </style>
 
 <!--
-Each bar is the average interest in a talk, from "unlikely" to "definitely". Tax planning is first. And second is not a talk at all: the open discussion, where members bring their own questions. So two separate questions in the survey point the same way: you want time to talk with each other. The format slide comes back to that. Withdrawal rates and Roth conversions are a tie for third, and AI and Medicare are close behind: with 57 answers, gaps this small are noise.
+Each bar is the average interest in a talk, from "unlikely" to "definitely". Tax planning is first. And second is not a talk at all: the open discussion, where members bring their own questions. So two separate questions in the survey point the same way: you want time to talk with each other. The format slide comes back to that. Withdrawal rates and Roth conversions are a tie for third, and AI and Medicare are close behind: with 58 answers, gaps this small are noise.
 
 [click] At the bottom: annuities, the Boglehead basics, insurance, gold and buying a house. Annuities split the room: 11 of you would definitely come, but 19 are unlikely to. The basics are low because most of the room is past them, not because they do not matter. The next slide shows who does want them.
 -->
@@ -148,11 +148,11 @@ These are the six most wanted talks overall, and Boglehead Basics. Each dot is t
 
 [click] Foundations plus intermediate, 12 people, land close to them.
 
-[click] Advanced, 11 people, agree on the top two. They rate withdrawal rates and AI a bit lower.
+[click] Advanced, 12 people, also put taxes first, and the open discussion ties for second with Medicare and Roth conversions. They rate withdrawal rates and AI a bit lower.
 
-[click] So the three larger groups, nine in ten of us, want much the same talks. Only five people asked for the most foundational level, too few to say much about their order. But they do differ from the advanced members, most of all on the Boglehead basics and withdrawal rates.
+[click] So the three larger groups, nine in ten of us, want much the same talks. Only five people asked for the most foundational level, too few to say much about their order. But they do differ from the advanced members, most of all on the Boglehead basics, which they want more, and on taxes and Roth conversions, which they want less.
 
-If asked about Medicare: its dots rise with the level, but a pattern that strong comes about one time in nine by chance.
+If asked about Medicare: its dots rise with the level, but a pattern that strong comes about one time in ten by chance.
 -->
 
 ---
@@ -364,7 +364,7 @@ import { positiveCount, positiveText, respondentCount } from './lib/slides.ts'
 </style>
 
 <!--
-Thank you to everyone who said yes or maybe. And 16 of you would help plan the programs, with 13 more happy to suggest ideas. The organizers will follow up.
+Thank you to everyone who said yes or maybe. And 16 of you would help plan the programs, with 14 more happy to suggest ideas. The organizers will follow up.
 
 [click] Several of you wrote that you have learned a lot and want to give back, but do not know enough to give a talk. You probably are not alone. A talk does not have to be 90 polished minutes. It can be 45. You can lead a discussion: that takes a good question, not expertise. Or share what you have learned and what you still wonder about: what would you tell your younger self, before your first meeting? And if you are busy now, we will check in again next year.
 -->

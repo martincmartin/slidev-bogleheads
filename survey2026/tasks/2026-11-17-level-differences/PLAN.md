@@ -263,3 +263,17 @@ narration above and adds Medicare as an answer to a question only.
   p = 0.111 ("one time in nine"). The top six overall keep their order:
   Withdrawal Rates 1.82 and Roth Conversions 1.79 for third, AI 1.67 and
   Medicare 1.63 close behind.
+- 2026-11-20: the CSV `0b19c63d…` (58 responses) adds one respondent, to
+  "Advanced" (now 12). The conclusions hold: Foundational against Advanced,
+  which talks: p = 0.002 (was 0.005); no other pair differs (p ≥ 0.11); the
+  three larger groups agree well above unrelated tastes (p ≤ 0.001;
+  agreement 0.76, 0.57 and 0.81). Two notes changed. Advanced now put Taxes
+  first (2.08), and Open Discussion ties for second with Medicare and Roth
+  Conversions (2.00), so "agree on the top two" became that. The largest
+  Foundational–Advanced gaps are now Boglehead Basics (+1.30), Taxes
+  (−1.08), Roth Conversions (−1.00) and Withdrawal Rates (+0.87), so the
+  note names the first three; `lib/claims.test.ts` checks both. Trends:
+  Boglehead Basics p = 0.004, Withdrawal Rates p = 0.070 (no longer
+  suggestive; no note used it), Medicare p = 0.100 ("one time in ten"). The
+  top six overall keep their order: Withdrawal Rates 1.84 and Roth
+  Conversions 1.81 for third, AI 1.66 and Medicare 1.64 close behind.

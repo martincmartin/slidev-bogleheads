@@ -191,3 +191,12 @@ the struggle answers and the volunteers.
   discussion format 63% (35). At least 8 of the 14 questions come from
   people who chose the group discussion, so "most" holds. Planning: 16
   would help plan, 13 more would suggest ideas.
+- 2026-11-20: the CSV `0b19c63d…` (58 responses) adds one respondent who
+  answers no to presenting, offers no question, would suggest ideas but not
+  help plan, and ticks the talk, the panel and the group discussion. No new
+  format write-in. Questions 14, volunteers 10, offering 20. Shares: the
+  talk 89% (51 of 57), a discussion format 63% (36). "Most" of the 14
+  questions still come from people who chose the group discussion.
+  Planning: 16 would help plan, 14 more would suggest ideas. The pie's
+  percentages now add up to 101%; the user keeps them rounded each on its
+  own (`docs/charts.md`).

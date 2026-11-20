@@ -13,7 +13,7 @@ import { meanScore, rankTalks } from './survey.ts'
 
 // The SHA-256 of data/summary.json for which someone last checked each
 // number in the titles and the notes, and ran pnpm level-differences.
-const CHECKED_SUMMARY = '91997bf9555408d9f8dbff7081ab93aeea572cd131047dec817f52cae1a46967'
+const CHECKED_SUMMARY = 'fb7ee2a4fdc0434cb83b83616480ec09653fdb615d4119df857632d6058c53a7'
 
 test('the titles and the notes were checked against this data/summary.json', () => {
   const hash = createHash('sha256')
@@ -39,20 +39,49 @@ test('"Taxes and Open Discussion Top the List"', () => {
   )
 })
 
-test("the level slide's notes: Advanced agree on the top two, and rate withdrawal rates and AI lower", () => {
+function talkNamed(name: string): (typeof survey.talks)[number] {
+  const talk = survey.talks.find((candidate) => candidate.shortName === name)
+  assert.ok(talk, `no talk ${name}`)
+  return talk
+}
+
+test("the level slide's notes: Advanced put taxes first, the open discussion ties for second, and they rate withdrawal rates and AI lower", () => {
   const advanced = survey.approaches.at(-1)
   assert.ok(advanced)
-  const topTwo = (approaches: typeof survey.approaches): string[] =>
-    rankTalks(survey.talks, approaches)
-      .slice(0, 2)
-      .map((entry) => entry.talk.shortName)
-      .sort()
-  assert.deepEqual(topTwo([advanced]), topTwo(survey.approaches))
+  const scores = survey.talks.map((talk) => ({ name: talk.shortName, score: meanScore(talk, [advanced]) }))
+  const [first, ...rest] = [...scores].sort((one, other) => other.score - one.score)
+  assert.ok(first)
+  assert.equal(first.name, 'Taxes')
+  const second = Math.max(...rest.map((entry) => entry.score))
+  assert.ok(first.score > second)
+  assert.deepEqual(
+    rest
+      .filter((entry) => Math.abs(entry.score - second) < 1e-9)
+      .map((entry) => entry.name)
+      .sort(),
+    ['Medicare', 'Open Discussion', 'Roth Conversions'],
+  )
   for (const name of ['Withdrawal Rates', 'AI vs. Indexing']) {
-    const talk = survey.talks.find((candidate) => candidate.shortName === name)
-    assert.ok(talk)
-    assert.ok(meanScore(talk, [advanced]) < meanScore(talk, survey.approaches))
+    assert.ok(meanScore(talkNamed(name), [advanced]) < meanScore(talkNamed(name), survey.approaches))
   }
+})
+
+test("the level slide's notes: Foundational differ from Advanced most on the basics (more), and taxes and Roth conversions (less)", () => {
+  const [foundational] = survey.approaches
+  const advanced = survey.approaches.at(-1)
+  assert.ok(foundational && advanced)
+  const gaps = survey.talks
+    .map((talk) => ({ name: talk.shortName, gap: meanScore(talk, [foundational]) - meanScore(talk, [advanced]) }))
+    .sort((one, other) => Math.abs(other.gap) - Math.abs(one.gap))
+    .slice(0, 3)
+  assert.deepEqual(
+    gaps.map((entry) => [entry.name, Math.sign(entry.gap)]),
+    [
+      ['Boglehead Basics', 1],
+      ['Taxes', -1],
+      ['Roth Conversions', -1],
+    ],
+  )
 })
 
 test('the level slide shows Medicare sixth and Boglehead Basics as its contrast, as its frontmatter and notes say', () => {

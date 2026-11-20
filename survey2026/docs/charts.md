@@ -47,8 +47,11 @@ change a chart, a chart component or a chart token. Tasks:
   each click shows one more, in the order of the items. The percentage is
   just outside the rim, and the leader line starts at it. `layoutPie` throws
   if a percentage would run into a label column: the radius and the label
-  width leave room for one at 3 or 9 o'clock. Each label is in the left or right column, with its heading level with
-  the middle of its wedge's edge, and a leader line to the wedge. `layoutPie` moves labels apart when they
+  width leave room for one at 3 or 9 o'clock. Each percentage is rounded on
+  its own, so they can add up to 99 % or 101 %: the user's choice, not an
+  oversight (the audience knows rounding). Each label is in the left or
+  right column, with its heading level with the middle of its wedge's edge,
+  and a leader line to the wedge. `layoutPie` moves labels apart when they
   would overlap: its `labelHeight` is the height of the longest label. If you
   change the text sizes, check that labels do not overlap.
 - `BarChart.vue`: horizontal bars, one row for each item, with the label on
