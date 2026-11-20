@@ -519,3 +519,79 @@ text. The user still prefers the subtle navy.
 2026-11-20: the user rejects green for a second reason: it looks odd in a
 talk about finance. The criteria of the colour choices, each with its kind
 and source, are now in `../../docs/theme.md`, "How the colours are chosen".
+
+2026-11-20: why a ramp in each of ten hues was rejected, at the user's
+request: the hues of the Google Slides palette, with crimson.
+`search/ten-hues.ts` (output in `ten-hues.out.txt`) finds the best ramp in a
+30-degree window centred on each colour's CIELAB hue, with the rules in use
+and a pale first level (chroma 12) of that hue. Scores: the weakest pair in
+the room, and in the room for simulated deuteranopia and protanopia. At
+chroma 60 or less (the user prefers less saturated colours); at 80 each
+gains 0.01 to 0.08. The ramp in use scores 0.46.
+
+- Red berry (`#980000`) and red (`#ff0000`): the same CIELAB hue, 40
+  degrees (red berry is a dark red), so the same ramp: pale pink, salmon,
+  vermilion, brick. 0.45; deuteranopia 0.35, protanopia 0.26 to 0.27. Red
+  reads as loss in a finance talk, and it is 30 degrees from the amber
+  accent. The Economist uses red well, as its one focus colour beside
+  greys, on thick labelled lines; there red is a brand, not gains and
+  losses.
+- Crimson (hue 25): pink to dark red. 0.45; deuteranopia 0.18, protanopia
+  0.19, the worst of the ten. Loss or warning, as red.
+- Orange (hue 69): gold to brown. 0.53; deuteranopia 0.53, protanopia 0.46,
+  the best of the ten for colour-blind viewers. But its light level turns
+  gold and its dark level brown: it does not read as one colour (the saffron
+  ramp failed this way). And the accent is amber: on an orange chart it
+  cannot mark one item.
+- Yellow (hue 103): yellow-green to olive. 0.53. Dark yellow is olive, a new
+  colour name.
+- Green (hue 136): 0.54, the best for normal vision. Deuteranopia 0.27.
+  Neon at chroma 80, and odd in a finance talk.
+- Cyan (hue 196): no ramp scores over 0.3. A cyan cannot be both dark and
+  saturated within the window, so its dark levels turn grey or teal.
+- Cornflower blue (`#4a86e8`, hue 282): 0.46; deuteranopia 0.45, protanopia
+  0.42. This is the ramp in use: its blues are at hue 278. At chroma 80 it
+  turns periwinkle and indigo (0.49).
+- Blue (`#0000ff`): CIELAB hue 306, so its light and middle levels are
+  lavender and orchid. 0.51; deuteranopia 0.29. It is purple.
+- Purple (hue 314) and magenta (hue 328): lavender to plum. 0.52; deuteranopia
+  0.26 to 0.30. The user does not want purple.
+
+Ranking, on all the criteria (`../../docs/theme.md`, "How the colours are
+chosen"):
+
+1. Cornflower blue, the ramp in use: one colour from light to dark, among
+   the best for colour-blind viewers, the complement of the amber accent,
+   and no meaning of loss.
+2. Red: as good as blue in the room, and one colour if its light end is kept
+   pink, not salmon (the Economist's way). Against: loss in a finance talk,
+   weak for protanopia, and near the accent; it would need a blue accent.
+3. Orange, with a blue accent: the best for colour-blind viewers and better
+   than blue in the room. Against: gold to brown, the fault of the saffron
+   ramp.
+
+Green, yellow, purple and magenta separate better in the room, but each
+fails a preference or the one-colour rule; crimson and cyan are worse.
+
+The Navy scheme was dropped (2026-11-20) because it had no good ramp, the
+user says: its saffron ramp's faint end was brown, which did not look like
+a shade of the same colour. Only saffron and blue had been tried on it.
+`search/ten-hues-navy.ts` (output in `ten-hues-navy.out.txt`) now searches
+the ten hues on navy, with the rules mirrored: lightness rises from a dark
+tint of the hue to the lightest colour, chroma 30 to 60. Weakest pair in the
+room (deuteranopia, protanopia):
+
+- Yellow 0.50 (0.41, 0.46), olive to pale lime; green 0.50 (0.27, 0.37).
+- Purple 0.45, blue (`#0000ff`, lavender) 0.44, magenta 0.44: deuteranopia
+  0.27 to 0.36.
+- Cyan 0.42 (0.22, 0.28).
+- Orange 0.41 (0.38, 0.28): brown to gold, the fault of the saffron ramp.
+- Cornflower blue 0.39 (0.37, 0.35).
+- Red and red berry 0.38 (0.22, 0.12), brick to peach; crimson 0.36 (0.12,
+  0.04), the worst for colour-blind viewers.
+
+So every hue separates worse on navy than on paper, red and orange too: the
+faintest level must be 1.3:1 against the navy, which puts it at L\* 43, and
+the room light compresses the dark colours, where a dark scheme's faint
+levels are. None does better than the cornflower blue on paper (0.46) except
+yellow and green, which fail on look.

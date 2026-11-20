@@ -145,8 +145,8 @@ colours. Each rule comes from a ramp that a viewer saw as several colours:
   broke the order.
 - Chroma changes by 20 or less per step. It need not rise at each step: a
   peak at the middle level does not break the sweep.
-- No change of colour name along the ramp: yellow that darkens to brown or
-  olive does not read as one colour.
+- No change of colour name along the ramp: yellow or orange that darkens to
+  olive or brown does not read as one colour.
 - The dark end keeps its colour on a small dot: CIELAB L\* 34 or more and
   chroma 40 or more. Darker or greyer, it reads as black.
 - The first level is a pale tint of the ramp's colour, not a grey.
@@ -162,10 +162,15 @@ colours. Each rule comes from a ramp that a viewer saw as several colours:
   talk); no green (odd in a finance talk); no grey for data (dead).
 - The ink is a navy that stays subtle.
 
-Green, yellow and magenta ramps separate better in the venue than the blue
-one. That is not an oversight: they fail the preferences or the one-colour
-rules above (`../tasks/2026-11-18-theme/PLAN.md`, 2026-11-20). Cyan and
-teal separate worse.
+Green, yellow, orange, purple and magenta ramps separate better in the
+venue than the blue one. That is not an oversight: each fails a preference,
+the one-colour rules above, or the accent (an orange ramp leaves the amber
+accent nothing to mark). The next best are red and then orange, each with a
+blue accent. A dark background does not help: on navy every hue
+separates worse than on paper. The ten hues that were compared, on paper and
+on navy, and why each was rejected:
+`../tasks/2026-11-18-theme/PLAN.md`, the 2026-11-20 entry "why a ramp in
+each of ten hues was rejected".
 
 ## The fonts
 

@@ -23,6 +23,10 @@ style. See [PLAN.md](PLAN.md).
 - `search/navy-ink.ts`: for each navy hue, the ink with the most chroma at
   the text floor, and how navy it looks at three room lights; its output is
   `search/navy-ink.out.txt`.
+- `search/ten-hues.ts`: the best ramp in each of ten named hues, and its
+  scores for normal vision and two kinds of colour blindness; its output is
+  `search/ten-hues.out.txt`. `search/ten-hues-navy.ts`: the same on navy,
+  mirrored; its output is `search/ten-hues-navy.out.txt`.
 - `search/accent-sweep.ts`: for each hue, the accent-text colour with the
   best balance on Paper, its separation from the blue ramp, and its
   separation from the ink for colour-blind viewers. Its first lines give the
