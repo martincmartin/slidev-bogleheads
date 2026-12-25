@@ -7,15 +7,17 @@
     "dev": "node scripts/summarize.ts --if-present && slidev",
     "build": "node scripts/summarize.ts --if-present && slidev build",
     "export": "node scripts/summarize.ts --if-present && slidev export --with-clicks",
-    "pdf": "node scripts/summarize.ts --if-present && range=$(node scripts/handout-range.ts) && slidev export --per-slide --range \"$range\" --output survey2026.pdf",
+    "handout": "node scripts/summarize.ts --if-present && slidev-handout --out survey2026.pdf",
     "test": "node --test 'lib/**/*.test.ts' 'scripts/**/*.test.ts'",
     "typecheck": "tsc -p . && vue-tsc -p tsconfig.components.json",
     "browsers": "node scripts/browsers.ts",
     "level-differences": "node scripts/level-differences.ts survey.csv",
-    "validate": "pnpm run \"/^(check:summary|check:format|typecheck|lint|test|check:build)$/\"",
+    "validate": "pnpm run \"/^(check:summary|check:pinned|check:format|typecheck|lint|test|check:build|check:handout)$/\"",
     "check:summary": "node scripts/summarize.ts --check --if-present",
+    "check:pinned": "if grep 'link:' pnpm-workspace.yaml; then echo 'The deck is linked to a working copy: run pnpm unlink with the package above.'; exit 1; fi",
     "check:format": "prettier --check .",
     "check:build": "slidev build",
+    "check:handout": "slidev-handout --check",
     "lint": "eslint --max-warnings 0 .",
     "format": "prettier --write ."
   },
@@ -25,6 +27,7 @@
     "@fontsource/source-serif-4": "5.3.1",
     "@slidev/cli": "^53.1.0",
     "@slidev/theme-seriph": "0.25.0",
+    "slidev-addon-handout": "github:martincmartin/slidev-tools#19adbda1d8dbb524da76aec37449b4eb1d571162&path:/handout",
     "vue": "^3.5.33"
   },
   "devDependencies": {

@@ -220,6 +220,8 @@ Foundational dots, its line, the two middle levels, Advanced dots, its line.
 Later still, the user chose the line grid for the talk. The joined dots moved
 to the end, as a backup slide after a new closing slide, "fin". The backup
 slide is not in the handout (`handout: false`).
+2026-12-25: `pnpm handout`, with the shared handout tool, replaced `pnpm pdf`,
+and the key is now `handoutHidden: true`.
 
 The line of the Foundational level is the palest blue: 1.32:1 in the room
 light, just over `LEVEL_FLOOR`. The lines are 5 px wide, so that it stays

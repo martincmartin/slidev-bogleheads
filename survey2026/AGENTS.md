@@ -33,8 +33,10 @@ HTML build, for example on GitHub Pages.
 - `pnpm validate`: the check to run before a commit. It checks that
   `data/summary.json` is up to date (if `survey.csv` is there), checks the
   format (Prettier), type-checks, lints, runs the tests and builds the deck.
-  The steps run at the same time (the `check:*` scripts, `typecheck`, `lint`
-  and `test`): none writes what another reads. Nothing type-checks the
+  It also checks the handout (`check:handout`), and fails while the deck is
+  linked to a working copy of a package (`check:pinned`), because the link's
+  path is only on one computer. The steps run at the same time (the `check:*`
+  scripts, `typecheck`, `lint` and `test`): none writes what another reads. Nothing type-checks the
   scripts in `slides.md`: Vite removes their types.
 - `pnpm format`: formats the files with Prettier (`.prettierrc.json`):
   `slides.md` with `prettier-plugin-slidev`, and the other `.md` files with
@@ -58,14 +60,12 @@ HTML build, for example on GitHub Pages.
   its TypeScript source fails this project's strict options.
 - `pnpm summarize`: writes `data/summary.json` from `survey.csv`.
 - `pnpm export`: a PDF with one page for each click, to check each click.
-- `pnpm pdf`: the handout, `survey2026.pdf`: one page for each slide, at its
-  last click, without hidden slides and without each slide that has
-  `handout: false` in its frontmatter (`scripts/handout-range.ts`), such as
-  a backup slide after the end. One page is enough because each click in this
-  deck only adds to its slide. If a click changes or removes something, use
-  `pnpm export`. `--per-slide` is not an oversight: without it, Slidev often
-  ignores `--range`, with no error, and exports every slide. The page reads
-  the range before its router has read the URL (Slidev 53.1).
+- `pnpm handout`: the handout, `survey2026.pdf`, with the shared handout tool
+  (`../AGENTS.md`, "The handout"). It has one page for each slide, at its last
+  click (`handoutPages: last` in the headmatter). One page is enough because
+  each click in this deck only adds to its slide. If a click changes or
+  removes something, give that slide its own `handoutPages`. A backup slide
+  after the end has `handoutHidden: true`.
 - `pnpm level-differences`: tests whether the preferred-level groups want
   different talks, or the same talks. Aggregates only.
 - `pnpm browsers <dir>`: after `pnpm build`, saves each click in Chromium,

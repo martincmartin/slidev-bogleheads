@@ -18,7 +18,7 @@ survey data, or add an analysis for a chart. Tasks:
 - `scripts/summarize.ts` reads the CSV, checks it against the form, and
   writes `data/summary.json` (format: `lib/summary.ts`). The JSON holds counts
   only. It is in git, so the deck builds without the CSV.
-- `pnpm dev`, `pnpm build`, `pnpm export` and `pnpm pdf` run the script
+- `pnpm dev`, `pnpm build`, `pnpm export` and `pnpm handout` run the script
   first, if the CSV is there. While `pnpm dev` runs, a plugin in
   `vite.config.ts` runs it again each time the CSV changes, and the slides
   update. If the CSV does not match the form, the terminal shows the error,

@@ -14,6 +14,11 @@ fonts:
   serif: Source Serif 4
   mono: Courier New
   provider: none
+# The handout: one page for each slide, at its last click.
+addons:
+  - handout
+defaults:
+  handoutPages: last
 favicon: "data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Crect width='16' height='16' rx='3' fill='%231c5cab'/%3E%3C/svg%3E"
 # The cover layout's default background is an Unsplash Source URL, a
 # service that no longer exists. An empty background gives the normal slide.
@@ -366,8 +371,7 @@ class: fin
 
 ---
 # A backup slide, after the end: the same talks as on the slide with the line charts.
-# `pnpm pdf` leaves it out of the handout.
-handout: false
+handoutHidden: true
 top: 7
 contrasts: 1
 # The levels (1 Foundational … 4 Advanced) in the order they appear, one click each.

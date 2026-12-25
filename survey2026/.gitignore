@@ -16,6 +16,6 @@ components.d.ts
 *.csv
 *.csv~
 
-# Exports: `pnpm pdf` and `pnpm export`.
+# Exports: `pnpm handout` and `pnpm export`.
 survey2026.pdf
 slides-export.pdf

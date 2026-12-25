@@ -12,6 +12,8 @@ Slidev talks for the Boston Bogleheads, and the theme that they share.
   use them, and cites them.
 - Before you propose or edit text that a viewer or a reader sees: "Text that
   people see" below, and the `public-writing` skill.
+- Before you make a new talk, or change a talk's handout or its settings: "The
+  handout" below.
 - Before you edit a deck: the `slidev-practices` skill.
 - Before you write TypeScript: the `typescript-practices` skill.
 - Before you start work that changes files, make a worktree, or commit:
@@ -51,6 +53,24 @@ speaker notes.
 - If the user gives the exact words, that is the permission: make that edit.
 - If a change to the data or to a chart makes a text wrong, report it, and
   propose the correction.
+
+## The handout
+
+Each talk makes its handout with the shared tool, `slidev-addon-handout`: a PDF
+with each slide, and under it the text of the slide's `<!-- handout -->`
+section. `pnpm dev` prints the URL of its live page, which shows the text as
+you write it.
+
+- **A new talk adds the tool**: the package, pinned to a commit, `handout` in
+  the headmatter's `addons`, and a `handout` script. `survey2026/` is the
+  example, and the steps are in the tool's
+  [README](https://github.com/martincmartin/slidev-tools/tree/main/handout).
+- **The settings** (which clicks get a page, a slide that is left out, text that
+  a click replaces) are in the tool's
+  [`docs/handout.md`](https://github.com/martincmartin/slidev-tools/blob/main/handout/docs/handout.md),
+  or in its working copy, `~/Develop/slidev/tools/main/handout/`.
+- **To change the tool**, change it in its own repository, and then move each
+  talk that needs the change to the new commit.
 
 ## Layout
 
