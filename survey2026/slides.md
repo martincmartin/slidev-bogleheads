@@ -110,53 +110,9 @@ Each bar is the average interest in a talk, from "unlikely" to "definitely". Tax
 # The seven most wanted talks: in the 2026 data, the sixth and the seventh tie exactly.
 top: 7
 contrasts: 1
-# The levels (1 Foundational … 4 Advanced) in the order they appear, one click each.
-# The dots of the two end levels are joined on a click of their own, right after them.
-reveal: [1, 2, 3, 4]
 ---
 
-# Different levels prefer different talks
-
-<script setup lang="ts">
-import { survey } from './lib/survey-data.ts'
-import { MAX_INTEREST_SCORE, interestByLevel, INTEREST_TICKS } from './lib/slides.ts'
-</script>
-
-Average interest of each group, from the talk that skews most advanced to the most basic.
-
-<DotPlot
-  v-bind="interestByLevel(survey, $frontmatter.top, $frontmatter.contrasts)"
-  :max="MAX_INTEREST_SCORE"
-  :ticks="INTEREST_TICKS"
-  :reveal-order="$frontmatter.reveal">
-<template #ruler-label>Interest in attending:</template>
-</DotPlot>
-
-<!--
-These are the seven most wanted talks overall, and Boglehead Basics. The talks at the top of the list appeal more to the advanced levels, and those at the bottom more to the basic ones.
-
-[click] Foundational, 7 people: withdrawal rates first, then the Boglehead basics.
-
-[click] This line joins their dots, to compare with the advanced group at the end. With only seven people, take its bends as rough.
-
-[click] Foundations plus intermediate, 17 people: taxes and the open discussion lead.
-
-[click] Mostly intermediate, the largest group, 44 people: taxes at the top, then withdrawal rates, the open discussion and Roth conversions, almost level.
-
-[click] Advanced, 17 people, also put taxes first, with Roth conversions close behind.
-
-[click] Now join the advanced group's dots, and the two lines cross. In the top row, the more advanced the group, the more it wants Roth conversions. In the bottom row, the order is exactly reversed: the more advanced the group, the less it wants the basics. The rows between are less certain, because with groups this small, those differences could be chance.
-
-If asked about Medicare: it is eighth overall, level with RMDs and cybersecurity.
--->
-
----
-# The same talks as on the slide before.
-top: 7
-contrasts: 1
----
-
-# Different levels prefer different talks
+# Different levels prefer <span class="accent">different talks</span>
 
 <script setup lang="ts">
 import { survey } from './lib/survey-data.ts'
@@ -399,4 +355,57 @@ import { positiveCount, positiveText, respondentCount } from './lib/slides.ts'
 Thank you to everyone who said yes or maybe. And 26 of you might help plan the programs, with 20 more happy to suggest ideas. The organizers will follow up.
 
 [click] Several of you wrote that you have learned a lot and want to give back, but do not know enough to give a talk. You probably are not alone. A talk does not have to be 90 polished minutes. It can be 45. You can lead a discussion: that takes a good question, not expertise. Or share what you have learned and what you still wonder about: what would you tell your younger self, before your first meeting? And if you are busy now, we will check in again next year.
+-->
+
+---
+layout: center
+class: fin
+---
+
+# fin
+
+---
+# A backup slide, after the end: the same talks as on the slide with the line charts.
+# `pnpm pdf` leaves it out of the handout.
+handout: false
+top: 7
+contrasts: 1
+# The levels (1 Foundational … 4 Advanced) in the order they appear, one click each.
+# The dots of the two end levels are joined on a click of their own, right after them.
+reveal: [1, 2, 3, 4]
+---
+
+# Different levels prefer <span class="accent">different talks</span>
+
+<script setup lang="ts">
+import { survey } from './lib/survey-data.ts'
+import { MAX_INTEREST_SCORE, interestByLevel, INTEREST_TICKS } from './lib/slides.ts'
+</script>
+
+Average interest of each group, from the talk that skews most advanced to the most basic.
+
+<DotPlot
+  v-bind="interestByLevel(survey, $frontmatter.top, $frontmatter.contrasts)"
+  :max="MAX_INTEREST_SCORE"
+  :ticks="INTEREST_TICKS"
+  :reveal-order="$frontmatter.reveal">
+<template #ruler-label>Interest in attending:</template>
+</DotPlot>
+
+<!--
+These are the seven most wanted talks overall, and Boglehead Basics. The talks at the top of the list appeal more to the advanced levels, and those at the bottom more to the basic ones.
+
+[click] Foundational, 7 people: withdrawal rates first, then the Boglehead basics.
+
+[click] This line joins their dots, to compare with the advanced group at the end. With only seven people, take its bends as rough.
+
+[click] Foundations plus intermediate, 17 people: taxes and the open discussion lead.
+
+[click] Mostly intermediate, the largest group, 44 people: taxes at the top, then withdrawal rates, the open discussion and Roth conversions, almost level.
+
+[click] Advanced, 17 people, also put taxes first, with Roth conversions close behind.
+
+[click] Now join the advanced group's dots, and the two lines cross. In the top row, the more advanced the group, the more it wants Roth conversions. In the bottom row, the order is exactly reversed: the more advanced the group, the less it wants the basics. The rows between are less certain, because with groups this small, those differences could be chance.
+
+If asked about Medicare: it is eighth overall, level with RMDs and cybersecurity.
 -->

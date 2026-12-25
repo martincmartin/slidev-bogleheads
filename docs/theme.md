@@ -23,8 +23,8 @@ roles that the room added: muted, neutral, panel).
 - On most slides, the headline's key word or phrase is in the accent
   (`<span class="accent">`). If the chart features something, the word names
   it, and the chart gives it the same accent: the word is the chart's
-  legend ("Taxes and open discussion top the list", with those two bars in
-  the accent). A slide with no takeaway, or with a large number in the
+  legend ("Many other ideas are about life changes", with the bars of those
+  ideas in the accent). A slide with no takeaway, or with a large number in the
   accent, has none in its headline.
 - No logos, footers or slide numbers. Left-aligned, with wide margins.
 - The cover: a small uppercase kicker (the group, the occasion), and a large

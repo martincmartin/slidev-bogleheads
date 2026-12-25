@@ -1,9 +1,9 @@
 # Plan: the 85-response survey, with all analysis done again
 
 Status: done, 2026-12-25. The level slide is "Different levels prefer
-different talks", in two forms: the joined dots and the line grid (see "One
-slide for level and talk"). The user keeps both until they say which to take
-out. The user approved the new numbers and claims in the speaker notes, and
+different talks", in two forms: the line grid in the talk, and the joined
+dots as a backup slide after the end (see "One slide for level and talk").
+The user approved the new numbers and claims in the speaker notes, and
 the first line of "What we heard". The line grid has no speaker notes yet.
 
 ## Question
@@ -216,6 +216,10 @@ look different from the two in the middle, with no reason yet.
 Later the same day the user asked for the Foundational line on a click of its
 own near the start. So each line now comes right after the dots of its level:
 Foundational dots, its line, the two middle levels, Advanced dots, its line.
+
+Later still, the user chose the line grid for the talk. The joined dots moved
+to the end, as a backup slide after a new closing slide, "fin". The backup
+slide is not in the handout (`handout: false`).
 
 The line of the Foundational level is the palest blue: 1.32:1 in the room
 light, just over `LEVEL_FLOOR`. The lines are 5 px wide, so that it stays

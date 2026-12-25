@@ -3,6 +3,7 @@
 @import '@fontsource/inter/400-italic.css';
 @import '@fontsource/inter/600.css';
 @import '@fontsource/source-serif-4/600.css';
+@import '@fontsource/cormorant-garamond/300-italic.css';
 /* The theme's colours: every colour of the deck is a --palette-* role (../docs/theme.md). */
 @import '../../theme/palette.css';
 
@@ -46,6 +47,14 @@
   max-width: 760px;
   font-size: 64px;
   line-height: 1.1;
+}
+/* The closing slide: one word, like the last frame of a French art film, in a font that no other slide uses. */
+.slidev-layout.fin h1 {
+  font-family: 'Cormorant Garamond', Georgia, serif;
+  font-size: 200px;
+  font-weight: 300;
+  font-style: italic;
+  line-height: 1.2;
 }
 .slidev-layout .kicker {
   margin-bottom: 24px;

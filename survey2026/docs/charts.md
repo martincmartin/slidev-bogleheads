@@ -84,7 +84,7 @@ level slides: their order, the joined dots and the line grid).
   given order. For a series in `joined`, the next click joins its dots with a
   line in its colour (`revealClicks`, `joinDots`). Join dots only
   when the rows have an order: across rows in no order, a line would show a
-  trend that is not there. On the level slide, the rows go from the talk that
+  trend that is not there. On the dot plot's slide, the rows go from the talk that
   skews most to the advanced levels to the one that skews most to the basic
   ones (`levelSkew` in `lib/survey.ts`), so the lines show how the levels
   change places. Only the two end levels are joined: four lines tangle where

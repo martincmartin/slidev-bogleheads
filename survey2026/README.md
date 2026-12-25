@@ -6,6 +6,7 @@ survey. `AGENTS.md` and `docs/` hold the project's rules.
 - `pnpm install`
 - `pnpm dev`, then open <http://localhost:3030>
 - `pnpm pdf`: the handout, `survey2026.pdf`, with one page for each slide
+  except the backup slides
 - `pnpm export`: a PDF with one page for each click
 - `pnpm format`: format the files
 - `pnpm validate`: the check to run before a commit

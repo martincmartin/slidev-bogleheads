@@ -56,9 +56,13 @@ HTML build, for example on GitHub Pages.
 - `pnpm summarize`: writes `data/summary.json` from `survey.csv`.
 - `pnpm export`: a PDF with one page for each click, to check each click.
 - `pnpm pdf`: the handout, `survey2026.pdf`: one page for each slide, at its
-  last click, without hidden slides. This is complete because each click in
-  this deck only adds to its slide. If a click changes or removes something,
-  use `pnpm export`.
+  last click, without hidden slides and without each slide that has
+  `handout: false` in its frontmatter (`scripts/handout-range.ts`), such as
+  a backup slide after the end. One page is enough because each click in this
+  deck only adds to its slide. If a click changes or removes something, use
+  `pnpm export`. `--per-slide` is not an oversight: without it, Slidev often
+  ignores `--range`, with no error, and exports every slide. The page reads
+  the range before its router has read the URL (Slidev 53.1).
 - `pnpm level-differences`: tests whether the preferred-level groups want
   different talks, or the same talks. Aggregates only.
 - `pnpm browsers <dir>`: after `pnpm build`, saves each click in Chromium,

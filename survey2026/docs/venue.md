@@ -97,3 +97,8 @@ The headmatter's Slidev theme, seriph, gives only the layouts.
 `styles/index.css` sets its title colour (`--slidev-theme-primary`) to the
 ink, its headings to the theme's serif, and draws its subtitle at full
 opacity, because seriph's defaults are under the floors.
+
+The closing slide is the one exception to the theme's fonts: its one word,
+"fin", is in Cormorant Garamond light italic, like the last frame of a French
+art film. The user asked for it. Its thin strokes need a very large size, so do
+not use this font for other text.

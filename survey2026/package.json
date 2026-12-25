@@ -7,7 +7,7 @@
     "dev": "node scripts/summarize.ts --if-present && slidev",
     "build": "node scripts/summarize.ts --if-present && slidev build",
     "export": "node scripts/summarize.ts --if-present && slidev export --with-clicks",
-    "pdf": "node scripts/summarize.ts --if-present && slidev export --output survey2026.pdf",
+    "pdf": "node scripts/summarize.ts --if-present && range=$(node scripts/handout-range.ts) && slidev export --per-slide --range \"$range\" --output survey2026.pdf",
     "test": "node --test 'lib/**/*.test.ts' 'scripts/**/*.test.ts'",
     "typecheck": "tsc -p . && vue-tsc -p tsconfig.components.json",
     "browsers": "node scripts/browsers.ts",
@@ -20,6 +20,7 @@
     "format": "prettier --write ."
   },
   "dependencies": {
+    "@fontsource/cormorant-garamond": "5.3.1",
     "@fontsource/inter": "5.3.0",
     "@fontsource/source-serif-4": "5.3.1",
     "@slidev/cli": "^53.1.0",
