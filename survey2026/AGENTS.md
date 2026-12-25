@@ -21,8 +21,11 @@ HTML build, for example on GitHub Pages.
 
 ## Slides
 
-- A slide's narration goes in its speaker notes: the slide's last HTML
-  comment, with a `[click]` marker before the text of each click.
+- The speaker notes are the speaker's cues, not a script: a few words for
+  each point, not full sentences to read aloud. They go in the slide's last
+  HTML comment, with a `[click]` marker before the cues of each click.
+- The user writes all text that people see: `../AGENTS.md`, "Text that
+  people see".
 
 ## Commands
 
