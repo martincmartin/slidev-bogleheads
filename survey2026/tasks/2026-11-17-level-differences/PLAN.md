@@ -277,3 +277,7 @@ narration above and adds Medicare as an answer to a question only.
   suggestive; no note used it), Medicare p = 0.100 ("one time in ten"). The
   top six overall keep their order: Withdrawal Rates 1.84 and Roth
   Conversions 1.81 for third, AI 1.66 and Medicare 1.64 close behind.
+- 2026-12-25: the CSV `04e6a006…` (85 responses) changes a conclusion. The
+  three larger levels no longer "want the same talks": Foundations +
+  intermediate and Advanced agree less than identical tastes give. The new
+  analysis, and the options for the slide's title: `tasks/2026-12-25-late-responses/PLAN.md`.

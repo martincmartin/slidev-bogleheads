@@ -6,7 +6,7 @@ before you read, copy, import or analyse the CSV, add a file that holds
 survey data, or add an analysis for a chart. Tasks:
 `tasks/2026-11-16-chart-framework/`, `tasks/2026-11-17-level-differences/`,
 `tasks/2026-11-17-other-topics/`, `tasks/2026-11-17-meeting-format/`,
-`tasks/2026-11-17-comments/`.
+`tasks/2026-11-17-comments/`, `tasks/2026-12-25-late-responses/`.
 
 ## From the CSV to the slides
 
@@ -50,7 +50,15 @@ respondent's level score (`INTEREST_LEVELS` in `lib/survey-form.ts`). No
 answer scores the same as "Unlikely to attend". A tie in a ranking keeps
 the form's order (`rankTalks` in `lib/survey.ts`).
 
-The approach groups are small (the smallest has 5 respondents in the 2026
+Two talks with scores that the data cannot separate can also rank as a tie:
+`TIED_TALKS` in `lib/survey-form.ts` lists them, and a ranking then gives
+them in the form's order. Before you add a set, test the difference between
+its talks over all respondents, with a paired test (`pairedShare` in
+`tasks/2026-12-25-late-responses/evidence/reanalysis.ts`). Many neighbours in
+the ranking are ties in this sense, so add a set only when the order matters
+on a slide. If a new CSV puts another talk between them, the scores decide.
+
+The approach groups are small (the smallest has 7 respondents in the 2026
 data), so their scores have large steps and many ties. Before you say on a
 slide that groups want different talks, or the same talks, run
 `pnpm level-differences`: it tests each claim against chance. That no
@@ -63,8 +71,9 @@ that could have given it (Bonferroni: 0.05 divided by that number). Below
 not on a slide. Above 0.05, make no claim of a difference. The choice of
 which talks to plan uses the means of all respondents, with no test: the
 test is only for claims that groups differ. For the 2026 data,
-see task `tasks/2026-11-17-level-differences/`. The script reads the CSV and
-prints aggregates only.
+see tasks `tasks/2026-11-17-level-differences/` and
+`tasks/2026-12-25-late-responses/`. The script reads the CSV and prints
+aggregates only.
 
 ## Free-text answers
 

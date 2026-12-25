@@ -1,0 +1,15 @@
+# Agreement, all people
+Foundational / Foundations + int.: 0.48
+Foundational / Mostly int.: 0.51
+Foundational / Advanced: 0.18
+Foundations + int. / Mostly int.: 0.77
+Foundations + int. / Advanced: 0.57
+Mostly int. / Advanced: 0.85
+
+# Foundations + int.: Foundational (7) agrees 0.48; 7 random people of Mostly int. agree 0.64 [0.45, 0.77], and 4.6% of the draws agree as little as Foundational
+
+# Advanced: Foundations + int. (17) agrees 0.57; 17 random people of Mostly int. agree 0.80 [0.64, 0.89], and 0.2% of the draws agree as little as Foundations + int.
+
+# Foundational: Foundations + int. (17) agrees 0.48; 17 random people of Mostly int. agree 0.48 [0.32, 0.62], and 49.5% of the draws agree as little as Foundations + int.
+
+# Mostly int.: Advanced agrees 0.07 more than Foundations + int., p = 0.245

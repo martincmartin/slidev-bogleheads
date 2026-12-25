@@ -1,6 +1,15 @@
 import assert from 'node:assert/strict'
 import { test } from 'node:test'
-import { clicksFromOrder, formatShare, layoutDotLabels, layoutPie, scaleFraction, stackLabels } from './charts.ts'
+import {
+  formatShare,
+  joinDots,
+  layoutLine,
+  layoutDotLabels,
+  layoutPie,
+  revealClicks,
+  scaleFraction,
+  stackLabels,
+} from './charts.ts'
 
 const GEOMETRY = {
   width: 800,
@@ -31,6 +40,16 @@ test('layoutPie puts each label on the side of its wedge, with its heading level
       { x: 250 + 6, y: 200 },
     ],
   )
+})
+
+test('layoutLine spaces the points evenly inside the inset, with 0 at the bottom and the maximum at the top', () => {
+  const geometry = { width: 110, height: 60, inset: 10 }
+  assert.deepEqual(layoutLine([0, 1.5, 3], 3, geometry), [
+    { x: 10, y: 60 },
+    { x: 55, y: 30 },
+    { x: 100, y: 0 },
+  ])
+  assert.throws(() => layoutLine([1], 3, geometry), /two or more values/)
 })
 
 test('stackLabels moves colliding labels apart as a group, centred on where they want to be, and keeps them in bounds', () => {
@@ -144,10 +163,26 @@ test('scaleFraction gives the place of a value on a scale from 0 to max, and 0 f
   assert.equal(scaleFraction(2, 0), 0)
 })
 
-test('clicksFromOrder gives each series the click of its place in the order', () => {
-  // Series 3 first, then 2, 4 and 1.
-  assert.deepEqual(clicksFromOrder([3, 2, 4, 1], 4), [4, 2, 1, 3])
-  assert.throws(() => clicksFromOrder([], 3), /each of 1 to 3 once/)
-  assert.throws(() => clicksFromOrder([1, 1, 2], 3), /each of 1 to 3 once/)
-  assert.throws(() => clicksFromOrder([1, 2], 3), /each of 1 to 3 once/)
+test('revealClicks shows the series in the order, each joined series with its line on the next click', () => {
+  const series = ['one', 'two', 'three'].map((label) => ({ label, count: 1, color: 'red' }))
+  const [one, two, three] = series
+  assert.ok(one && two && three)
+  const clicks = revealClicks([3, 1, 2], series, [three, two])
+  assert.deepEqual(clicks.get(three), { dots: 1, line: 2 })
+  assert.deepEqual(clicks.get(one), { dots: 3, line: undefined })
+  assert.deepEqual(clicks.get(two), { dots: 4, line: 5 })
+  for (const order of [[], [1, 1, 2], [1, 2], [1, 2, 4]]) {
+    assert.throws(() => revealClicks(order, series, []), /each of 1 to 3 once/)
+  }
+})
+
+test('joinDots gives the middle of each row, at the value of the series, in percent', () => {
+  const [one, other] = ['one', 'other'].map((label) => ({ label, count: 1, color: 'red' }))
+  assert.ok(one && other)
+  const rows = [0, 3].map((value) => ({ label: String(value), points: [{ series: one, value }] }))
+  assert.deepEqual(joinDots(one, rows, 3), [
+    { x: 0, y: 25 },
+    { x: 100, y: 75 },
+  ])
+  assert.throws(() => joinDots(other, rows, 3), /no dot of other/)
 })

@@ -1,0 +1,38 @@
+# 1. Which talks: do the levels differ at all? (one test for the groups together)
+all four levels: p = 0.0151; the three larger levels: p = 0.0331
+
+# 2. Does the pattern shift step by step with the level? (sum over the talks of the squared trend)
+4 levels: p = 0.0010
+3 levels: p = 0.0032
+
+# 3. Agreement against identical tastes: how often two random groups of "Mostly int." of these sizes agree as little
+Found. + int. vs Advanced: agreement 0.57; identical tastes (sizes 17 and 17) agree this little 0.2% of the time
+Found. + int. vs Mostly int.: agreement 0.77; identical tastes (sizes 12 and 31) agree this little 31.0% of the time
+Mostly int. vs Advanced: agreement 0.85; identical tastes (sizes 31 and 12) agree this little 76.5% of the time
+
+# 4. Withdrawal Rates minus Roth Conversions, by level, and its trend
+  Foundational: 1.29
+  Found. + int.: 0.18
+  Mostly int.: 0.05
+  Advanced: -0.88
+trend: p = 0.00005
+trend without Foundational: p = 0.0047
+corrected for every pair of the four most wanted talks (6 pairs): p = 0.0005; its rank among them: 1
+corrected for every pair of the seven most wanted talks (21 pairs): p = 0.0007; its rank among them: 1
+corrected for every pair of all 25 talks (300 pairs): p = 0.0030; its rank among them: 2
+
+# 5. How sure is "taxes first" at each level? Bootstrap: share of resamples
+Foundational: taxes first 6%, taxes in the top three 25%, open discussion in the top three 15%
+Found. + int.: taxes first 66%, taxes in the top three 100%, open discussion in the top three 90%
+Mostly int.: taxes first 96%, taxes in the top three 100%, open discussion in the top three 63%
+Advanced: taxes first 57%, taxes in the top three 96%, open discussion in the top three 54%
+
+# 6. Does one list serve every level? Mean interest in everyone's top 4 and 5, against the level's own top 4 and 5
+top 4, Foundational: 1.43 of 1.75 (82%)
+top 4, Found. + int.: 2.18 of 2.24 (97%)
+top 4, Mostly int.: 2.05 of 2.05 (100%)
+top 4, Advanced: 1.97 of 2.10 (94%)
+top 5, Foundational: 1.46 of 1.69 (86%)
+top 5, Found. + int.: 2.14 of 2.19 (98%)
+top 5, Mostly int.: 1.98 of 2.00 (99%)
+top 5, Advanced: 1.86 of 2.06 (90%)

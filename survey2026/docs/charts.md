@@ -3,7 +3,8 @@
 This doc covers how the deck draws its charts: the components, their inputs,
 the colour and size tokens, and the click steps. Read it before you add or
 change a chart, a chart component or a chart token. Tasks:
-`tasks/2026-11-16-chart-framework/`.
+`tasks/2026-11-16-chart-framework/`, `tasks/2026-12-25-late-responses/` (the
+level slides: their order, the joined dots and the line grid).
 
 ## The rules
 
@@ -23,9 +24,8 @@ change a chart, a chart component or a chart token. Tasks:
   `--palette-neutral` (a grey). A bar whose item has `featured` is
   `--palette-accent`: the item that the headline names in the accent
   (`../docs/theme.md`, "Visual style"). The function that makes a chart's
-  items sets `featured` from data, not the slide's markup: the top talks
-  (`talkExtremes`, its `featured` count), the discussion formats, the themes
-  of a life change (`lifeChange` in `lib/free-text.ts`).
+  items sets `featured` from data, not the slide's markup: the discussion
+  formats, the themes of a life change (`lifeChange` in `lib/free-text.ts`).
 - An entity keeps its colour in every chart. Each approach (a preferred
   level) has its colour on the `Approach` object (`lib/survey.ts`): the
   theme's sequential colour of its level. No text goes on these colours: in
@@ -79,12 +79,25 @@ change a chart, a chart component or a chart token. Tasks:
   little as it can, with no leader through another label, and it throws if
   they do not fit. The component measures each label in the page, again
   whenever its size changes, because a slide that Slidev has mounted but
-  not shown measures 0. The dots of one series are not joined across rows:
-  the rows are categories with no order, so a line would show a trend that
-  is not there. `revealOrder` (from the slide's frontmatter) shows each
+  not shown measures 0. `revealOrder` (from the slide's frontmatter) shows each
   series, its dots, its label and its leader, on a click of its own, in the
-  given order (`clicksFromOrder`). `featuredTalks` (`lib/slides.ts`)
-  chooses its talks.
+  given order. For a series in `joined`, the next click joins its dots with a
+  line in its colour (`revealClicks`, `joinDots`). Join dots only
+  when the rows have an order: across rows in no order, a line would show a
+  trend that is not there. On the level slide, the rows go from the talk that
+  skews most to the advanced levels to the one that skews most to the basic
+  ones (`levelSkew` in `lib/survey.ts`), so the lines show how the levels
+  change places. Only the two end levels are joined: four lines tangle where
+  three levels are close. `featuredTalks` (`lib/slides.ts`) chooses its
+  talks.
+- `LineGrid.vue`: small multiples: one small line chart for each item (for
+  example each talk), four to a row, all on one scale. Each line goes
+  through one value for each step of an ordered x axis (for example the
+  levels). Use it to show how a value changes with the step. The first chart
+  of a row has the scale's labels, and each chart names the two ends of its
+  x axis: the names of all the steps do not fit. `layoutLine`
+  (`lib/charts.ts`) places the points. `interestPanels` (`lib/slides.ts`)
+  gives the talks in the same order as the dot plot (`talksBySkew`).
 - `PhraseCloud.vue`: short phrases in tilted bubbles that fill the slide,
   shorter phrases larger. On a step from a neighbouring slide they appear
   one after another; on a jump, and in print, the full cloud shows at once

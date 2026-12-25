@@ -116,13 +116,17 @@ export function topicOfColumn(column: string): string | undefined {
   return column.slice(INTEREST_COLUMN_PREFIX.length, -INTEREST_COLUMN_SUFFIX.length)
 }
 
+const WITHDRAWAL_RATES: TalkTopic = {
+  topic: 'Safe Withdrawal Rates: The 4% Rule, When to Retire, Withdrawal Strategies & Sequence of Returns',
+  shortName: 'Withdrawal Rates',
+}
+
+const ROTH_CONVERSIONS: TalkTopic = { topic: 'Roth Conversions', shortName: 'Roth Conversions' }
+
 /** The talks of the interest questions, in the form's order. */
 export const TALKS: readonly TalkTopic[] = [
   { topic: 'Asset Allocation: What Percentage Should Be in Stocks vs. Bonds?', shortName: 'Asset Allocation' },
-  {
-    topic: 'Safe Withdrawal Rates: The 4% Rule, When to Retire, Withdrawal Strategies & Sequence of Returns',
-    shortName: 'Withdrawal Rates',
-  },
+  WITHDRAWAL_RATES,
   {
     topic: 'Emotions and Investing: Financial News, FOMO, Panic Selling & Staying the Course',
     shortName: 'Emotions',
@@ -144,7 +148,7 @@ export const TALKS: readonly TalkTopic[] = [
     topic: 'Sharing Financial Resources: Books, Blogs, Podcasts, Videos, Emails, Social Media, etc.',
     shortName: 'Resources',
   },
-  { topic: 'Roth Conversions', shortName: 'Roth Conversions' },
+  ROTH_CONVERSIONS,
   { topic: 'Required Minimum Distributions (RMDs)', shortName: 'RMDs' },
   { topic: 'Charitable Giving Strategies', shortName: 'Charitable Giving' },
   { topic: 'Annuities', shortName: 'Annuities' },
@@ -156,3 +160,11 @@ export const TALKS: readonly TalkTopic[] = [
   },
   { topic: 'Understanding the Basic Philosophies of Boglehead Investing', shortName: 'Boglehead Basics' },
 ]
+
+/**
+ * Sets of talks that a ranking lists as a tie, in the form's order, although
+ * their scores differ by a little: the data cannot separate them (`rankTalks`
+ * in lib/survey.ts). Test a set before you add it (docs/survey-data.md,
+ * "Interest score").
+ */
+export const TIED_TALKS: readonly (readonly TalkTopic[])[] = [[WITHDRAWAL_RATES, ROTH_CONVERSIONS]]

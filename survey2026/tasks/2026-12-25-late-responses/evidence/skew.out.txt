@@ -1,0 +1,54 @@
+
+# all four levels (85 people): the change from the first to the last level on a fitted line (of 3), its 95% interval, and p
+Roth Conversions        +1.04 [0.34, 1.64]  p = 0.0059  FDR 0.08  corrected for 25: 0.107  corrected for the slide's 8: 0.041
+Boglehead Basics        -1.07 [-1.79, -0.35]  p = 0.0062  FDR 0.08  corrected for 25: 0.102  corrected for the slide's 8: 0.039
+Withdrawal Rates        -0.78 [-1.51, -0.07]  p = 0.0631  FDR 0.38  corrected for 25: 0.603  corrected for the slide's 8: 0.318
+Bonds                   -0.77 [-1.56, -0.03]  p = 0.0690  FDR 0.38  corrected for 25: 0.655
+Medicare                +0.76 [-0.04, 1.58]  p = 0.0768  FDR 0.38  corrected for 25: 0.728
+RMDs                    +0.67 [-0.13, 1.50]  p = 0.1054  FDR 0.44  corrected for 25: 0.798  corrected for the slide's 8: 0.491
+Cybersecurity           +0.67 [-0.27, 1.51]  p = 0.1388  FDR 0.50  corrected for 25: 0.895  corrected for the slide's 8: 0.600
+Charitable Giving       +0.52 [-0.36, 1.39]  p = 0.2087  FDR 0.54  corrected for 25: 0.970
+Long-Term Care          +0.57 [-0.25, 1.35]  p = 0.2109  FDR 0.54  corrected for 25: 0.977
+Taxes                   +0.47 [-0.44, 1.32]  p = 0.2161  FDR 0.54  corrected for 25: 0.980  corrected for the slide's 8: 0.785
+AI vs. Indexing         -0.42 [-1.20, 0.30]  p = 0.3216  FDR 0.73  corrected for 25: 0.998  corrected for the slide's 8: 0.896
+Resources               +0.40 [-0.43, 1.18]  p = 0.3846  FDR 0.77  corrected for 25: 1.000
+Policy Statement        +0.36 [-0.41, 1.12]  p = 0.4086  FDR 0.77  corrected for 25: 1.000
+Asset Allocation        -0.29 [-1.08, 0.48]  p = 0.4789  FDR 0.77  corrected for 25: 1.000
+TIPS                    +0.30 [-0.49, 1.09]  p = 0.5183  FDR 0.77  corrected for 25: 1.000
+Emotions                -0.27 [-1.02, 0.53]  p = 0.5575  FDR 0.77  corrected for 25: 1.000
+Stocks                  -0.24 [-0.96, 0.49]  p = 0.5605  FDR 0.77  corrected for 25: 1.000
+REITs                   -0.23 [-0.99, 0.56]  p = 0.5856  FDR 0.77  corrected for 25: 1.000
+Tax-Loss Harvesting     +0.23 [-0.57, 0.96]  p = 0.5863  FDR 0.77  corrected for 25: 1.000
+Buying a House          -0.18 [-0.84, 0.49]  p = 0.6177  FDR 0.77  corrected for 25: 1.000
+Open Discussion         +0.20 [-0.71, 1.00]  p = 0.6464  FDR 0.77  corrected for 25: 1.000  corrected for the slide's 8: 0.999
+Annuities               +0.16 [-0.55, 0.85]  p = 0.7210  FDR 0.81  corrected for 25: 1.000
+Gold                    +0.14 [-0.55, 0.77]  p = 0.7417  FDR 0.81  corrected for 25: 1.000
+Disability & Life Ins.  -0.08 [-0.83, 0.62]  p = 0.8318  FDR 0.87  corrected for 25: 1.000
+Social Security         +0.07 [-0.75, 0.91]  p = 0.9027  FDR 0.90  corrected for 25: 1.000
+
+# without Foundational (78 people): the change from the first to the last level on a fitted line (of 3), its 95% interval, and p
+Bonds                   -1.06 [-1.67, -0.41]  p = 0.0053  FDR 0.13  corrected for 25: 0.080
+Boglehead Basics        -0.82 [-1.48, -0.14]  p = 0.0203  FDR 0.25  corrected for 25: 0.252  corrected for the slide's 8: 0.107
+RMDs                    +0.71 [0.02, 1.38]  p = 0.0570  FDR 0.37  corrected for 25: 0.550  corrected for the slide's 8: 0.274
+Withdrawal Rates        -0.71 [-1.36, -0.03]  p = 0.0635  FDR 0.37  corrected for 25: 0.588  corrected for the slide's 8: 0.321
+Medicare                +0.71 [-0.01, 1.39]  p = 0.0737  FDR 0.37  corrected for 25: 0.658
+AI vs. Indexing         -0.59 [-1.28, 0.13]  p = 0.1246  FDR 0.52  corrected for 25: 0.836  corrected for the slide's 8: 0.533
+Charitable Giving       +0.47 [-0.22, 1.16]  p = 0.2014  FDR 0.72  corrected for 25: 0.961
+Asset Allocation        -0.41 [-1.09, 0.29]  p = 0.2659  FDR 0.80  corrected for 25: 0.990
+Roth Conversions        +0.35 [-0.23, 0.89]  p = 0.3194  FDR 0.80  corrected for 25: 0.997  corrected for the slide's 8: 0.895
+Open Discussion         -0.35 [-0.98, 0.27]  p = 0.3201  FDR 0.80  corrected for 25: 0.997  corrected for the slide's 8: 0.885
+Stocks                  -0.35 [-1.04, 0.35]  p = 0.3512  FDR 0.80  corrected for 25: 0.999
+Gold                    -0.24 [-0.93, 0.43]  p = 0.5486  FDR 0.98  corrected for 25: 1.000
+Emotions                -0.24 [-0.98, 0.55]  p = 0.5915  FDR 0.98  corrected for 25: 1.000
+Long-Term Care          +0.24 [-0.53, 1.00]  p = 0.6035  FDR 0.98  corrected for 25: 1.000
+REITs                   -0.18 [-0.90, 0.56]  p = 0.6881  FDR 0.98  corrected for 25: 1.000
+Tax-Loss Harvesting     -0.18 [-0.88, 0.55]  p = 0.6893  FDR 0.98  corrected for 25: 1.000
+TIPS                    +0.18 [-0.53, 0.87]  p = 0.6952  FDR 0.98  corrected for 25: 1.000
+Taxes                   -0.12 [-0.70, 0.48]  p = 0.7694  FDR 0.98  corrected for 25: 1.000  corrected for the slide's 8: 1.000
+Buying a House          -0.12 [-0.71, 0.49]  p = 0.7804  FDR 0.98  corrected for 25: 1.000
+Cybersecurity           +0.12 [-0.69, 0.91]  p = 0.8224  FDR 0.98  corrected for 25: 1.000  corrected for the slide's 8: 1.000
+Disability & Life Ins.  -0.06 [-0.69, 0.58]  p = 0.9215  FDR 0.98  corrected for 25: 1.000
+Social Security         +0.06 [-0.66, 0.81]  p = 0.9348  FDR 0.98  corrected for 25: 1.000
+Policy Statement        +0.06 [-0.65, 0.78]  p = 0.9387  FDR 0.98  corrected for 25: 1.000
+Annuities               +0.06 [-0.64, 0.75]  p = 0.9394  FDR 0.98  corrected for 25: 1.000
+Resources               +0.00 [-0.70, 0.71]  p = 1.0000  FDR 1.00  corrected for 25: 1.000

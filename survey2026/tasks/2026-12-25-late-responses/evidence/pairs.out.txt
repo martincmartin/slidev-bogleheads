@@ -1,0 +1,20 @@
+
+# all four levels (85 people), the 8 largest of 300 pairs
+Roth Conversions / Boglehead Basics      r = 0.461  p = 0.0001  corrected for all pairs: 0.0026
+Withdrawal Rates / Roth Conversions      r = 0.453  p = 0.0001  corrected for all pairs: 0.0039
+RMDs / Boglehead Basics                  r = 0.405  p = 0.0002  corrected for all pairs: 0.0270
+Bonds / Roth Conversions                 r = 0.392  p = 0.0001  corrected for all pairs: 0.0427
+Medicare / Boglehead Basics              r = 0.391  p = 0.0004  corrected for all pairs: 0.0432
+Policy Statement / Boglehead Basics      r = 0.372  p = 0.0014  corrected for all pairs: 0.0830
+Taxes / Boglehead Basics                 r = 0.366  p = 0.0008  corrected for all pairs: 0.1033
+Withdrawal Rates / RMDs                  r = 0.365  p = 0.0006  corrected for all pairs: 0.1048
+
+# without Foundational (78 people), the 8 largest of 300 pairs
+Bonds / TIPS                             r = 0.434  p = 0.0003  corrected for all pairs: 0.0148
+RMDs / Boglehead Basics                  r = 0.426  p = 0.0002  corrected for all pairs: 0.0186
+Withdrawal Rates / RMDs                  r = 0.420  p = 0.0003  corrected for all pairs: 0.0228
+Bonds / RMDs                             r = 0.419  p = 0.0006  corrected for all pairs: 0.0233
+Bonds / Medicare                         r = 0.415  p = 0.0005  corrected for all pairs: 0.0277
+Medicare / Boglehead Basics              r = 0.383  p = 0.0007  corrected for all pairs: 0.0865
+Bonds / Roth Conversions                 r = 0.356  p = 0.0023  corrected for all pairs: 0.1901
+AI vs. Indexing / RMDs                   r = 0.352  p = 0.0017  corrected for all pairs: 0.2078

@@ -1,10 +1,18 @@
 // The chart inputs for each slide, made from the survey.
 
-import { formatShare, type BarItem, type DotRow, type DotSeries, type PieItem, type Tick } from './charts.ts'
+import {
+  formatShare,
+  type BarItem,
+  type DotRow,
+  type DotSeries,
+  type LinePanel,
+  type PieItem,
+  type Tick,
+} from './charts.ts'
 import { approachName } from './labels.ts'
 import type { OtherTopics } from './free-text.ts'
 import { FORMAT_OPTIONS, INTEREST_LEVELS, type FormatOption } from './survey-form.ts'
-import { meanScore, rankTalks, type ChoiceCount, type RankedTalk, type Survey, type Talk } from './survey.ts'
+import { levelSkew, meanScore, rankTalks, type ChoiceCount, type RankedTalk, type Survey, type Talk } from './survey.ts'
 
 /** The highest interest score: the end of the scale of a score bar chart. */
 export const MAX_INTEREST_SCORE = Math.max(...INTEREST_LEVELS.map((level) => level.score))
@@ -118,28 +126,21 @@ export interface TalkExtremes {
   readonly between: number
 }
 
-export function talkExtremes(survey: Survey, count: number, featured: number): TalkExtremes {
+export function talkExtremes(survey: Survey, count: number): TalkExtremes {
   const ranked = rankTalks(survey.talks, survey.approaches)
   if (!Number.isInteger(count) || count < 1 || 2 * count > ranked.length) {
     throw new Error(`talkExtremes needs a count from 1 to ${String(Math.floor(ranked.length / 2))}: ${String(count)}`)
   }
-  if (!Number.isInteger(featured) || featured < 0 || featured > count) {
-    throw new Error(`talkExtremes needs from 0 to ${String(count)} featured talks: ${String(featured)}`)
-  }
-  const item = (entry: RankedTalk, index: number): BarItem => ({
-    label: entry.talk.topic,
-    value: entry.score,
-    featured: index < featured,
-  })
+  const item = (entry: RankedTalk): BarItem => ({ label: entry.talk.topic, value: entry.score })
   return {
     top: ranked.slice(0, count).map(item),
-    bottom: ranked.slice(-count).map((entry) => item(entry, count)),
+    bottom: ranked.slice(-count).map(item),
     between: ranked.length - 2 * count,
   }
 }
 
 /**
- * The talks that the level charts show: the `top` talks over all
+ * The talks that the level chart shows: the `top` talks over all
  * respondents, then the `contrasts` other talks with the largest gap between
  * the first and the last approach.
  */
@@ -159,29 +160,45 @@ export function featuredTalks(survey: Survey, top: number, contrasts: number): T
   return [...topTalks, ...contrastTalks]
 }
 
-/** The short names of the contrast talks of featuredTalks, for a slide, for example "Boglehead Basics". */
-export function contrastNames(survey: Survey, top: number, contrasts: number): string {
-  return featuredTalks(survey, top, contrasts)
-    .slice(top)
-    .map((talk) => talk.shortName)
-    .join(', ')
+/**
+ * The featured talks (featuredTalks), from the one that skews most to the
+ * advanced approaches to the one that skews most to the basic ones (levelSkew).
+ */
+function talksBySkew(survey: Survey, top: number, contrasts: number): Talk[] {
+  return featuredTalks(survey, top, contrasts).sort(
+    (one, other) => levelSkew(other, survey.approaches) - levelSkew(one, survey.approaches),
+  )
 }
 
 /** The input of a DotPlot of interest by approach. */
 export interface InterestByLevel {
   readonly series: DotSeries[]
   readonly rows: DotRow[]
+  /** The series whose dots a line joins: the first and the last approach. */
+  readonly joined: DotSeries[]
 }
 
-/** Each approach's mean score for each featured talk (featuredTalks), one row for each talk. */
+/** Each approach's mean score for each featured talk, one row for each talk, in the order of talksBySkew. */
 export function interestByLevel(survey: Survey, top: number, contrasts: number): InterestByLevel {
   const groups = survey.approaches.map((approach) => ({
     approach,
     series: { label: approachName(approach.answer), count: approach.count, color: approach.color },
   }))
-  const rows = featuredTalks(survey, top, contrasts).map((talk) => ({
+  const rows = talksBySkew(survey, top, contrasts).map((talk) => ({
     label: talk.shortName,
     points: groups.map(({ approach, series }) => ({ series, value: meanScore(talk, [approach]) })),
   }))
-  return { series: groups.map((group) => group.series), rows }
+  const series = groups.map((group) => group.series)
+  return { series, rows, joined: series.filter((_, index) => index === 0 || index === series.length - 1) }
+}
+
+/**
+ * One panel for each featured talk, in the order of talksBySkew: its mean
+ * score at each level, from the least to the most advanced.
+ */
+export function interestPanels(survey: Survey, top: number, contrasts: number): LinePanel[] {
+  return talksBySkew(survey, top, contrasts).map((talk) => ({
+    label: talk.shortName,
+    values: survey.approaches.map((approach) => meanScore(talk, [approach])),
+  }))
 }

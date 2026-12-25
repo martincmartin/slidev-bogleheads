@@ -1,0 +1,16 @@
+$ node tasks/2026-12-25-late-responses/evidence/overlaps.ts survey.csv 808a9ec1a2b9 b8f7e2d4ed77 763e17c348b8 
+format, all (84 answered): talk 75, panel 49, group discussion 41, roundtable 33, a discussion format 49, talk and discussion 43
+format, early 58 (57 answered): talk 51, panel 33, group discussion 30, roundtable 24, a discussion format 36, talk and discussion 32
+format, late 27 (27 answered): talk 24, panel 16, group discussion 11, roundtable 9, a discussion format 13, talk and discussion 11
+struggle answers: 25
+struggle answers excluded: 3
+real questions: 22
+would present or lead (yes or maybe): 14
+both: 6
+offering (either): 30
+real questions from people who chose the group discussion: 14
+real questions from people who chose a discussion format: 16
+would help plan (yes or maybe): 26
+would present, plan, or both: 30
+would present and plan: 10
+answered both the other-topics and the struggle question: 13

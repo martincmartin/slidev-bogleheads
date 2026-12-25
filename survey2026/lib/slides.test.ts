@@ -5,6 +5,7 @@ import {
   formatDiscussionShare,
   formatItems,
   interestByLevel,
+  interestPanels,
   INTEREST_TICKS,
   NO_ANSWER_EQUIVALENT,
   otherTopicItems,
@@ -26,10 +27,10 @@ test('INTEREST_TICKS names each score by its answer, lowest first', () => {
   ])
 })
 
-test('talkExtremes gives the best and the worst talks, best first, the number between, and the featured best', () => {
+test('talkExtremes gives the best and the worst talks, best first, and the number between', () => {
   // Talk n has n respondents at "Definitely attend" and 1 at "Unlikely", so a later talk scores higher.
   const summary = makeSummary((talkIndex) => [0, 1, 0, 0, talkIndex])
-  const extremes = talkExtremes(loadSurvey(summary), 2, 1)
+  const extremes = talkExtremes(loadSurvey(summary), 2)
   const last = TALKS.length - 1
   assert.deepEqual(
     extremes.top.map((item) => item.label),
@@ -40,12 +41,7 @@ test('talkExtremes gives the best and the worst talks, best first, the number be
     [TALKS[1]?.topic, TALKS[0]?.topic],
   )
   assert.equal(extremes.between, TALKS.length - 4)
-  assert.deepEqual(
-    [...extremes.top, ...extremes.bottom].map((item) => item.featured),
-    [true, false, false, false],
-  )
-  assert.throws(() => talkExtremes(loadSurvey(summary), Math.floor(TALKS.length / 2) + 1, 0), /needs a count/)
-  assert.throws(() => talkExtremes(loadSurvey(summary), 2, 3), /featured talks/)
+  assert.throws(() => talkExtremes(loadSurvey(summary), Math.floor(TALKS.length / 2) + 1), /needs a count/)
 })
 
 test('featuredTalks gives the top talks, then the talks with the largest gap between the end groups', () => {
@@ -72,6 +68,36 @@ test('featuredTalks gives the top talks, then the talks with the largest gap bet
   }
 })
 
+test('interestByLevel orders the talks from the most advanced to the most basic, and joins the end levels', () => {
+  // Talk 0 is most wanted at approach 0, talk 1 at the last approach, and talk 2 at each approach the same.
+  const summary = makeSummary(
+    (talkIndex, approachIndex) => {
+      const level = [4 - approachIndex, approachIndex + 1, 4][talkIndex] ?? 1
+      return [0, 0, 0, 0, 0].map((_none, index) => (index === level ? 1 : 0))
+    },
+    { approaches: APPROACH_ANSWERS.map((answer) => ({ answer, count: 1 })) },
+  )
+  const result = interestByLevel(loadSurvey(summary), 3, 0)
+  assert.deepEqual(
+    result.rows.map((row) => row.label),
+    [1, 2, 0].map((index) => TALKS[index]?.shortName),
+  )
+  assert.deepEqual(result.joined, [result.series[0], result.series.at(-1)])
+})
+
+test('interestPanels gives the mean at each level for each talk, from the most advanced talk to the most basic', () => {
+  // Talk 1 is the best: Definitely at approach 0, and one step less at each approach after it. Every other talk: Unlikely.
+  const summary = makeSummary(
+    (talkIndex, approachIndex) =>
+      [0, 0, 0, 0, 0].map((_none, level) => (level === (talkIndex === 1 ? 4 - approachIndex : 1) ? 1 : 0)),
+    { approaches: APPROACH_ANSWERS.map((answer) => ({ answer, count: 1 })) },
+  )
+  assert.deepEqual(interestPanels(loadSurvey(summary), 2, 0), [
+    { label: TALKS[0]?.shortName, values: [0, 0, 0, 0] },
+    { label: TALKS[1]?.shortName, values: [3, 2, 1, 0] },
+  ])
+})
+
 test('otherTopicItems gives a bar for each theme, with its name and description, featuring a life change', () => {
   const items = otherTopicItems({
     answered: 3,
@@ -79,6 +105,7 @@ test('otherTopicItems gives a bar for each theme, with its name and description,
       { name: 'Wills', description: 'And trusts', count: 2, lifeChange: true },
       { name: 'Bonds', description: 'Ladders', count: 1, lifeChange: false },
     ],
+    singles: 0,
   })
   assert.deepEqual(items, [
     { label: 'Wills — And trusts', value: 2, featured: true },

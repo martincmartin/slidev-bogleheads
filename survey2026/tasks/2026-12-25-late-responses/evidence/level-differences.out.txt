@@ -1,0 +1,52 @@
+Respondents: 85. Groups: Foundational and accessible (7), Foundations + intermediate (17), Mostly intermediate/deeper (44), Advanced (17).
+
+Mean score of each talk (0 Unlikely or no answer … 3 Definitely), and its rank in the group:
+Talk                    Foundational and accessible  Foundations + intermediate   Mostly intermediate/deeper   Advanced                     
+Asset Allocation        1.43 #5                      1.71 #7                      1.55 #12                     1.29 #15                     
+Withdrawal Rates        2.14 #1                      2.06 #4                      2.00 #2                      1.35 #14                     
+Emotions                1.43 #5                      1.24 #17                     1.48 #14                     1.00 #22                     
+AI vs. Indexing         1.57 #3                      2.00 #5                      1.68 #8                      1.41 #11                     
+REITs                   1.29 #12                     1.24 #17                     1.18 #21                     1.06 #18                     
+Policy Statement        1.00 #15                     1.35 #16                     1.55 #12                     1.41 #11                     
+Disability & Life Ins.  1.00 #15                     1.12 #21                     0.84 #23                     1.06 #18                     
+Bonds                   1.43 #5                      2.12 #3                      1.68 #8                      1.06 #18                     
+Stocks                  1.14 #14                     1.47 #13                     1.20 #20                     1.12 #17                     
+Taxes                   1.43 #5                      2.41 #1                      2.27 #1                      2.29 #1                      
+Tax-Loss Harvesting     0.86 #20                     1.59 #9                      1.41 #16                     1.41 #11                     
+Buying a House          0.71 #24                     0.65 #25                     0.59 #25                     0.53 #25                     
+Social Security         1.43 #5                      1.41 #14                     1.48 #14                     1.47 #10                     
+Gold                    0.29 #25                     0.88 #23                     0.84 #23                     0.65 #24                     
+Long-Term Care          0.86 #20                     1.41 #14                     1.34 #17                     1.65 #8                      
+Medicare                1.43 #5                      1.18 #19                     1.77 #6                      1.88 #4                      
+Resources               1.00 #15                     1.59 #9                      1.64 #10                     1.59 #9                      
+Roth Conversions        0.86 #20                     1.88 #6                      1.95 #4                      2.24 #2                      
+RMDs                    1.57 #3                      1.18 #19                     1.80 #5                      1.88 #4                      
+Charitable Giving       1.00 #15                     0.76 #24                     1.32 #18                     1.24 #16                     
+Annuities               1.00 #15                     1.00 #22                     1.27 #19                     1.06 #18                     
+TIPS                    1.43 #5                      1.59 #9                      1.64 #10                     1.76 #7                      
+Cybersecurity           0.86 #20                     1.71 #7                      1.73 #7                      1.82 #6                      
+Open Discussion         1.29 #12                     2.35 #2                      1.98 #3                      2.00 #3                      
+Boglehead Basics        1.71 #2                      1.59 #9                      1.11 #22                     0.76 #23                     
+
+Shared top 5 (ties at the cut counted in), and permutation tests (20000 rounds):
+Foundational and accessible (7) vs Foundations + intermediate (17): shared top 4; which talks: p = 0.256; overall level gap 0.29: p = 0.237
+Foundational and accessible (7) vs Mostly intermediate/deeper (44): shared top 3; which talks: p = 0.153; overall level gap 0.29: p = 0.291
+Foundational and accessible (7) vs Advanced (17): shared top 3; which talks: p = 0.001; overall level gap 0.19: p = 0.505
+Foundations + intermediate (17) vs Mostly intermediate/deeper (44): shared top 3; which talks: p = 0.080; overall level gap 0.01: p = 0.971
+Foundations + intermediate (17) vs Advanced (17): shared top 2; which talks: p = 0.008; overall level gap 0.10: p = 0.634
+Mostly intermediate/deeper (44) vs Advanced (17): shared top 4; which talks: p = 0.302; overall level gap 0.09: p = 0.632
+
+Agreement of each pair (1: same order of interest, 0: unrelated), how often unrelated tastes reach it (20000 shuffles), and what identical tastes give with groups of the same sizes (random splits of the largest group):
+Foundational and accessible (7) vs Foundations + intermediate (17): agreement 0.48; unrelated tastes: p = 0.007; identical tastes give about 0.71
+Foundational and accessible (7) vs Mostly intermediate/deeper (44): agreement 0.51; unrelated tastes: p = 0.005; identical tastes give about 0.73
+Foundational and accessible (7) vs Advanced (17): agreement 0.18; unrelated tastes: p = 0.196; identical tastes give about 0.71
+Foundations + intermediate (17) vs Mostly intermediate/deeper (44): agreement 0.77; unrelated tastes: p < 0.001; identical tastes give about 0.81
+Foundations + intermediate (17) vs Advanced (17): agreement 0.57; unrelated tastes: p = 0.001; identical tastes give about 0.80
+Mostly intermediate/deeper (44) vs Advanced (17): agreement 0.85; unrelated tastes: p < 0.001; identical tastes give about 0.80
+
+Largest gaps, Foundational and accessible (7) minus Advanced (17):
+  Roth Conversions: -1.38
+  Cybersecurity: -0.97
+  Boglehead Basics: +0.95
+  Taxes: -0.87
+  Long-Term Care: -0.79

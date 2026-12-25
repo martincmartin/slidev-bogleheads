@@ -9,47 +9,44 @@ export interface TopicTheme {
   readonly description: string
   /** The number of respondents whose answer is in this theme. One answer can be in two themes. */
   readonly count: number
-  /** The theme starts from a change in life: retiring, moving, ageing, selling a business. Judged by hand. */
+  /** The theme starts from a change in life: retiring, moving, aging, becoming single. Judged by hand. */
   readonly lifeChange: boolean
 }
 
 export interface OtherTopics {
   /** The number of answers that were grouped. It must equal Survey.otherTopicsAnswered. */
   readonly answered: number
-  /** Most named first. */
+  /** The themes that two or more respondents named, most named first. */
   readonly themes: readonly TopicTheme[]
+  /** The number of other topics, each from one respondent. The task lists them. */
+  readonly singles: number
 }
 
-// Grouped from the CSV with SHA-256 23b85cb7…, in task tasks/2026-11-17-other-topics/.
+// Grouped from the CSV with SHA-256 04e6a006…, in task tasks/2026-12-25-late-responses/.
+// Among themes with the same count, those about a life change come first, so that their bars are together.
 export const OTHER_TOPICS: OtherTopics = {
-  answered: 18,
+  answered: 27,
   themes: [
-    { name: 'Estate planning', description: 'Wills, trusts, passing on wealth', count: 5, lifeChange: false },
-    { name: 'Planning software', description: 'For example MaxiFi and Boldin', count: 2, lifeChange: false },
-    { name: 'State taxes', description: 'Moving to a state with lower taxes', count: 2, lifeChange: true },
-    { name: 'Health and ageing', description: 'Cognitive decline, health and wealth', count: 2, lifeChange: true },
-    { name: 'Real estate', description: 'Rental properties, selling a house', count: 2, lifeChange: false },
+    { name: 'Estate planning', description: 'Wills, trusts, passing on wealth', count: 7, lifeChange: false },
+    { name: 'Health and aging', description: 'Where to live, care, cognitive decline', count: 4, lifeChange: true },
+    { name: 'Retiring', description: 'Early, or the move from work to retirement', count: 2, lifeChange: true },
     {
-      name: 'Climate risk',
-      description: 'Its effect on a portfolio, and how to hedge it',
-      count: 1,
-      lifeChange: false,
-    },
-    { name: 'Early retirement', description: 'FIRE, and topics for those still saving', count: 1, lifeChange: true },
-    {
-      name: 'Order of withdrawals',
-      description: 'Which accounts first, with ACA subsidies and IRMAA',
-      count: 1,
-      lifeChange: false,
-    },
-    {
-      name: 'Transition to retirement',
-      description: 'The money, and staying busy, connected and well',
-      count: 1,
+      name: 'Newly single',
+      description: 'Taxes and finances after a death or divorce',
+      count: 2,
       lifeChange: true,
     },
-    { name: 'Business ownership', description: 'Owning and selling a small business', count: 1, lifeChange: true },
+    { name: 'State taxes', description: 'Moving to a state with lower taxes', count: 2, lifeChange: true },
+    {
+      name: 'Retirement income',
+      description: 'Which accounts first, and a steady income',
+      count: 2,
+      lifeChange: false,
+    },
+    { name: 'Planning software', description: 'For example MaxiFi and Boldin', count: 2, lifeChange: false },
+    { name: 'Real estate', description: 'Rental properties, selling a house', count: 2, lifeChange: false },
   ],
+  singles: 5,
 }
 
 /** The answers to STRUGGLE_QUESTION, judged by hand. The answers themselves stay off the slides. */
@@ -64,8 +61,8 @@ export interface Struggles {
   readonly offering: number
 }
 
-// Judged from the CSV with SHA-256 23b85cb7…, in task tasks/2026-11-17-meeting-format/.
-export const STRUGGLES: Struggles = { answered: 17, questions: 14, volunteers: 10, offering: 20 }
+// Judged from the CSV with SHA-256 04e6a006…, in task tasks/2026-12-25-late-responses/.
+export const STRUGGLES: Struggles = { answered: 25, questions: 22, volunteers: 14, offering: 30 }
 
 /** The formats that respondents wrote in for FORMAT_QUESTION, summarised. */
 export interface FormatWriteIns {
@@ -75,8 +72,8 @@ export interface FormatWriteIns {
   readonly ideas: readonly string[]
 }
 
-// Summarised from the CSV with SHA-256 52a3dad4…, in task tasks/2026-11-17-meeting-format/. The CSV
-// b9008b1e… and the CSV 23b85cb7… add no write-in.
+// Summarised from the CSV with SHA-256 52a3dad4…, in task tasks/2026-11-17-meeting-format/. The later
+// CSVs, up to 04e6a006…, add no write-in.
 export const FORMAT_WRITE_INS: FormatWriteIns = {
   answered: 3,
   ideas: [
@@ -97,10 +94,10 @@ export interface Comments {
   readonly thanks: readonly string[]
 }
 
-// Read from the CSV with SHA-256 b9008b1e…, in task tasks/2026-11-17-comments/. The CSV 23b85cb7…
-// adds no comment.
+// Read from the CSV with SHA-256 04e6a006…, in task tasks/2026-12-25-late-responses/. The phrases are
+// from the CSV with SHA-256 b9008b1e…, in task tasks/2026-11-17-comments/.
 export const COMMENTS: Comments = {
-  answered: 18,
+  answered: 24,
   thanks: [
     'Thank you',
     'Enjoyed the meetings',

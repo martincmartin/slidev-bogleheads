@@ -106,3 +106,6 @@ the slide: it asks a different question.
   of withdrawals. Those five themes' bars are in the accent. Options given:
   this (chosen); "no other topic was named by more than two" (safe, but no
   insight); a list of the next themes.
+- 2026-12-25: the CSV `04e6a006…` (85 responses, 27 answers): all answers
+  grouped again. The user asked to drop the themes that one person named,
+  and to give their number in a line under the chart: `tasks/2026-12-25-late-responses/PLAN.md`.

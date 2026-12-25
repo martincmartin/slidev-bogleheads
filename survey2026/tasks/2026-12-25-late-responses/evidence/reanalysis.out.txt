@@ -1,0 +1,79 @@
+# Ranking over all 85, and the paired test of each talk against the next one
+ 1 Taxes                  2.235  se 0.10  next: gap 0.235, p = 0.04
+ 2 Open Discussion        2.000  se 0.11  next: gap 0.094, p = 0.50
+ 3 Roth Conversions       1.906  se 0.11  next: gap 0.012, p = 1.00
+ 4 Withdrawal Rates       1.894  se 0.11  next: gap 0.212, p = 0.07
+ 5 AI vs. Indexing        1.682  se 0.11  next: gap 0.012, p = 1.00
+ 6 RMDs                   1.671  se 0.11  next: gap 0.000, p = 1.00
+ 7 Cybersecurity          1.671  se 0.12  next: gap 0.024, p = 0.93
+ 8 Medicare               1.647  se 0.12  next: gap 0.012, p = 1.00
+ 9 TIPS                   1.635  se 0.12  next: gap 0.012, p = 1.00
+10 Bonds                  1.624  se 0.12  next: gap 0.059, p = 0.74
+11 Resources              1.565  se 0.12  next: gap 0.047, p = 0.79
+12 Asset Allocation       1.518  se 0.11  next: gap 0.059, p = 0.73
+13 Social Security        1.459  se 0.11  next: gap 0.024, p = 0.93
+14 Policy Statement       1.435  se 0.12  next: gap 0.035, p = 0.84
+15 Tax-Loss Harvesting    1.400  se 0.11  next: gap 0.024, p = 0.94
+16 Long-Term Care         1.376  se 0.12  next: gap 0.047, p = 0.82
+17 Emotions               1.329  se 0.12  next: gap 0.094, p = 0.46
+18 Stocks                 1.235  se 0.11  next: gap 0.047, p = 0.72
+19 Boglehead Basics       1.188  se 0.11  next: gap 0.012, p = 1.00
+20 REITs                  1.176  se 0.11  next: gap 0.012, p = 1.00
+21 Charitable Giving      1.165  se 0.11  next: gap 0.012, p = 1.00
+22 Annuities              1.153  se 0.12  next: gap 0.200, p = 0.17
+23 Disability & Life Ins. 0.953  se 0.10  next: gap 0.188, p = 0.17
+24 Gold                   0.765  se 0.11  next: gap 0.165, p = 0.22
+25 Buying a House         0.600  se 0.10  
+
+# Selected pairs of talks, paired test over all respondents
+Roth Conversions - Withdrawal Rates: 0.012, p = 1.0000
+Open Discussion - Withdrawal Rates: 0.106, p = 0.4579
+Open Discussion - AI vs. Indexing: 0.318, p = 0.0337
+Withdrawal Rates - AI vs. Indexing: 0.212, p = 0.0692
+Roth Conversions - AI vs. Indexing: 0.224, p = 0.1465
+AI vs. Indexing - Medicare: 0.035, p = 0.8784
+RMDs - Medicare: 0.024, p = 0.9113
+Taxes - Open Discussion: 0.235, p = 0.0360
+
+# Which talks: each pair of levels, three seeds with 200,000 rounds each (limit 0.05 / 6 = 0.0083)
+Foundational vs Found. + int.: p = 0.2535, 0.2540, 0.2555
+Foundational vs Mostly int.: p = 0.1553, 0.1562, 0.1555
+Foundational vs Advanced: p = 0.0015, 0.0018, 0.0015
+Found. + int. vs Mostly int.: p = 0.0829, 0.0830, 0.0838
+Found. + int. vs Advanced: p = 0.0092, 0.0086, 0.0086
+Mostly int. vs Advanced: p = 0.2972, 0.2986, 0.2983
+
+# The talks behind Found. + int. vs Advanced, and Foundational vs Advanced: gap, and its p for that talk alone
+Foundational minus Advanced (mean gap -0.19):
+  Roth Conversions       -1.38  p = 0.0052
+  Cybersecurity          -0.97  p = 0.1181
+  Boglehead Basics       0.95  p = 0.0427
+  Taxes                  -0.87  p = 0.1109
+  Long-Term Care         -0.79  p = 0.1657
+  Withdrawal Rates       0.79  p = 0.1317
+  Open Discussion        -0.71  p = 0.1781
+  Resources              -0.59  p = 0.3176
+Found. + int. minus Advanced (mean gap 0.10):
+  Bonds                  1.06  p = 0.0056
+  Boglehead Basics       0.82  p = 0.0329
+  Medicare               -0.71  p = 0.0776
+  RMDs                   -0.71  p = 0.0714
+  Withdrawal Rates       0.71  p = 0.0720
+  AI vs. Indexing        0.59  p = 0.1450
+  Charitable Giving      -0.47  p = 0.2521
+  Asset Allocation       0.41  p = 0.3294
+
+# Trend with level (covariance, permutation of the levels); limit for one of 25 talks: 0.002
+Roth Conversions       rises  p = 0.0052
+Boglehead Basics       falls  p = 0.0059
+Withdrawal Rates       falls  p = 0.0650
+Bonds                  falls  p = 0.0704
+Medicare               rises  p = 0.0768
+RMDs                   rises  p = 0.1056
+Cybersecurity          rises  p = 0.1420
+Charitable Giving      rises  p = 0.2042
+Long-Term Care         rises  p = 0.2102
+
+# Early (first 58) against late (27) respondents
+levels, early: 5, 12, 29, 12; late: 2, 5, 15, 5
+which talks: p = 0.421; overall level: p = 0.221

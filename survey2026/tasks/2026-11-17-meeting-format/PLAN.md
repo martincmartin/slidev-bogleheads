@@ -200,3 +200,8 @@ the struggle answers and the volunteers.
   Planning: 16 would help plan, 14 more would suggest ideas. The pie's
   percentages now add up to 101%; the user keeps them rounded each on its
   own (`docs/charts.md`).
+- 2026-12-25: the CSV `04e6a006…` (85 responses): shares, struggle answers
+  and volunteers counted again: `tasks/2026-12-25-late-responses/PLAN.md`.
+- 2026-12-25: the slide's headline is now "Keep the talk, add member
+  discussion", so that it is clear why the panel is not in the accent:
+  `tasks/2026-12-25-late-responses/PLAN.md`.

@@ -62,9 +62,47 @@ export interface DotRow {
   readonly points: readonly DotPoint[]
 }
 
+/** One panel of a LineGrid: a line through one value for each step of the x axis. */
+export interface LinePanel {
+  readonly label: string
+  /** From the first step to the last. */
+  readonly values: readonly number[]
+}
+
 export interface Point {
   readonly x: number
   readonly y: number
+}
+
+/**
+ * The line that joins the dots of one series of a DotPlot: a point in each row,
+ * as percentages of the scale's width and of the height of all rows. The rows
+ * are equally high, and each dot is in the middle of its row.
+ */
+export function joinDots(series: DotSeries, rows: readonly DotRow[], max: number): Point[] {
+  return rows.map((row, index) => {
+    const dot = row.points.find((point) => point.series === series)
+    if (dot === undefined) throw new Error(`joinDots: no dot of ${series.label} in the row ${row.label}`)
+    return { x: 100 * scaleFraction(dot.value, max), y: (100 * (index + 0.5)) / rows.length }
+  })
+}
+
+/** The size of a LineGrid panel's plot, in CSS px. */
+export interface LineGeometry {
+  readonly width: number
+  readonly height: number
+  /** The space between each side of the plot and the first or the last point. */
+  readonly inset: number
+}
+
+/** The points of a line: evenly spaced across the plot, with 0 at its bottom edge and `max` at its top edge. */
+export function layoutLine(values: readonly number[], max: number, geometry: LineGeometry): Point[] {
+  if (values.length < 2) throw new Error(`layoutLine needs two or more values: ${JSON.stringify(values)}`)
+  const step = (geometry.width - 2 * geometry.inset) / (values.length - 1)
+  return values.map((value, index) => ({
+    x: geometry.inset + index * step,
+    y: geometry.height * (1 - scaleFraction(value, max)),
+  }))
 }
 
 export interface PieGeometry {
@@ -403,16 +441,34 @@ function pointText(point: Point): string {
   return `${point.x.toFixed(2)} ${point.y.toFixed(2)}`
 }
 
+/** The clicks of one series of a DotPlot. */
+export interface SeriesClicks {
+  /** The click that shows its dots and its label. */
+  readonly dots: number
+  /** The click that joins its dots with a line, or undefined for a series that is not joined. */
+  readonly line: number | undefined
+}
+
 /**
- * The click at which each of `count` series appears, from the order in which
- * they appear: their 1-based positions, for example [3, 2, 4, 1] shows the
- * third series at click 1. Throws if the order is not each of 1 to `count`
- * once.
+ * The clicks of each series of a DotPlot. `order` holds the 1-based positions
+ * of the series in the order they appear: [3, 2, 4, 1] shows the third series
+ * first. Each series takes one click, and a series in `joined` takes the next
+ * one too, for its line. Throws if `order` does not hold each position once.
  */
-export function clicksFromOrder(order: readonly number[], count: number): number[] {
-  const sorted = [...order].sort((a, b) => a - b)
-  if (sorted.length !== count || sorted.some((position, index) => position !== index + 1)) {
-    throw new Error(`The reveal order must hold each of 1 to ${String(count)} once: ${JSON.stringify(order)}`)
+export function revealClicks(
+  order: readonly number[],
+  series: readonly DotSeries[],
+  joined: readonly DotSeries[],
+): Map<DotSeries, SeriesClicks> {
+  const shown = order.flatMap((position) => series[position - 1] ?? [])
+  if (order.length !== series.length || new Set(shown).size !== series.length) {
+    throw new Error(`The reveal order must hold each of 1 to ${String(series.length)} once: ${JSON.stringify(order)}`)
   }
-  return Array.from({ length: count }, (_unused, index) => order.indexOf(index + 1) + 1)
+  const clicks = new Map<DotSeries, SeriesClicks>()
+  let click = 0
+  for (const item of shown) {
+    const dots = ++click
+    clicks.set(item, { dots, line: joined.includes(item) ? ++click : undefined })
+  }
+  return clicks
 }

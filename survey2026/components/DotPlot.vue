@@ -4,17 +4,20 @@
 // the cell to its left. Under the last row, each series has a direct label
 // (its name and size), joined to its dot by a leader: no legend
 // (../docs/theme.md, "Visual style"). Each series (its dots, its label and its
-// leader) appears on a click of its own, in the reveal order. See
+// leader) appears on a click of its own, in the reveal order. For a series in
+// `joined`, the next click joins its dots with a line in its colour. See
 // docs/charts.md.
 import { computed, onBeforeUnmount, onMounted, ref, useTemplateRef } from 'vue'
 import {
-  clicksFromOrder,
+  joinDots,
   layoutDotLabels,
+  revealClicks,
   scaleFraction,
   scalePercent,
   type DotLabelPlace,
   type DotRow,
   type DotSeries,
+  type SeriesClicks,
   type Tick,
 } from '../lib/charts.ts'
 import { peopleText } from '../lib/labels.ts'
@@ -27,8 +30,10 @@ const props = defineProps<{
   /** The value at the right end of the scale. 0 is at the left end. */
   max: number
   ticks: readonly Tick[]
-  /** The 1-based positions of the series in the order they appear, one click each. */
+  /** The 1-based positions of the series in the order they appear. */
   revealOrder: readonly number[]
+  /** The series whose dots a line joins, on the click after the dots. The rows must have an order. */
+  joined: readonly DotSeries[]
 }>()
 
 // The fixed sizes, in CSS px. A label's own size is measured in the page.
@@ -52,15 +57,21 @@ const LEADER_START = DOTS_TO_BAND + 10
 // A leader starts this far under a dot's centre: just under the dot.
 const LEADER_GAP = 8
 
-const clicks = computed(() => {
-  const bySeries = clicksFromOrder(props.revealOrder, props.series.length)
-  return new Map(props.series.map((item, index) => [item, bySeries[index]]))
-})
-const clickOf = (item: DotSeries): number => {
-  const click = clicks.value.get(item)
-  if (click === undefined) throw new Error('DotPlot: each point must name one of `series`')
-  return click
+const clicks = computed(() => revealClicks(props.revealOrder, props.series, props.joined))
+const clicksOf = (item: DotSeries): SeriesClicks => {
+  const itemClicks = clicks.value.get(item)
+  if (itemClicks === undefined) throw new Error('DotPlot: each point and each joined series must be one of `series`')
+  return itemClicks
 }
+
+const joins = computed(() =>
+  props.joined.map((item) => ({
+    series: item,
+    points: joinDots(item, props.rows, props.max)
+      .map((point) => `${String(point.x)},${String(point.y)}`)
+      .join(' '),
+  })),
+)
 
 const labelledRow = computed(() => {
   const row = props.rows.at(-1)
@@ -174,6 +185,24 @@ const leaderOf = (index: number): { x1: number; y1: number; x2: number; y2: numb
         class="dot-grid-line"
         :style="{ left: scalePercent(tick.value, max) }"
       />
+      <!-- Half a gap past the first and the last row, so that all rows are equally high in it: see joinDots. -->
+      <svg
+        class="dot-joins"
+        viewBox="0 0 100 100"
+        preserveAspectRatio="none"
+        :style="{
+          top: `${String(-GEOMETRY.rowGap / 2)}px`,
+          height: `calc(100% + ${String(GEOMETRY.rowGap)}px)`,
+        }"
+      >
+        <polyline
+          v-for="join in joins"
+          :key="join.series.label"
+          v-click="clicksOf(join.series).line"
+          :points="join.points"
+          :stroke="join.series.color"
+        />
+      </svg>
     </div>
     <!-- Each row has an explicit grid row: the grid lines share its cells. -->
     <template v-for="(row, rowIndex) in rows" :key="row.label">
@@ -185,7 +214,7 @@ const leaderOf = (index: number): { x1: number; y1: number; x2: number; y2: numb
         <div
           v-for="point in row.points"
           :key="point.series.label"
-          v-click="clickOf(point.series)"
+          v-click="clicksOf(point.series).dots"
           class="dot"
           :style="{ left: scalePercent(point.value, max), background: point.series.color }"
         />
@@ -198,13 +227,13 @@ const leaderOf = (index: number): { x1: number; y1: number; x2: number; y2: numb
     >
       <svg class="dot-leaders" :style="{ top: `${String(-DOTS_TO_BAND)}px` }">
         <template v-for="(point, index) in labelledRow.points" :key="point.series.label">
-          <line v-if="leaderOf(index)" v-click="clickOf(point.series)" v-bind="leaderOf(index)" />
+          <line v-if="leaderOf(index)" v-click="clicksOf(point.series).dots" v-bind="leaderOf(index)" />
         </template>
       </svg>
       <div
         v-for="(point, index) in labelledRow.points"
         :key="point.series.label"
-        v-click="clickOf(point.series)"
+        v-click="clicksOf(point.series).dots"
         class="dot-label"
         :style="labelStyle(index)"
       >
@@ -237,6 +266,19 @@ const leaderOf = (index: number): { x1: number; y1: number; x2: number; y2: numb
   top: 0;
   bottom: 0;
   border-left: 1px solid var(--palette-panel);
+}
+.dot-joins {
+  position: absolute;
+  left: 0;
+  width: 100%;
+  overflow: visible;
+  fill: none;
+  stroke-width: 5;
+  stroke-linejoin: round;
+}
+.dot-joins polyline {
+  /* The svg stretches its square view box to the plot: keep the line's width. */
+  vector-effect: non-scaling-stroke;
 }
 .dot-row {
   position: relative;
