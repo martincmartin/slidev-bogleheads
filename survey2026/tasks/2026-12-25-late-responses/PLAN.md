@@ -408,3 +408,16 @@ six other talks for fifth.) The differences are in a few talks.
   talks".
 - The two backup slides are now titled "A few talks skew basic or advanced", not
   "Different levels prefer different talks".
+
+## Before the handout went out, 2026-12-26
+
+- The slide with the themes of the struggle questions is now before the format
+  slide, not after it: the slides about topics are together, and the format
+  slide leads to "What we heard".
+- The volunteers slide gives the group's email address. Of the 30 people who
+  might present or help plan, 16 left no name and no email.
+- "fin" is not in the handout. The slides from the struggle questions on, except
+  the format slide, have no handout text: the user finds them clear without it.
+- On the level slide, bold stays on the talks that are not in the overall top
+  five. Rejected by the user: bold on the shared ones, because most of each list
+  would be bold, and the eye still goes to the exceptions.

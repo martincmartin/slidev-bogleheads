@@ -302,6 +302,30 @@ speaker notes
 
 ---
 
+# Topics you are <span class="accent">currently struggling with</span>
+
+<script setup lang="ts">
+import { survey } from './lib/survey-data.ts'
+import { STRUGGLES } from './lib/free-text.ts'
+import { respondentCount, respondentShare, struggleItems } from './lib/slides.ts'
+</script>
+
+{{ respondentShare(survey, STRUGGLES.questions) }} of you ({{ STRUGGLES.questions }} out of {{ respondentCount(survey) }}) provided a topic. Bars are shares of those {{ STRUGGLES.questions }}. Some fit two groups.
+
+<BarChart :items="struggleItems(STRUGGLES)" value-format="share" :total="STRUGGLES.questions" />
+
+<!-- handout
+
+
+
+-->
+
+<!--
+speaker notes
+-->
+
+---
+
 # Keep the talk, add <span class="accent">member discussion</span>
 
 <script setup lang="ts">
@@ -352,30 +376,6 @@ speaker notes
 
 ---
 
-# Topics you are <span class="accent">currently struggling with</span>
-
-<script setup lang="ts">
-import { survey } from './lib/survey-data.ts'
-import { STRUGGLES } from './lib/free-text.ts'
-import { respondentCount, respondentShare, struggleItems } from './lib/slides.ts'
-</script>
-
-{{ respondentShare(survey, STRUGGLES.questions) }} of you ({{ STRUGGLES.questions }} out of {{ respondentCount(survey) }}) provided a topic. Bars are shares of those {{ STRUGGLES.questions }}. Some fit two groups.
-
-<BarChart :items="struggleItems(STRUGGLES)" value-format="share" :total="STRUGGLES.questions" />
-
-<!-- handout
-
-
-
--->
-
-<!--
-speaker notes
--->
-
----
-
 # What we <span class="accent">heard</span>
 
 <script setup lang="ts">
@@ -385,7 +385,7 @@ import { respondentCount, respondentShare } from './lib/slides.ts'
 </script>
 
 <ol class="heard">
-  <li v-click>Most people want more discussion!</li>
+  <li v-click>Most of you want more discussion: individual situations, open roundtables, and longer Q&A after talks.</li>
   <li v-click>People of all levels are interested in most of the same topics, although a few topics skew more basic or advanced.</li>
   <li v-click>{{ respondentShare(survey, STRUGGLES.offering) }} ({{ STRUGGLES.offering }} of {{ respondentCount(survey) }}) offered a question or a talk. We're our own best resource.</li>
   <li v-click>We'll organize open discussions and topic-led discussions, as well as the most requested talks.</li>
@@ -457,7 +457,7 @@ import { positiveCount, positiveText, respondentCount } from './lib/slides.ts'
   </div>
 </div>
 
-<div class="volunteer-note">If you gave us your name and email, we’ll be in touch.</div>
+<div class="volunteer-note">If you gave us your name and email, we’ll be in touch. If you didn’t, write to us at bogleheadsboston@gmail.com.</div>
 
 <div v-click class="volunteer-note">
   <div class="volunteer-lead">Pick your size:</div>
@@ -474,7 +474,7 @@ import { positiveCount, positiveText, respondentCount } from './lib/slides.ts'
   display: grid;
   grid-template-columns: 1fr 1fr;
   gap: 2.5rem;
-  margin-top: 3.5rem;
+  margin-top: 2.5rem;
 }
 .volunteer {
   display: flex;
@@ -498,7 +498,7 @@ import { positiveCount, positiveText, respondentCount } from './lib/slides.ts'
   color: var(--palette-muted);
 }
 .volunteer-note {
-  margin-top: 2.5rem;
+  margin-top: 1.8rem;
   font-size: 1.4rem;
   color: var(--palette-ink);
 }
@@ -528,6 +528,7 @@ first meeting? And if you are busy now, we will check in again next year.
 ---
 layout: center
 class: fin
+handoutHidden: true
 ---
 
 # fin
