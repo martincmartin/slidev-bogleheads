@@ -10,7 +10,13 @@ import { createServer, type Server } from 'node:http'
 import { extname, join, normalize } from 'node:path'
 import { fileURLToPath } from 'node:url'
 import { parseArgs } from 'node:util'
-import { chromium, firefox, webkit, type BrowserType, type Page } from 'playwright'
+import {
+  chromium,
+  firefox,
+  webkit,
+  type BrowserType,
+  type Page,
+} from 'playwright'
 
 const DIST = fileURLToPath(new URL('../dist/', import.meta.url))
 const ENGINES: readonly BrowserType[] = [chromium, firefox, webkit]
@@ -53,19 +59,29 @@ interface EngineResult {
   readonly outsideRequests: readonly string[]
 }
 
-/** Serves `root` as a single-page app: a path that is not a file gets index.html. */
+/**
+ * Serves `root` as a single-page app: a path that is not a file gets
+ * index.html.
+ */
 function serve(root: string): Promise<Server> {
   const server = createServer((request, response) => {
     let path: string
     try {
-      path = normalize(decodeURIComponent(new URL(request.url ?? '/', 'http://localhost').pathname))
+      path = normalize(
+        decodeURIComponent(
+          new URL(request.url ?? '/', 'http://localhost').pathname,
+        ),
+      )
     } catch {
       response.writeHead(400).end()
       return
     }
     const file = join(root, path)
     const send = (target: string): void => {
-      response.setHeader('Content-Type', CONTENT_TYPES[extname(target)] ?? 'application/octet-stream')
+      response.setHeader(
+        'Content-Type',
+        CONTENT_TYPES[extname(target)] ?? 'application/octet-stream',
+      )
       createReadStream(target)
         .on('error', () => {
           response.writeHead(404).end()
@@ -74,7 +90,11 @@ function serve(root: string): Promise<Server> {
     }
     stat(file).then(
       (info) => {
-        send(info.isFile() && file.startsWith(root) ? file : join(root, 'index.html'))
+        send(
+          info.isFile() && file.startsWith(root)
+            ? file
+            : join(root, 'index.html'),
+        )
       },
       () => {
         send(join(root, 'index.html'))
@@ -88,25 +108,38 @@ function serve(root: string): Promise<Server> {
   })
 }
 
-/** Waits for a step to settle: the fonts, two frames (so that a new transition has started), then each animation. */
+/**
+ * Waits for a step to settle: the fonts, two frames (so that a new transition
+ * has started), then each animation.
+ */
 async function settle(page: Page): Promise<void> {
   await page.evaluate(async () => {
     await document.fonts.ready
-    await new Promise((resolve) => requestAnimationFrame(() => requestAnimationFrame(resolve)))
+    await new Promise((resolve) =>
+      requestAnimationFrame(() => requestAnimationFrame(resolve)),
+    )
   })
   await page.waitForFunction(
-    () => document.getAnimations().every((animation) => animation.playState !== 'running'),
+    () =>
+      document
+        .getAnimations()
+        .every((animation) => animation.playState !== 'running'),
     undefined,
     { timeout: ANIMATION_LIMIT_MS },
   )
 }
 
-/** Presses the right arrow and waits for the URL to change: false if it did not (the last click). */
+/**
+ * Presses the right arrow and waits for the URL to change: false if it did not
+ * (the last click).
+ */
 async function step(page: Page): Promise<boolean> {
   const before = page.url()
   await page.keyboard.press('ArrowRight')
   try {
-    await page.waitForFunction((url) => location.href !== url, before, { timeout: STEP_LIMIT_MS })
+    await page.waitForFunction((url) => location.href !== url, before, {
+      timeout: STEP_LIMIT_MS,
+    })
     return true
   } catch (error) {
     if (error instanceof Error && error.name === 'TimeoutError') return false
@@ -120,13 +153,20 @@ function position(page: Page): string {
   return `${url.pathname.slice(1) || '1'}-${url.searchParams.get('clicks') ?? '0'}`
 }
 
-async function stepThrough(engine: BrowserType, origin: string, outputDir: string): Promise<EngineResult> {
+async function stepThrough(
+  engine: BrowserType,
+  origin: string,
+  outputDir: string,
+): Promise<EngineResult> {
   const browser = await engine.launch()
   const pageErrors: string[] = []
   const outsideRequests: string[] = []
   const screenshots: string[] = []
   try {
-    const context = await browser.newContext({ viewport: VIEWPORT, deviceScaleFactor: 2 })
+    const context = await browser.newContext({
+      viewport: VIEWPORT,
+      deviceScaleFactor: 2,
+    })
     await context.route('**/*', (route) => {
       if (route.request().url().startsWith(origin)) return route.continue()
       outsideRequests.push(route.request().url())
@@ -134,7 +174,8 @@ async function stepThrough(engine: BrowserType, origin: string, outputDir: strin
     })
     const page = await context.newPage()
     page.on('pageerror', (error) => {
-      if (!HEADLESS_ERRORS.some((pattern) => pattern.test(error.message))) pageErrors.push(error.message)
+      if (!HEADLESS_ERRORS.some((pattern) => pattern.test(error.message)))
+        pageErrors.push(error.message)
     })
     await page.goto(`${origin}/1`)
     for (let count = 1; ; count++) {
@@ -144,14 +185,21 @@ async function stepThrough(engine: BrowserType, origin: string, outputDir: strin
       screenshots.push(file)
       if (!(await step(page))) break
       if (count === MAX_STEPS) {
-        pageErrors.push(`the deck did not stop after ${String(MAX_STEPS)} steps`)
+        pageErrors.push(
+          `the deck did not stop after ${String(MAX_STEPS)} steps`,
+        )
         break
       }
     }
   } finally {
     await browser.close()
   }
-  return { engine: engine.name(), screenshots, pageErrors, outsideRequests: [...new Set(outsideRequests)] }
+  return {
+    engine: engine.name(),
+    screenshots,
+    pageErrors,
+    outsideRequests: [...new Set(outsideRequests)],
+  }
 }
 
 async function main(): Promise<number> {
@@ -159,7 +207,8 @@ async function main(): Promise<number> {
   try {
     const { positionals } = parseArgs({ allowPositionals: true })
     const [path] = positionals
-    if (path === undefined || positionals.length !== 1) throw new Error('bad arguments')
+    if (path === undefined || positionals.length !== 1)
+      throw new Error('bad arguments')
     outputDir = path
   } catch {
     console.error('usage: node scripts/browsers.ts <output-dir>')
@@ -176,10 +225,14 @@ async function main(): Promise<number> {
   let failed = false
   try {
     const address = server.address()
-    if (address === null || typeof address === 'string') throw new Error('the server has no TCP port')
+    if (address === null || typeof address === 'string')
+      throw new Error('the server has no TCP port')
     const origin = `http://127.0.0.1:${String(address.port)}`
-    // The engines run at the same time: each has its own browser and file names.
-    const outcomes = await Promise.allSettled(ENGINES.map((engine) => stepThrough(engine, origin, outputDir)))
+    // The engines run at the same time: each has its own browser and file
+    // names.
+    const outcomes = await Promise.allSettled(
+      ENGINES.map((engine) => stepThrough(engine, origin, outputDir)),
+    )
     for (const [index, outcome] of outcomes.entries()) {
       if (outcome.status === 'rejected') {
         const reason: unknown = outcome.reason
@@ -190,10 +243,17 @@ async function main(): Promise<number> {
         continue
       }
       const result = outcome.value
-      console.log(`${result.engine}: ${String(result.screenshots.length)} screenshots`)
-      for (const error of result.pageErrors) console.log(`  page error: ${error}`)
-      for (const url of result.outsideRequests) console.log(`  blocked outside request: ${url}`)
-      failed ||= result.pageErrors.length > 0 || result.outsideRequests.length > 0 || result.screenshots.length === 0
+      console.log(
+        `${result.engine}: ${String(result.screenshots.length)} screenshots`,
+      )
+      for (const error of result.pageErrors)
+        console.log(`  page error: ${error}`)
+      for (const url of result.outsideRequests)
+        console.log(`  blocked outside request: ${url}`)
+      failed ||=
+        result.pageErrors.length > 0 ||
+        result.outsideRequests.length > 0 ||
+        result.screenshots.length === 0
     }
   } finally {
     server.close()

@@ -4,4 +4,6 @@
 // this declaration instead. Vite still bundles the real package. From
 // node_modules/@slidev/client/logic/slides.ts in Slidev 53.1: check it after
 // an upgrade.
-export declare function onSlideEnter(cb: (to: number, from: number | undefined) => unknown): void
+export declare function onSlideEnter(
+  cb: (to: number, from: number | undefined) => unknown,
+): void

@@ -1,0 +1,26 @@
+
+# Foundational and Foundations + int., 24 people
+ 1  Taxes                  total 51  mean 2.13  beats: Roth Conversions (0.029), Cybersecurity (0.008)
+ 2  Withdrawal Rates       total 50  mean 2.08  beats: Asset Allocation (0.040), Boglehead Basics (0.027)
+ 3  Open Discussion        total 49  mean 2.04  beats: -
+ 4  Bonds                  total 46  mean 1.92  beats: -
+ 5  AI vs. Indexing        total 45  mean 1.88  beats: -
+ 6  Asset Allocation       total 39  mean 1.63  beats: -
+ 6  Boglehead Basics       total 39  mean 1.63  beats: -
+ 8  Roth Conversions       total 38  mean 1.58  beats: -
+ 9  TIPS                   total 37  mean 1.54  beats: -
+10  Cybersecurity          total 35  mean 1.46  beats: -
+pairs 45: p < 0.05 for 4, after Holm for 0
+
+# Advanced, 17 people
+ 1  Taxes                  total 39  mean 2.29  beats: Resources (0.045), Social Security (0.016)
+ 2  Roth Conversions       total 38  mean 2.24  beats: Social Security (0.027)
+ 3  Open Discussion        total 34  mean 2.00  beats: -
+ 4  Medicare               total 32  mean 1.88  beats: -
+ 4  RMDs                   total 32  mean 1.88  beats: -
+ 6  Cybersecurity          total 31  mean 1.82  beats: -
+ 7  TIPS                   total 30  mean 1.76  beats: -
+ 8  Long-Term Care         total 28  mean 1.65  beats: -
+ 9  Resources              total 27  mean 1.59  beats: -
+10  Social Security        total 25  mean 1.47  beats: -
+pairs 45: p < 0.05 for 3, after Holm for 0

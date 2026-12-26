@@ -1,0 +1,102 @@
+
+# Foundational, 7 people
+score  95% interval of the rank  in the top 5
+Withdrawal Rates       2.14  1 to 3  100%
+Boglehead Basics       1.71  2 to 12  78%
+AI vs. Indexing        1.57  2 to 19  55%
+RMDs                   1.57  1 to 13  57%
+Asset Allocation       1.43  2 to 15  33%
+Emotions               1.43  3 to 17  35%
+Bonds                  1.43  1 to 16  37%
+Taxes                  1.43  1 to 20  39%
+shares 2 of its top 5 with all; a random 7 of all share 3.1 on average, and 24% share as few
+
+# Foundations + int., 17 people
+score  95% interval of the rank  in the top 5
+Taxes                  2.41  1 to 2  100%
+Open Discussion        2.35  1 to 5  98%
+Bonds                  2.12  1 to 7  88%
+Withdrawal Rates       2.06  2 to 8  81%
+AI vs. Indexing        2.00  2 to 9  69%
+Roth Conversions       1.88  3 to 12  41%
+Asset Allocation       1.71  4 to 15  11%
+Cybersecurity          1.71  3 to 18  20%
+shares 4 of its top 5 with all; a random 17 of all share 3.6 on average, and 91% share as few
+
+# Mostly int., 44 people
+score  95% interval of the rank  in the top 5
+Taxes                  2.27  1 to 2  100%
+Withdrawal Rates       2.00  1 to 6  96%
+Open Discussion        1.98  2 to 7  91%
+Roth Conversions       1.95  2 to 7  91%
+RMDs                   1.80  3 to 12  38%
+Medicare               1.77  2 to 13  35%
+Cybersecurity          1.73  3 to 14  22%
+AI vs. Indexing        1.68  3 to 15  15%
+shares 4 of its top 5 with all; a random 44 of all share 4.0 on average, and 80% share as few
+
+# Advanced, 17 people
+score  95% interval of the rank  in the top 5
+Taxes                  2.29  1 to 4  100%
+Roth Conversions       2.24  1 to 7  96%
+Open Discussion        2.00  1 to 8  84%
+Medicare               1.88  2 to 11  65%
+RMDs                   1.88  2 to 11  65%
+Cybersecurity          1.82  2 to 13  52%
+TIPS                   1.76  4 to 10  32%
+Long-Term Care         1.65  3 to 16  17%
+shares 3 of its top 5 with all; a random 17 of all share 3.6 on average, and 43% share as few
+
+# Foundational and Foundations + int., 24 people
+score  95% interval of the rank  in the top 5
+Taxes                  2.13  1 to 5  99%
+Withdrawal Rates       2.08  1 to 5  99%
+Open Discussion        2.04  1 to 7  93%
+Bonds                  1.92  1 to 7  86%
+AI vs. Indexing        1.88  1 to 9  77%
+Asset Allocation       1.63  4 to 14  14%
+Boglehead Basics       1.63  4 to 15  19%
+Roth Conversions       1.58  4 to 16  9%
+shares 4 of its top 5 with all; a random 24 of all share 3.8 on average, and 88% share as few
+
+# Mostly int. and Advanced, 61 people
+score  95% interval of the rank  in the top 5
+Taxes                  2.28  1 to 1  100%
+Roth Conversions       2.03  2 to 5  99%
+Open Discussion        1.98  2 to 6  96%
+Withdrawal Rates       1.82  3 to 9  59%
+RMDs                   1.82  3 to 9  60%
+Medicare               1.80  2 to 10  51%
+Cybersecurity          1.75  3 to 12  33%
+TIPS                   1.67  5 to 13  6%
+shares 4 of its top 5 with all; a random 61 of all share 4.1 on average, and 76% share as few
+
+# Foundational (7) against Advanced (17): which talks, p = 0.0018
+Roth Conversions       +1.38  p = 0.006  corrected for 25: 0.07
+Taxes                  +0.87  p = 0.110  corrected for 25: 0.77
+Open Discussion        +0.71  p = 0.179  corrected for 25: 0.95
+Medicare               +0.45  p = 0.415  corrected for 25: 1.00
+RMDs                   +0.31  p = 0.550  corrected for 25: 1.00
+Asset Allocation       -0.13  p = 0.824  corrected for 25: 1.00
+AI vs. Indexing        -0.16  p = 0.823  corrected for 25: 1.00
+Withdrawal Rates       -0.79  p = 0.136  corrected for 25: 0.83
+Boglehead Basics       -0.95  p = 0.039  corrected for 25: 0.46
+
+# the two basic levels (24) against Advanced (17): which talks, p = 0.0023
+Roth Conversions       +0.65  p = 0.043  corrected for 25: 0.41
+Medicare               +0.63  p = 0.080  corrected for 25: 0.68
+RMDs                   +0.59  p = 0.096  corrected for 25: 0.75
+Taxes                  +0.17  p = 0.651  corrected for 25: 1.00
+Open Discussion        -0.04  p = 1.000  corrected for 25: 1.00
+AI vs. Indexing        -0.46  p = 0.171  corrected for 25: 0.96
+Withdrawal Rates       -0.73  p = 0.027  corrected for 25: 0.34
+Bonds                  -0.86  p = 0.007  corrected for 25: 0.13
+
+# the two basic levels, against both others (24) against Mostly int. and Advanced (61): which talks, p = 0.0078
+RMDs                   +0.53  p = 0.038  corrected for 25: 0.46
+Roth Conversions       +0.45  p = 0.066  corrected for 25: 0.63
+Taxes                  +0.15  p = 0.525  corrected for 25: 1.00
+Open Discussion        -0.06  p = 0.903  corrected for 25: 1.00
+Withdrawal Rates       -0.26  p = 0.306  corrected for 25: 1.00
+AI vs. Indexing        -0.27  p = 0.297  corrected for 25: 1.00
+Bonds                  -0.41  p = 0.116  corrected for 25: 0.86

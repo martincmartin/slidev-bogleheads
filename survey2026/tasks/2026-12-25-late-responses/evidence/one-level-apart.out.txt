@@ -1,0 +1,12 @@
+Withdrawal Rates, Advanced (17) less the other levels (68), raw: -0.68, p = 0.0191
+Withdrawal Rates, Advanced (17) less the other levels (68), relative: -0.61, p = 0.0020
+   level 1: not in the top 6 in 0% of the draws
+   level 2: not in the top 6 in 8% of the draws
+   level 3: not in the top 6 in 1% of the draws
+   level 4: not in the top 6 in 96% of the draws
+Roth Conversions, Foundational (7) less the other levels (78), raw: -1.14, p = 0.0040
+Roth Conversions, Foundational (7) less the other levels (78), relative: -0.88, p = 0.0040
+   level 1: not in the top 6 in 100% of the draws
+   level 2: not in the top 6 in 40% of the draws
+   level 3: not in the top 6 in 4% of the draws
+   level 4: not in the top 6 in 3% of the draws

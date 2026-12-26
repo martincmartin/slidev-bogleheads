@@ -11,7 +11,9 @@ const parts = computed(() => splitLabel(props.text))
 <template>
   <div class="chart-label">
     <div class="chart-label-heading">{{ parts.heading }}</div>
-    <div v-if="parts.description" class="chart-label-description">{{ parts.description }}</div>
+    <div v-if="parts.description" class="chart-label-description">
+      {{ parts.description }}
+    </div>
   </div>
 </template>
 

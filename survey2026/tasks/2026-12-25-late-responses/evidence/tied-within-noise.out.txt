@@ -1,0 +1,75 @@
+
+# Foundational and accessible, 7 people
+p against the first: Boglehead Basics 0.25, AI vs. Indexing 0.25, RMDs 0.38, Asset Allocation 0.13, Emotions 0.13, Bonds 0.25, Taxes 0.38, Social Security 0.25, Medicare 0.25, TIPS 0.38, REITs 0.06, Open Discussion 0.25, Stocks 0.06
+p < 0.05, 14 talks: 1. Withdrawal Rates = Boglehead Basics = AI vs. Indexing = RMDs = Asset Allocation = Emotions = Bonds = Taxes = Social Security = Medicare = TIPS = REITs = Open Discussion = Stocks
+    nearest pair across each cut: -
+p < 0.10, 11 talks: 1. Withdrawal Rates = Boglehead Basics = AI vs. Indexing = RMDs = Asset Allocation = Emotions = Bonds = Taxes = Social Security = Medicare = TIPS
+    nearest pair across each cut: -
+p < 0.20, 21 talks: 1. Withdrawal Rates = Boglehead Basics = AI vs. Indexing = RMDs | 5. Asset Allocation = Emotions = Bonds = Taxes = Social Security = Medicare = TIPS = REITs = Open Discussion = Stocks = Policy Statement = Disability & Life Ins. = Resources = Charitable Giving = Annuities = Tax-Loss Harvesting = Long-Term Care
+    nearest pair across each cut: RMDs / Asset Allocation 1.00
+p < 0.30, 14 talks: 1. Withdrawal Rates | 2. Boglehead Basics = AI vs. Indexing = RMDs = Asset Allocation = Emotions = Bonds = Taxes = Social Security = Medicare = TIPS = REITs = Open Discussion = Stocks
+    nearest pair across each cut: Withdrawal Rates / Boglehead Basics 0.25
+p < 0.40, 13 talks: 1. Withdrawal Rates | 2. Boglehead Basics = AI vs. Indexing = RMDs = Asset Allocation = Emotions = Bonds = Taxes = Social Security = Medicare = TIPS = REITs = Open Discussion
+    nearest pair across each cut: Withdrawal Rates / Boglehead Basics 0.25
+p < 0.50, 13 talks: 1. Withdrawal Rates | 2. Boglehead Basics = AI vs. Indexing = RMDs = Asset Allocation = Emotions = Bonds = Taxes = Social Security = Medicare = TIPS = REITs = Open Discussion
+    nearest pair across each cut: Withdrawal Rates / Boglehead Basics 0.25
+
+# Foundations + intermediate, 17 people
+p against the first: Open Discussion 1.00, Bonds 0.25, Withdrawal Rates 0.19, AI vs. Indexing 0.16, Roth Conversions 0.06, Asset Allocation 0.03, Cybersecurity 0.04, Tax-Loss Harvesting 0.01, Resources 0.02, TIPS 0.02, Boglehead Basics 0.01, Stocks 0.01, Social Security 0.01
+p < 0.05, 6 talks: 1. Taxes = Open Discussion = Bonds = Withdrawal Rates = AI vs. Indexing = Roth Conversions
+    nearest pair across each cut: -
+p < 0.10, 5 talks: 1. Taxes = Open Discussion = Bonds = Withdrawal Rates = AI vs. Indexing
+    nearest pair across each cut: -
+p < 0.20, 8 talks: 1. Taxes = Open Discussion = Bonds | 4. Withdrawal Rates = AI vs. Indexing = Roth Conversions = Asset Allocation = Cybersecurity
+    nearest pair across each cut: Bonds / Withdrawal Rates 1.00
+p < 0.30, 6 talks: 1. Taxes = Open Discussion | 3. Bonds = Withdrawal Rates = AI vs. Indexing = Roth Conversions
+    nearest pair across each cut: Open Discussion / Bonds 0.56
+p < 0.40, 6 talks: 1. Taxes = Open Discussion | 3. Bonds = Withdrawal Rates = AI vs. Indexing = Roth Conversions
+    nearest pair across each cut: Open Discussion / Bonds 0.56
+p < 0.50, 5 talks: 1. Taxes = Open Discussion | 3. Bonds = Withdrawal Rates = AI vs. Indexing
+    nearest pair across each cut: Open Discussion / Bonds 0.56
+
+# Mostly intermediate/deeper, 44 people
+p against the first: Withdrawal Rates 0.13, Open Discussion 0.04, Roth Conversions 0.04, RMDs 0.00, Medicare 0.00, Cybersecurity 0.00, AI vs. Indexing 0.00, Bonds 0.00, Resources 0.00, TIPS 0.00, Asset Allocation 0.00, Policy Statement 0.00, Emotions 0.00
+p < 0.05, 10 talks: 1. Taxes = Withdrawal Rates | 3. Open Discussion = Roth Conversions = RMDs = Medicare = Cybersecurity = AI vs. Indexing = Bonds = Resources
+    nearest pair across each cut: Withdrawal Rates / Open Discussion 1.00
+p < 0.10, 9 talks: 1. Taxes = Withdrawal Rates | 3. Open Discussion = Roth Conversions = RMDs = Medicare = Cybersecurity = AI vs. Indexing = Bonds
+    nearest pair across each cut: Withdrawal Rates / Open Discussion 1.00
+p < 0.20, 6 talks: 1. Taxes | 2. Withdrawal Rates = Open Discussion = Roth Conversions = RMDs = Medicare
+    nearest pair across each cut: Taxes / Withdrawal Rates 0.13
+p < 0.30, 11 talks: 1. Taxes | 2. Withdrawal Rates = Open Discussion = Roth Conversions | 5. RMDs = Medicare = Cybersecurity = AI vs. Indexing = Bonds = Resources = TIPS
+    nearest pair across each cut: Taxes / Withdrawal Rates 0.13, Roth Conversions / RMDs 0.25
+p < 0.40, 9 talks: 1. Taxes | 2. Withdrawal Rates = Open Discussion = Roth Conversions | 5. RMDs = Medicare = Cybersecurity = AI vs. Indexing = Bonds
+    nearest pair across each cut: Taxes / Withdrawal Rates 0.13, Roth Conversions / RMDs 0.25
+p < 0.50, 9 talks: 1. Taxes | 2. Withdrawal Rates = Open Discussion = Roth Conversions | 5. RMDs = Medicare = Cybersecurity = AI vs. Indexing = Bonds
+    nearest pair across each cut: Taxes / Withdrawal Rates 0.13, Roth Conversions / RMDs 0.25
+
+# Advanced, 17 people
+p against the first: Roth Conversions 1.00, Open Discussion 0.46, Medicare 0.19, RMDs 0.17, Cybersecurity 0.18, TIPS 0.06, Long-Term Care 0.08, Resources 0.05, Social Security 0.02, AI vs. Indexing 0.01, Policy Statement 0.01, Tax-Loss Harvesting 0.00, Withdrawal Rates 0.00
+p < 0.05, 8 talks: 1. Taxes = Roth Conversions = Open Discussion = Medicare = RMDs = Cybersecurity = TIPS = Long-Term Care
+    nearest pair across each cut: -
+p < 0.10, 6 talks: 1. Taxes = Roth Conversions = Open Discussion = Medicare = RMDs = Cybersecurity
+    nearest pair across each cut: -
+p < 0.20, 9 talks: 1. Taxes = Roth Conversions = Open Discussion | 4. Medicare = RMDs = Cybersecurity = TIPS = Long-Term Care = Resources
+    nearest pair across each cut: Open Discussion / Medicare 0.84
+p < 0.30, 9 talks: 1. Taxes = Roth Conversions = Open Discussion | 4. Medicare = RMDs = Cybersecurity = TIPS = Long-Term Care = Resources
+    nearest pair across each cut: Open Discussion / Medicare 0.84
+p < 0.40, 9 talks: 1. Taxes = Roth Conversions = Open Discussion | 4. Medicare = RMDs = Cybersecurity = TIPS = Long-Term Care = Resources
+    nearest pair across each cut: Open Discussion / Medicare 0.84
+p < 0.50, 6 talks: 1. Taxes = Roth Conversions | 3. Open Discussion = Medicare = RMDs = Cybersecurity
+    nearest pair across each cut: Roth Conversions / Open Discussion 0.60
+
+# Everyone, 85 people
+p against the first: Open Discussion 0.04, Roth Conversions 0.00, Withdrawal Rates 0.01, AI vs. Indexing 0.00, RMDs 0.00, Cybersecurity 0.00, Medicare 0.00, TIPS 0.00, Bonds 0.00, Resources 0.00, Asset Allocation 0.00, Social Security 0.00, Policy Statement 0.00
+p < 0.05, 13 talks: 1. Taxes | 2. Open Discussion = Roth Conversions = Withdrawal Rates | 5. AI vs. Indexing = RMDs = Cybersecurity = Medicare = TIPS = Bonds = Resources = Asset Allocation = Social Security
+    nearest pair across each cut: Taxes / Open Discussion 0.04, Withdrawal Rates / AI vs. Indexing 0.07
+p < 0.10, 12 talks: 1. Taxes | 2. Open Discussion = Roth Conversions = Withdrawal Rates | 5. AI vs. Indexing = RMDs = Cybersecurity = Medicare = TIPS = Bonds = Resources = Asset Allocation
+    nearest pair across each cut: Taxes / Open Discussion 0.04, Withdrawal Rates / AI vs. Indexing 0.07
+p < 0.20, 11 talks: 1. Taxes | 2. Open Discussion = Roth Conversions = Withdrawal Rates | 5. AI vs. Indexing = RMDs = Cybersecurity = Medicare = TIPS = Bonds = Resources
+    nearest pair across each cut: Taxes / Open Discussion 0.04, Withdrawal Rates / AI vs. Indexing 0.07
+p < 0.30, 11 talks: 1. Taxes | 2. Open Discussion = Roth Conversions = Withdrawal Rates | 5. AI vs. Indexing = RMDs = Cybersecurity = Medicare = TIPS = Bonds = Resources
+    nearest pair across each cut: Taxes / Open Discussion 0.04, Withdrawal Rates / AI vs. Indexing 0.07
+p < 0.40, 11 talks: 1. Taxes | 2. Open Discussion = Roth Conversions = Withdrawal Rates | 5. AI vs. Indexing = RMDs = Cybersecurity = Medicare = TIPS = Bonds = Resources
+    nearest pair across each cut: Taxes / Open Discussion 0.04, Withdrawal Rates / AI vs. Indexing 0.07
+p < 0.50, 10 talks: 1. Taxes | 2. Open Discussion | 3. Roth Conversions = Withdrawal Rates | 5. AI vs. Indexing = RMDs = Cybersecurity = Medicare = TIPS = Bonds
+    nearest pair across each cut: Taxes / Open Discussion 0.04, Open Discussion / Roth Conversions 0.49, Withdrawal Rates / AI vs. Indexing 0.07

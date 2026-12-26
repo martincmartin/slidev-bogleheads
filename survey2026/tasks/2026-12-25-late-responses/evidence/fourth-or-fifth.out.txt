@@ -1,0 +1,26 @@
+
+# Foundational and accessible, 7 people
+AI vs. Indexing (11) - Asset Allocation (10): 3 prefer the first, 1 the second, 3 alike; p = 1.00
+AI vs. Indexing (11) - Emotions (10): 2 prefer the first, 1 the second, 4 alike; p = 1.00
+AI vs. Indexing (11) - Bonds (10): 2 prefer the first, 3 the second, 2 alike; p = 1.00
+AI vs. Indexing (11) - Taxes (10): 3 prefer the first, 2 the second, 2 alike; p = 1.00
+AI vs. Indexing (11) - Social Security (10): 3 prefer the first, 3 the second, 1 alike; p = 1.00
+AI vs. Indexing (11) - Medicare (10): 2 prefer the first, 2 the second, 3 alike; p = 1.00
+AI vs. Indexing (11) - TIPS (10): 2 prefer the first, 2 the second, 3 alike; p = 1.00
+RMDs (11) - Asset Allocation (10): 2 prefer the first, 2 the second, 3 alike; p = 1.00
+RMDs (11) - Emotions (10): 3 prefer the first, 2 the second, 2 alike; p = 1.00
+RMDs (11) - Bonds (10): 2 prefer the first, 1 the second, 4 alike; p = 1.00
+RMDs (11) - Taxes (10): 3 prefer the first, 1 the second, 3 alike; p = 1.00
+RMDs (11) - Social Security (10): 2 prefer the first, 1 the second, 4 alike; p = 1.00
+RMDs (11) - Medicare (10): 3 prefer the first, 1 the second, 3 alike; p = 1.00
+RMDs (11) - TIPS (10): 2 prefer the first, 2 the second, 3 alike; p = 1.00
+
+# Foundations + intermediate, 17 people
+Withdrawal Rates (35) - AI vs. Indexing (34): 3 prefer the first, 3 the second, 11 alike; p = 1.00
+
+# Mostly intermediate/deeper, 44 people
+Roth Conversions (86) - RMDs (79): 12 prefer the first, 6 the second, 26 alike; p = 0.25
+
+# Advanced, 17 people
+Medicare (32) - Cybersecurity (31): 4 prefer the first, 5 the second, 8 alike; p = 1.00
+RMDs (32) - Cybersecurity (31): 6 prefer the first, 6 the second, 5 alike; p = 1.00

@@ -1,0 +1,46 @@
+85 people; scores 0 (unlikely) to 3 (definitely)
+
+rank  talk  score  95% interval of the rank  first  in the top five
+ 1  Taxes                  2.24  1 to 1  99%  100%
+ 2  Open Discussion        2.00  2 to 4  1%  100%
+ 3  Roth Conversions       1.91  2 to 5  0%  98%
+ 4  Withdrawal Rates       1.89  2 to 6  0%  97%
+ 5  AI vs. Indexing        1.68  4 to 12  0%  30%
+ 6  RMDs                   1.67  4 to 13  0%  21%
+ 7  Cybersecurity          1.67  4 to 13  0%  23%
+ 8  Medicare               1.65  4 to 13  0%  17%
+ 9  TIPS                   1.64  5 to 13  0%  10%
+10  Bonds                  1.62  5 to 14  0%  11%
+
+the 28 pairs of the top 8: difference [95% interval]  p  p corrected
+Taxes                - Open Discussion      0.24 [0.04, 0.45]  0.037  0.66
+Taxes                - Roth Conversions     0.33 [0.13, 0.53]  0.004  0.09
+Taxes                - Withdrawal Rates     0.34 [0.12, 0.58]  0.007  0.17
+Taxes                - AI vs. Indexing      0.55 [0.31, 0.80]  0.000  0.00
+Taxes                - RMDs                 0.56 [0.34, 0.80]  0.000  0.00
+Taxes                - Cybersecurity        0.56 [0.36, 0.78]  0.000  0.00
+Taxes                - Medicare             0.59 [0.36, 0.82]  0.000  0.00
+Open Discussion      - Roth Conversions     0.09 [-0.14, 0.33]  0.496  1.00
+Open Discussion      - Withdrawal Rates     0.11 [-0.15, 0.35]  0.462  1.00
+Open Discussion      - AI vs. Indexing      0.32 [0.04, 0.59]  0.031  0.60
+Open Discussion      - RMDs                 0.33 [0.05, 0.60]  0.027  0.54
+Open Discussion      - Cybersecurity        0.33 [0.06, 0.60]  0.025  0.52
+Open Discussion      - Medicare             0.35 [0.08, 0.62]  0.015  0.34
+Roth Conversions     - Withdrawal Rates     0.01 [-0.22, 0.25]  1.000  1.00
+Roth Conversions     - AI vs. Indexing      0.22 [-0.06, 0.51]  0.142  1.00
+Roth Conversions     - RMDs                 0.24 [0.02, 0.45]  0.043  0.72
+Roth Conversions     - Cybersecurity        0.24 [-0.02, 0.49]  0.101  1.00
+Roth Conversions     - Medicare             0.26 [0.02, 0.49]  0.052  0.83
+Withdrawal Rates     - AI vs. Indexing      0.21 [0.00, 0.42]  0.071  1.00
+Withdrawal Rates     - RMDs                 0.22 [-0.01, 0.46]  0.086  1.00
+Withdrawal Rates     - Cybersecurity        0.22 [-0.05, 0.49]  0.130  1.00
+Withdrawal Rates     - Medicare             0.25 [-0.04, 0.53]  0.110  1.00
+AI vs. Indexing      - RMDs                 0.01 [-0.26, 0.27]  1.000  1.00
+AI vs. Indexing      - Cybersecurity        0.01 [-0.28, 0.31]  1.000  1.00
+AI vs. Indexing      - Medicare             0.04 [-0.26, 0.33]  0.879  1.00
+RMDs                 - Cybersecurity        0.00 [-0.25, 0.25]  1.000  1.00
+RMDs                 - Medicare             0.02 [-0.19, 0.24]  0.913  1.00
+Cybersecurity        - Medicare             0.02 [-0.25, 0.29]  0.933  1.00
+all of top 8 wanted alike: p = 0.0000
+all of 2 to 8 wanted alike: p = 0.0250
+all of 3 to 8 wanted alike: p = 0.1404

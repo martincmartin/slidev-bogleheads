@@ -32,7 +32,10 @@ const props = defineProps<{
   ticks: readonly Tick[]
   /** The 1-based positions of the series in the order they appear. */
   revealOrder: readonly number[]
-  /** The series whose dots a line joins, on the click after the dots. The rows must have an order. */
+  /**
+   * The series whose dots a line joins, on the click after the dots. The rows
+   * must have an order.
+   */
   joined: readonly DotSeries[]
 }>()
 
@@ -40,27 +43,35 @@ const props = defineProps<{
 const GEOMETRY = {
   rowGap: 18,
   dotRowHeight: 16,
-  // The least space between two labels on one line, and between a label and a leader that passes it.
+  // The least space between two labels on one line, and between a label and a
+  // leader that passes it.
   labelGap: 28,
   // The space between two lines of labels.
   lineGap: 8,
   lines: 2,
-  // How far a label may reach past the left end of the scale (under the row labels) and past its right end.
+  // How far a label may reach past the left end of the scale (under the row
+  // labels) and past its right end.
   overhangLeft: 150,
   overhangRight: 32,
 }
 // Vertical positions are from the centre of the last row's dots, which is
 // this far above the top of the label band (the next grid row).
 const DOTS_TO_BAND = GEOMETRY.rowGap + GEOMETRY.dotRowHeight / 2
-// From the dots' centre to the top of the first line of labels: room for a leader.
+// From the dots' centre to the top of the first line of labels: room for a
+// leader.
 const LEADER_START = DOTS_TO_BAND + 10
 // A leader starts this far under a dot's centre: just under the dot.
 const LEADER_GAP = 8
 
-const clicks = computed(() => revealClicks(props.revealOrder, props.series, props.joined))
+const clicks = computed(() =>
+  revealClicks(props.revealOrder, props.series, props.joined),
+)
 const clicksOf = (item: DotSeries): SeriesClicks => {
   const itemClicks = clicks.value.get(item)
-  if (itemClicks === undefined) throw new Error('DotPlot: each point and each joined series must be one of `series`')
+  if (itemClicks === undefined)
+    throw new Error(
+      'DotPlot: each point and each joined series must be one of `series`',
+    )
   return itemClicks
 }
 
@@ -73,27 +84,36 @@ const joins = computed(() =>
   })),
 )
 
-const labelledRow = computed(() => {
+const labeledRow = computed(() => {
   const row = props.rows.at(-1)
   if (row === undefined) throw new Error('DotPlot needs a row')
   return row
 })
 
-// The widths and height that the page gives the labels, and the scale's width: measured after mount.
+// The widths and height that the page gives the labels, and the scale's width:
+// measured after mount.
 const band = useTemplateRef<HTMLElement>('band')
-const measured = ref<{ scaleWidth: number; widths: number[]; labelHeight: number }>()
-const labelsIn = (element: HTMLElement): HTMLElement[] => [...element.querySelectorAll<HTMLElement>('.dot-label')]
+const measured = ref<{
+  scaleWidth: number
+  widths: number[]
+  labelHeight: number
+}>()
+const labelsIn = (element: HTMLElement): HTMLElement[] => [
+  ...element.querySelectorAll<HTMLElement>('.dot-label'),
+]
 function measure(): void {
   const element = band.value
   if (element === null) return
   const labels = labelsIn(element)
-  // offsetWidth is the size on the canvas, before Slidev scales it to the window.
+  // offsetWidth is the size on the canvas, before Slidev scales it to the
+  // window.
   const next = {
     scaleWidth: element.offsetWidth,
     widths: labels.map((label) => label.offsetWidth),
     labelHeight: Math.max(...labels.map((label) => label.offsetHeight)),
   }
-  // Slidev mounts a slide before it shows it: a hidden slide measures 0. Keep the last real sizes.
+  // Slidev mounts a slide before it shows it: a hidden slide measures 0. Keep
+  // the last real sizes.
   if (next.scaleWidth === 0 || next.widths.some((width) => width === 0)) return
   const last = measured.value
   if (
@@ -104,10 +124,12 @@ function measure(): void {
     return
   measured.value = next
 }
-// Measure again when the slide is shown, and when the fonts load and change the labels' widths.
+// Measure again when the slide is shown, and when the fonts load and change the
+// labels' widths.
 let observer: ResizeObserver | undefined
 let frame: number | undefined
-// On the next frame: a measure moves the labels, and a resize in the observer's own frame is an error.
+// On the next frame: a measure moves the labels, and a resize in the observer's
+// own frame is an error.
 const measureSoon = (): void => {
   if (frame !== undefined) return
   frame = requestAnimationFrame(() => {
@@ -131,7 +153,7 @@ onBeforeUnmount(() => {
 const layout = computed(() => {
   const size = measured.value
   if (size === undefined) return undefined
-  const dots = labelledRow.value.points.map((point, index) => ({
+  const dots = labeledRow.value.points.map((point, index) => ({
     x: scaleFraction(point.value, props.max) * size.scaleWidth,
     width: size.widths[index] ?? 0,
   }))
@@ -146,22 +168,33 @@ const layout = computed(() => {
   })
   const linePitch = size.labelHeight + GEOMETRY.lineGap
   const linesUsed = Math.max(...places.map((place) => place.line)) + 1
-  return { dots, places, linePitch, height: LEADER_START - DOTS_TO_BAND + linesUsed * linePitch - GEOMETRY.lineGap }
+  return {
+    dots,
+    places,
+    linePitch,
+    height:
+      LEADER_START - DOTS_TO_BAND + linesUsed * linePitch - GEOMETRY.lineGap,
+  }
 })
 
-const placeOf = (index: number): DotLabelPlace | undefined => layout.value?.places[index]
+const placeOf = (index: number): DotLabelPlace | undefined =>
+  layout.value?.places[index]
 const labelStyle = (index: number): Record<string, string> => {
   const place = placeOf(index)
   const current = layout.value
-  if (place === undefined || current === undefined) return { visibility: 'hidden' }
+  if (place === undefined || current === undefined)
+    return { visibility: 'hidden' }
   const top = LEADER_START - DOTS_TO_BAND + place.line * current.linePitch
   return { left: `${String(place.left)}px`, top: `${String(top)}px` }
 }
-const leaderOf = (index: number): { x1: number; y1: number; x2: number; y2: number } | undefined => {
+const leaderOf = (
+  index: number,
+): { x1: number; y1: number; x2: number; y2: number } | undefined => {
   const current = layout.value
   const place = placeOf(index)
   const dot = current?.dots[index]
-  if (current === undefined || place === undefined || dot === undefined) return undefined
+  if (current === undefined || place === undefined || dot === undefined)
+    return undefined
   return {
     x1: dot.x,
     y1: LEADER_GAP,
@@ -173,11 +206,22 @@ const leaderOf = (index: number): { x1: number; y1: number; x2: number; y2: numb
 
 <template>
   <div class="dot-plot" :style="{ rowGap: `${String(GEOMETRY.rowGap)}px` }">
-    <!-- The tick labels stand above the ruler's line, at its top: so does this label. -->
-    <div v-if="$slots['ruler-label']" class="chart-ruler-label" :style="{ gridColumn: 1, gridRow: 1, paddingTop: 0 }">
+    <!-- The tick labels stand above the ruler's line, at its top: so does this
+         label. -->
+    <div
+      v-if="$slots['ruler-label']"
+      class="chart-ruler-label"
+      :style="{ gridColumn: 1, gridRow: 1, paddingTop: 0 }"
+    >
       <slot name="ruler-label" />
     </div>
-    <ChartRuler class="dot-ruler" labels="above" :ticks="ticks" :max="max" :style="{ gridColumn: 2, gridRow: 1 }" />
+    <ChartRuler
+      class="dot-ruler"
+      labels="above"
+      :ticks="ticks"
+      :max="max"
+      :style="{ gridColumn: 2, gridRow: 1 }"
+    />
     <div class="dot-grid" :style="{ gridRow: `2 / span ${rows.length}` }">
       <div
         v-for="tick in ticks"
@@ -185,7 +229,8 @@ const leaderOf = (index: number): { x1: number; y1: number; x2: number; y2: numb
         class="dot-grid-line"
         :style="{ left: scalePercent(tick.value, max) }"
       />
-      <!-- Half a gap past the first and the last row, so that all rows are equally high in it: see joinDots. -->
+      <!-- Half a gap past the first and the last row, so that all rows are
+           equally high in it: see joinDots. -->
       <svg
         class="dot-joins"
         viewBox="0 0 100 100"
@@ -206,32 +251,53 @@ const leaderOf = (index: number): { x1: number; y1: number; x2: number; y2: numb
     </div>
     <!-- Each row has an explicit grid row: the grid lines share its cells. -->
     <template v-for="(row, rowIndex) in rows" :key="row.label">
-      <ChartLabel :text="row.label" :style="{ gridColumn: 1, gridRow: rowIndex + 2 }" />
+      <ChartLabel
+        :text="row.label"
+        :style="{ gridColumn: 1, gridRow: rowIndex + 2 }"
+      />
       <div
         class="dot-row"
-        :style="{ gridColumn: 2, gridRow: rowIndex + 2, height: `${String(GEOMETRY.dotRowHeight)}px` }"
+        :style="{
+          gridColumn: 2,
+          gridRow: rowIndex + 2,
+          height: `${String(GEOMETRY.dotRowHeight)}px`,
+        }"
       >
         <div
           v-for="point in row.points"
           :key="point.series.label"
           v-click="clicksOf(point.series).dots"
           class="dot"
-          :style="{ left: scalePercent(point.value, max), background: point.series.color }"
+          :style="{
+            left: scalePercent(point.value, max),
+            background: point.series.color,
+          }"
         />
       </div>
     </template>
     <div
       ref="band"
       class="dot-labels"
-      :style="{ gridColumn: 2, gridRow: rows.length + 2, height: `${String(layout?.height ?? 0)}px` }"
+      :style="{
+        gridColumn: 2,
+        gridRow: rows.length + 2,
+        height: `${String(layout?.height ?? 0)}px`,
+      }"
     >
       <svg class="dot-leaders" :style="{ top: `${String(-DOTS_TO_BAND)}px` }">
-        <template v-for="(point, index) in labelledRow.points" :key="point.series.label">
-          <line v-if="leaderOf(index)" v-click="clicksOf(point.series).dots" v-bind="leaderOf(index)" />
+        <template
+          v-for="(point, index) in labeledRow.points"
+          :key="point.series.label"
+        >
+          <line
+            v-if="leaderOf(index)"
+            v-click="clicksOf(point.series).dots"
+            v-bind="leaderOf(index)"
+          />
         </template>
       </svg>
       <div
-        v-for="(point, index) in labelledRow.points"
+        v-for="(point, index) in labeledRow.points"
         :key="point.series.label"
         v-click="clicksOf(point.series).dots"
         class="dot-label"
@@ -277,7 +343,8 @@ const leaderOf = (index: number): { x1: number; y1: number; x2: number; y2: numb
   stroke-linejoin: round;
 }
 .dot-joins polyline {
-  /* The svg stretches its square view box to the plot: keep the line's width. */
+  /* The svg stretches its square view box to the plot: keep the line's width.
+     */
   vector-effect: non-scaling-stroke;
 }
 .dot-row {

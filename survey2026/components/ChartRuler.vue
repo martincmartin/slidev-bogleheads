@@ -6,12 +6,24 @@
 // See docs/charts.md.
 import { scalePercent, type Tick } from '../lib/charts.ts'
 
-withDefaults(defineProps<{ ticks: readonly Tick[]; max: number; labels?: 'below' | 'above' }>(), { labels: 'below' })
+withDefaults(
+  defineProps<{
+    ticks: readonly Tick[]
+    max: number
+    labels?: 'below' | 'above'
+  }>(),
+  { labels: 'below' },
+)
 </script>
 
 <template>
   <div class="chart-ruler" :class="`chart-ruler-labels-${labels}`">
-    <div v-for="tick in ticks" :key="tick.value" class="chart-tick" :style="{ left: scalePercent(tick.value, max) }">
+    <div
+      v-for="tick in ticks"
+      :key="tick.value"
+      class="chart-tick"
+      :style="{ left: scalePercent(tick.value, max) }"
+    >
       <div class="chart-tick-label">{{ tick.label }}</div>
     </div>
   </div>

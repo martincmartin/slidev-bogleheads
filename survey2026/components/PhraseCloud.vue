@@ -24,7 +24,8 @@ onSlideEnter((to, from) => {
     return
   }
   phase.value = 'hidden'
-  // Start the animation after the hidden state is drawn, so that it runs from the start.
+  // Start the animation after the hidden state is drawn, so that it runs from
+  // the start.
   void nextTick(() => requestAnimationFrame(() => (phase.value = 'playing')))
 })
 
@@ -32,7 +33,8 @@ const lengths = props.phrases.map((phrase) => phrase.length)
 const [shortest, longest] = [Math.min(...lengths), Math.max(...lengths)]
 // From 0 for the shortest phrase (--chart-cloud-largest-size) to 1 for the
 // longest (--chart-cloud-smallest-size).
-const shrink = (phrase: string): number => (longest > shortest ? (phrase.length - shortest) / (longest - shortest) : 0)
+const shrink = (phrase: string): number =>
+  longest > shortest ? (phrase.length - shortest) / (longest - shortest) : 0
 </script>
 
 <template>

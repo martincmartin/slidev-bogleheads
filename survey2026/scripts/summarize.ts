@@ -37,8 +37,14 @@ export const SUMMARY_PATH = join(ROOT, 'data', 'summary.json')
 /** One response: the answer text for each column title. */
 export type Row = Readonly<Record<string, string | undefined>>
 
-/** Counts the answers that the charts use. Throws if the CSV does not match the form. */
-export function summarize(rows: readonly Row[], columns: readonly string[]): Summary {
+/**
+ * Counts the answers that the charts use. Throws if the CSV does not match the
+ * form.
+ */
+export function summarize(
+  rows: readonly Row[],
+  columns: readonly string[],
+): Summary {
   checkInterestColumns(columns)
   for (const [question, name] of [
     [APPROACH_QUESTION, 'APPROACH_QUESTION'],
@@ -50,11 +56,17 @@ export function summarize(rows: readonly Row[], columns: readonly string[]): Sum
     [PLANNING_QUESTION, 'PLANNING_QUESTION'],
   ] as const) {
     if (!columns.includes(question)) {
-      throw new Error(`The CSV has no column ${JSON.stringify(question)} (${name} in lib/survey-form.ts).`)
+      throw new Error(
+        `The CSV has no column ${JSON.stringify(question)} (${name} in lib/survey-form.ts).`,
+      )
     }
   }
-  const formats = rows.map((row) => parseFormat(row[FORMAT_QUESTION] ?? '')).filter((format) => format !== undefined)
-  const approachIndexes = rows.map((row, rowIndex) => approachIndexOf(row, rowIndex))
+  const formats = rows
+    .map((row) => parseFormat(row[FORMAT_QUESTION] ?? ''))
+    .filter((format) => format !== undefined)
+  const approachIndexes = rows.map((row, rowIndex) =>
+    approachIndexOf(row, rowIndex),
+  )
   return {
     approaches: APPROACH_ANSWERS.map((answer, approachIndex) => ({
       answer,
@@ -63,7 +75,11 @@ export function summarize(rows: readonly Row[], columns: readonly string[]): Sum
     interestLevels: INTEREST_LEVELS.map((level) => level.answer),
     talks: TALKS.map((talk) => ({
       topic: talk.topic,
-      levelCounts: countLevels(rows, approachIndexes, interestColumn(talk.topic)),
+      levelCounts: countLevels(
+        rows,
+        approachIndexes,
+        interestColumn(talk.topic),
+      ),
     })),
     otherTopicsAnswered: answeredCount(rows, OTHER_TOPICS_QUESTION),
     struggleAnswered: answeredCount(rows, STRUGGLE_QUESTION),
@@ -75,8 +91,15 @@ export function summarize(rows: readonly Row[], columns: readonly string[]): Sum
   }
 }
 
-/** The number of rows with each answer to `question`, in the order of `answers`. A blank answer is not counted. */
-function countAnswers(rows: readonly Row[], question: string, answers: readonly Choice[]): number[] {
+/**
+ * The number of rows with each answer to `question`, in the order of `answers`.
+ * A blank answer is not counted.
+ */
+function countAnswers(
+  rows: readonly Row[],
+  question: string,
+  answers: readonly Choice[],
+): number[] {
   const counts = answers.map(() => 0)
   rows.forEach((row, rowIndex) => {
     const answer = (row[question] ?? '').trim()
@@ -102,7 +125,9 @@ function answeredCount(rows: readonly Row[], question: string): number {
  * it also has text of its own. A write-in can hold commas, so the answer is
  * not split: each option is found by its text. Undefined if not answered.
  */
-export function parseFormat(answer: string): { readonly options: number[]; readonly writeIn: boolean } | undefined {
+export function parseFormat(
+  answer: string,
+): { readonly options: number[]; readonly writeIn: boolean } | undefined {
   if (answer.trim() === '') return undefined
   let rest = answer
   const options: number[] = []
@@ -115,23 +140,39 @@ export function parseFormat(answer: string): { readonly options: number[]; reado
   return { options, writeIn: rest.replace(/[\s,]/g, '') !== '' }
 }
 
-/** The number of answers with each set of options. The sets are sorted, so that the file does not depend on the order of the rows. */
-function countChoices(sets: readonly (readonly number[])[]): FormatChoiceSummary[] {
-  const counts = new Map<string, { options: readonly number[]; count: number }>()
+/**
+ * The number of answers with each set of options. The sets are sorted, so that
+ * the file does not depend on the order of the rows.
+ */
+function countChoices(
+  sets: readonly (readonly number[])[],
+): FormatChoiceSummary[] {
+  const counts = new Map<
+    string,
+    { options: readonly number[]; count: number }
+  >()
   for (const options of sets) {
     const key = options.join(',')
     const entry = counts.get(key) ?? { options, count: 0 }
     entry.count += 1
     counts.set(key, entry)
   }
-  // By code unit, not localeCompare: the file must be the same on every machine.
-  return [...counts.entries()].sort(([left], [right]) => (left < right ? -1 : 1)).map(([, entry]) => entry)
+  // By code unit, not localeCompare: the file must be the same on every
+  // machine.
+  return [...counts.entries()]
+    .sort(([left], [right]) => (left < right ? -1 : 1))
+    .map(([, entry]) => entry)
 }
 
-/** Each interest column must be a talk of the form, and each talk must have its column. */
+/**
+ * Each interest column must be a talk of the form, and each talk must have its
+ * column.
+ */
 function checkInterestColumns(columns: readonly string[]): void {
   const declared = new Set(TALKS.map((talk) => talk.topic))
-  const found = new Set(columns.map(topicOfColumn).filter((topic) => topic !== undefined))
+  const found = new Set(
+    columns.map(topicOfColumn).filter((topic) => topic !== undefined),
+  )
   const undeclared = [...found].filter((topic) => !declared.has(topic))
   const missing = [...declared].filter((topic) => !found.has(topic))
   if (undeclared.length > 0 || missing.length > 0) {
@@ -153,31 +194,59 @@ function unknownAnswer(rowIndex: number, column: string): Error {
   )
 }
 
-/** The index of `answer` in `answers`, the answers that the form declares for `column`. Throws if it is not there. */
-function answerIndex(answers: readonly string[], answer: string, rowIndex: number, column: string): number {
+/**
+ * The index of `answer` in `answers`, the answers that the form declares for
+ * `column`. Throws if it is not there.
+ */
+function answerIndex(
+  answers: readonly string[],
+  answer: string,
+  rowIndex: number,
+  column: string,
+): number {
   const index = answers.indexOf(answer)
   if (index < 0) throw unknownAnswer(rowIndex, column)
   return index
 }
 
-/** The index in APPROACH_ANSWERS of a response's approach. Throws if the form does not declare it. */
+/**
+ * The index in APPROACH_ANSWERS of a response's approach. Throws if the form
+ * does not declare it.
+ */
 export function approachIndexOf(row: Row, rowIndex: number): number {
-  return answerIndex(APPROACH_ANSWERS, row[APPROACH_QUESTION] ?? '', rowIndex, APPROACH_QUESTION)
+  return answerIndex(
+    APPROACH_ANSWERS,
+    row[APPROACH_QUESTION] ?? '',
+    rowIndex,
+    APPROACH_QUESTION,
+  )
 }
 
 const LEVEL_ANSWERS = INTEREST_LEVELS.map((level) => level.answer)
 
-/** The index in INTEREST_LEVELS of a response's answer in an interest column. Throws if the form does not declare it. */
-export function levelIndexOf(row: Row, column: string, rowIndex: number): number {
+/**
+ * The index in INTEREST_LEVELS of a response's answer in an interest column.
+ * Throws if the form does not declare it.
+ */
+export function levelIndexOf(
+  row: Row,
+  column: string,
+  rowIndex: number,
+): number {
   return answerIndex(LEVEL_ANSWERS, row[column] ?? '', rowIndex, column)
 }
 
-function countLevels(rows: readonly Row[], approachIndexes: readonly number[], column: string): number[][] {
+function countLevels(
+  rows: readonly Row[],
+  approachIndexes: readonly number[],
+  column: string,
+): number[][] {
   const counts = APPROACH_ANSWERS.map(() => INTEREST_LEVELS.map(() => 0))
   rows.forEach((row, rowIndex) => {
     const levelIndex = levelIndexOf(row, column, rowIndex)
     const approachCounts = counts[approachIndexes[rowIndex] ?? -1]
-    if (approachCounts === undefined) throw unknownAnswer(rowIndex, APPROACH_QUESTION)
+    if (approachCounts === undefined)
+      throw unknownAnswer(rowIndex, APPROACH_QUESTION)
     approachCounts[levelIndex] = (approachCounts[levelIndex] ?? 0) + 1
   })
   return counts
@@ -202,13 +271,19 @@ function readIfPresent(path: string): string | undefined {
   return existsSync(path) ? readFileSync(path, 'utf8') : undefined
 }
 
-/** The text of the summary of the CSV at `csvPath`. Throws if the CSV does not match the form. */
+/**
+ * The text of the summary of the CSV at `csvPath`. Throws if the CSV does not
+ * match the form.
+ */
 function summaryText(csvPath: string): string {
   const rows = csvParse(readFileSync(csvPath, 'utf8'))
   return formatSummary(summarize(rows, rows.columns))
 }
 
-/** Writes `text` to `summaryPath` if the file holds other text. Returns true if it wrote. */
+/**
+ * Writes `text` to `summaryPath` if the file holds other text. Returns true if
+ * it wrote.
+ */
 function writeSummary(text: string, summaryPath: string): boolean {
   if (readIfPresent(summaryPath) === text) return false
   mkdirSync(dirname(summaryPath), { recursive: true })
@@ -216,13 +291,18 @@ function writeSummary(text: string, summaryPath: string): boolean {
   return true
 }
 
-/** The summary text of the CSV, or undefined after it logs why the CSV does not match the form. */
+/**
+ * The summary text of the CSV, or undefined after it logs why the CSV does not
+ * match the form.
+ */
 function summaryOrLog(csvPath: string): string | undefined {
   try {
     return summaryText(csvPath)
   } catch (error) {
     // The message names the bad response or column, not its text.
-    console.error(`summarize: ${error instanceof Error ? error.message : String(error)}`)
+    console.error(
+      `summarize: ${error instanceof Error ? error.message : String(error)}`,
+    )
     return undefined
   }
 }
@@ -235,7 +315,8 @@ function summaryOrLog(csvPath: string): string | undefined {
 export function updateSummary(): boolean {
   const text = summaryOrLog(CSV_PATH)
   if (text === undefined) return false
-  if (writeSummary(text, SUMMARY_PATH)) console.error('summarize: wrote data/summary.json')
+  if (writeSummary(text, SUMMARY_PATH))
+    console.error('summarize: wrote data/summary.json')
   return true
 }
 
@@ -243,10 +324,14 @@ function main(): void {
   let options: { readonly check: boolean; readonly ifPresent: boolean }
   try {
     const { values, positionals } = parseArgs({
-      options: { check: { type: 'boolean', default: false }, 'if-present': { type: 'boolean', default: false } },
+      options: {
+        check: { type: 'boolean', default: false },
+        'if-present': { type: 'boolean', default: false },
+      },
       allowPositionals: true,
     })
-    if (positionals.length !== 0) throw new Error(`unexpected arguments: ${positionals.join(' ')}`)
+    if (positionals.length !== 0)
+      throw new Error(`unexpected arguments: ${positionals.join(' ')}`)
     options = { check: values.check, ifPresent: values['if-present'] }
   } catch (error) {
     console.error(error instanceof Error ? error.message : String(error))
@@ -257,9 +342,13 @@ function main(): void {
 
   if (!existsSync(CSV_PATH)) {
     if (options.ifPresent) {
-      console.error('summarize: no survey.csv, so data/summary.json stays as it is.')
+      console.error(
+        'summarize: no survey.csv, so data/summary.json stays as it is.',
+      )
     } else {
-      console.error(`summarize: ${CSV_PATH} is not there. See docs/survey-data.md.`)
+      console.error(
+        `summarize: ${CSV_PATH} is not there. See docs/survey-data.md.`,
+      )
       process.exitCode = 1
     }
     return
@@ -275,7 +364,9 @@ function main(): void {
     return
   }
   if (readIfPresent(SUMMARY_PATH) !== text) {
-    console.error('summarize: data/summary.json is out of date. Run pnpm summarize.')
+    console.error(
+      'summarize: data/summary.json is out of date. Run pnpm summarize.',
+    )
     process.exitCode = 1
   }
 }

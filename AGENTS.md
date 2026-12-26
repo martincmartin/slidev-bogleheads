@@ -13,7 +13,7 @@ Slidev talks for the Boston Bogleheads, and the theme that they share.
 - Before you propose or edit text that a viewer or a reader sees: "Text that
   people see" below, and the `public-writing` skill.
 - Before you make a new talk, or change a talk's handout or its settings: "The
-  handout" below.
+  handout" and "The formatter" below.
 - Before you edit a deck: the `slidev-practices` skill.
 - Before you write TypeScript: the `typescript-practices` skill.
 - Before you start work that changes files, make a worktree, or commit:
@@ -32,9 +32,11 @@ speaker notes.
   "speaker notes". It needs no permission. Do not write a placeholder that
   reads as real text.
 - **Give each new slide a handout section and a speaker notes section.** The
-  handout section is empty, because its first word names it. The notes have a
-  placeholder, and come last, because Slidev takes only a slide's last
-  comment as its notes:
+  handout section is empty, because its first word names it. The notes come
+  last, because Slidev takes only a slide's last comment as its notes: without
+  them, the handout section becomes the notes, and is not in the handout. The
+  notes always have some text, at least the placeholder, because a formatter can
+  remove an empty comment. So give a slide with no notes the placeholder too:
 
   ```md
   <!-- handout
@@ -71,6 +73,16 @@ you write it.
   or in its working copy, `~/Develop/slidev/tools/main/handout/`.
 - **To change the tool**, change it in its own repository, and then move each
   talk that needs the change to the new commit.
+
+## The formatter
+
+Each talk formats its files with Prettier and the shared plugin,
+`slidev-prettier`: the deck, its speaker notes, its handout text and the docs. A
+new talk adds the plugin, pinned to a commit, and the settings that make VS Code
+format on save. `survey2026/` is the example (`.prettierrc.json` and
+`.vscode/settings.json`), and the steps are in the plugin's
+[README](https://github.com/martincmartin/slidev-tools/tree/main/prettier). To
+change it, do as for the handout tool.
 
 ## Layout
 

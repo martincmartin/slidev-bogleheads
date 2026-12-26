@@ -3,21 +3,31 @@
 // bar and its value. An optional ruler under the bars marks the scale; the
 // slot "ruler-label" fills the cell to its left. See docs/charts.md.
 import { computed } from 'vue'
-import { formatShare, scaleFraction, type BarItem, type Tick } from '../lib/charts.ts'
+import {
+  formatShare,
+  scaleFraction,
+  type BarItem,
+  type Tick,
+} from '../lib/charts.ts'
 import ChartLabel from './ChartLabel.vue'
 import ChartRuler from './ChartRuler.vue'
 
 const props = withDefaults(
   defineProps<{
     items: readonly BarItem[]
-    /** The value at the full width of a bar. The default is the largest value. */
+    /**
+     * The value at the full width of a bar. The default is the largest value.
+     */
     max?: number
     /**
      * The text after each bar: the value as a whole number ('number'), its
      * percentage of `total` ('share'), or no text ('none').
      */
     valueFormat?: 'number' | 'share' | 'none'
-    /** The 100% of a share. The default is the sum of the values; give it when one person can be in several bars. */
+    /**
+     * The 100% of a share. The default is the sum of the values; give it when
+     * one person can be in several bars.
+     */
     total?: number
     /** The marks of the ruler. No ruler if there are none. */
     ticks?: readonly Tick[]
@@ -28,12 +38,22 @@ const props = withDefaults(
 // The width of the value text after the longest bar, in CSS px.
 const VALUE_WIDTH = 64
 
-const scaleMax = computed(() => props.max ?? Math.max(...props.items.map((item) => item.value)))
-const total = computed(() => props.total ?? props.items.reduce((sum, item) => sum + item.value, 0))
+const scaleMax = computed(
+  () => props.max ?? Math.max(...props.items.map((item) => item.value)),
+)
+const total = computed(
+  () => props.total ?? props.items.reduce((sum, item) => sum + item.value, 0),
+)
 // The width of a bar at scaleMax. The ruler has the same width.
-const scaleWidth = computed(() => (props.valueFormat === 'none' ? '100%' : `calc(100% - ${String(VALUE_WIDTH)}px)`))
+const scaleWidth = computed(() =>
+  props.valueFormat === 'none'
+    ? '100%'
+    : `calc(100% - ${String(VALUE_WIDTH)}px)`,
+)
 const valueText = (value: number): string =>
-  props.valueFormat === 'share' ? formatShare(value, total.value) : value.toFixed(0)
+  props.valueFormat === 'share'
+    ? formatShare(value, total.value)
+    : value.toFixed(0)
 </script>
 
 <template>
@@ -44,14 +64,25 @@ const valueText = (value: number): string =>
         <div
           class="bar"
           :class="{ featured: item.featured === true }"
-          :style="{ width: `calc(${scaleWidth} * ${scaleFraction(item.value, scaleMax)})` }"
+          :style="{
+            width: `calc(${scaleWidth} * ${scaleFraction(item.value, scaleMax)})`,
+          }"
         />
-        <span v-if="valueFormat !== 'none'" class="bar-value">{{ valueText(item.value) }}</span>
+        <span v-if="valueFormat !== 'none'" class="bar-value">{{
+          valueText(item.value)
+        }}</span>
       </div>
     </template>
     <template v-if="ticks.length > 0">
-      <div class="bar-ruler-label chart-ruler-label"><slot name="ruler-label" /></div>
-      <ChartRuler class="bar-ruler" :ticks="ticks" :max="scaleMax" :style="{ width: scaleWidth }" />
+      <div class="bar-ruler-label chart-ruler-label">
+        <slot name="ruler-label" />
+      </div>
+      <ChartRuler
+        class="bar-ruler"
+        :ticks="ticks"
+        :max="scaleMax"
+        :style="{ width: scaleWidth }"
+      />
     </template>
   </div>
 </template>
@@ -59,7 +90,10 @@ const valueText = (value: number): string =>
 <style scoped>
 .bar-chart {
   display: grid;
-  grid-template-columns: minmax(0, var(--chart-bar-label-share, 3fr)) minmax(0, var(--chart-bar-track-share, 2fr));
+  grid-template-columns: minmax(0, var(--chart-bar-label-share, 3fr)) minmax(
+      0,
+      var(--chart-bar-track-share, 2fr)
+    );
   column-gap: 1.5rem;
   row-gap: var(--chart-bar-row-gap, 0.9rem);
   align-items: center;

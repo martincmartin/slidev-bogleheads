@@ -8,13 +8,13 @@ import ChartLabel from './ChartLabel.vue'
 
 const props = defineProps<{ items: readonly PieItem[] }>()
 
-// In CSS px of the Slidev canvas. labelHeight fits a heading of 2 lines and 5 lines of description; headingCenter is
-// half the heading's line height (--chart-heading-size × 1.25). valueText is
-// for the heading font at --chart-heading-size: each character (a digit or
-// "%") is at most 15 px wide, and the line is 20 px high (line-height 1).
-// Each value is outside the rim, so radius and labelWidth leave room for a
-// value at 3 or 9 o'clock between the pie and its label column (layoutPie
-// throws if not).
+// In CSS px of the Slidev canvas. labelHeight fits a heading of 2 lines and 5
+// lines of description; headingCenter is half the heading's line height
+// (--chart-heading-size × 1.25). valueText is for the heading font at
+// --chart-heading-size: each character (a digit or "%") is at most 15 px wide,
+// and the line is 20 px high (line-height 1). Each value is outside the rim, so
+// radius and labelWidth leave room for a value at 3 or 9 o'clock between the
+// pie and its label column (layoutPie throws if not).
 const GEOMETRY = {
   width: CONTENT_WIDTH,
   height: 390,
@@ -34,19 +34,41 @@ const slices = computed(() =>
 const callouts = computed(() =>
   props.items.map((item, index) => {
     const slice = slices.value[index]
-    if (slice === undefined) throw new Error('layoutPie must return one slice for each item')
+    if (slice === undefined)
+      throw new Error('layoutPie must return one slice for each item')
     return { item, slice }
   }),
 )
 </script>
 
 <template>
-  <div class="pie-chart" :style="{ width: `${GEOMETRY.width}px`, height: `${GEOMETRY.height}px` }">
-    <svg class="pie-wedges" :viewBox="`0 0 ${GEOMETRY.width} ${GEOMETRY.height}`" aria-hidden="true">
-      <path v-for="(callout, index) in callouts" :key="index" :d="callout.slice.path" :fill="callout.item.color" />
+  <div
+    class="pie-chart"
+    :style="{ width: `${GEOMETRY.width}px`, height: `${GEOMETRY.height}px` }"
+  >
+    <svg
+      class="pie-wedges"
+      :viewBox="`0 0 ${GEOMETRY.width} ${GEOMETRY.height}`"
+      aria-hidden="true"
+    >
+      <path
+        v-for="(callout, index) in callouts"
+        :key="index"
+        :d="callout.slice.path"
+        :fill="callout.item.color"
+      />
     </svg>
-    <div v-for="(callout, index) in callouts" :key="index" v-click class="pie-callout">
-      <svg class="pie-leader" :viewBox="`0 0 ${GEOMETRY.width} ${GEOMETRY.height}`" aria-hidden="true">
+    <div
+      v-for="(callout, index) in callouts"
+      :key="index"
+      v-click
+      class="pie-callout"
+    >
+      <svg
+        class="pie-leader"
+        :viewBox="`0 0 ${GEOMETRY.width} ${GEOMETRY.height}`"
+        aria-hidden="true"
+      >
         <line
           :x1="callout.slice.leaderStart.x"
           :y1="callout.slice.leaderStart.y"
@@ -57,7 +79,10 @@ const callouts = computed(() =>
       <div
         class="pie-label"
         :style="{
-          left: callout.slice.side === 'right' ? `${GEOMETRY.width - GEOMETRY.labelWidth}px` : '0px',
+          left:
+            callout.slice.side === 'right'
+              ? `${GEOMETRY.width - GEOMETRY.labelWidth}px`
+              : '0px',
           top: `${callout.slice.labelTop}px`,
           width: `${GEOMETRY.labelWidth}px`,
           textAlign: callout.slice.side === 'right' ? 'left' : 'right',

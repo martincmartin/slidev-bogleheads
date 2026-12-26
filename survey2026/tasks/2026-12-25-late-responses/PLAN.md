@@ -1,10 +1,9 @@
 # Plan: the 85-response survey, with all analysis done again
 
-Status: done, 2026-12-25. The level slide is "Different levels prefer
-different talks", in two forms: the line grid in the talk, and the joined
-dots as a backup slide after the end (see "One slide for level and talk").
-The user approved the new numbers and claims in the speaker notes, and
-the first line of "What we heard". The line grid has no speaker notes yet.
+Status: done, 2026-12-26. The level slide is the favorites of each level, with
+the line grid and the joined dots ("Different levels prefer different talks") as
+backup slides after the end (see "The favorites of each level"). The user
+approved the first line of "What we heard", and writes the speaker notes.
 
 ## Question
 
@@ -28,6 +27,20 @@ differ from the first 58 on which talks ($p = 0.42$) or on overall interest
 Each script prints aggregates only. Run it from the project root, as its
 first lines say.
 
+- `evidence/top-ranking.ts`, `.out.txt`: how sure the order of the most wanted
+  talks is: each pair of the top eight, and the interval of each talk's rank.
+- `evidence/top-by-level.ts`, `.out.txt`: the most wanted talks of each level,
+  how sure each rank is, and two splits into a basic and an advanced group.
+- `evidence/ties-by-level.ts`, `.out.txt`: the top ten of the two basic levels
+  together and of Advanced, with ties, and which talks clearly beat which.
+- `evidence/fourth-or-fifth.ts`, `.out.txt`: each level's fourth talk against
+  its fifth.
+- `evidence/tied-within-noise.ts`, `.out.txt`: the top five of each level when
+  talks within noise of each other are tied, for six thresholds.
+- `evidence/relative-interest.ts`, `.out.txt`: each level's interest in each
+  talk, relative to the level's own mean.
+- `evidence/one-level-apart.ts`, `.out.txt`: Withdrawal Rates at Advanced and
+  Roth Conversions at Foundational, each against the other levels.
 - `evidence/reanalysis.ts`, `.out.txt`: the ranking with paired tests, the
   pairs of levels with more rounds, the trends, early against late.
 - `evidence/levels.ts`, `.out.txt`: the level slide's claim and the
@@ -226,6 +239,60 @@ and the key is now `handoutHidden: true`.
 The line of the Foundational level is the palest blue: 1.32:1 in the room
 light, just over `LEVEL_FLOOR`. The lines are 5 px wide, so that it stays
 visible.
+
+### The favorites of each level
+
+The user: after "Different levels prefer different talks", people will wonder
+which talks each level prefers. A new slide replaces the line grid, which
+is now a backup slide after the end. It lists each level's five most wanted
+talks, numbered, with one number for equal scores. The title and the legend
+(bottom left) are the user's.
+
+- Each list has two parts, from the user: the level's own five most wanted
+  talks, and then where the level ranks the rest of the five most wanted talks
+  of all respondents. So it says what the level wants most, and how it ranks the
+  talks that all want most. Bold marks a talk that is not one of the overall
+  five. A dashed line is between the parts. Rejected: a zigzag, which says that
+  numbers are skipped, but Foundations + intermediate goes from 5 to 6.
+- Five, from the user, because one number then serves both parts, and the
+  overall five are those on the ranking slide. It cuts no exact tie, except at
+  Foundational, where seven talks tie for fifth (10 points each, 7 people).
+  Taxes is the one listed, because it has the most "Definitely". Earlier
+  versions had six for each level: RMDs and Cybersecurity tie for sixth
+  overall, so the second part and the bold needed seven, and the last talk at
+  Foundational was there only by the form's order.
+- The overall cut is narrow: AI has 143 points, and RMDs and Cybersecurity 142.
+- The order of talks with one number, from the user: the most "Definitely"
+  first, then the most "Probably", then "Might", then the form's order.
+  Rejected by the user: alphabetical.
+- Two clicks, from the user: Roth Conversions in the accent, then Withdrawal
+  Rates in its place. The handout has a page for each click. Roth Conversions is
+  in the first five of the two deeper levels, 6th at Foundations + intermediate
+  and 20th at Foundational, so it rises at each step. Withdrawal Rates is in the
+  first five of every level except Advanced (14th). With lists of six, both
+  absences are sure (`evidence/one-level-apart.ts`): over bootstraps, Withdrawal
+  Rates is out of the top six at Advanced in 96% of the draws, and at the other
+  levels in 8% or less. Roth Conversions is out at Foundational in every draw.
+  Its sixth place at Foundations + intermediate is the unsure one: out in 40%.
+  Rejected: Boglehead Basics on the second click, which is on one list only.
+- The accent is 2.21:1 in the room light, and these names are 18 px:
+  `docs/venue.md` keeps the accent for large text. The user has not decided yet
+  whether that is enough. The alternative is ink with an accent underline.
+- Twelve cuts a tie at Mostly intermediate and at Advanced. Thirteen cuts none
+  at any level, but is 52 entries.
+- The order is what the respondents answered, not a sure order of what each
+  level wants. The talk at a list's end and the next one are 1 to 3 points
+  apart, and at four talks $p = 0.25$ or more at each level
+  (`evidence/fourth-or-fifth.ts`). Rejected for now: one number for all talks
+  within noise of each other (`evidence/tied-within-noise.ts`, $p < 0.30$),
+  because the ties at the end of a list are then up to 13 talks long.
+- Compare one talk across levels relative to each level's own mean over all 25
+  talks (`evidence/relative-interest.ts`): 1.21 at Foundational, then 1.50,
+  1.49 and 1.40. Boglehead Basics falls at each step (+0.51, +0.09, −0.38,
+  −0.64), and Emotions is highest at Foundational (+0.22, −0.26, −0.01, −0.40).
+  No single difference between the first two levels is certain: the smallest
+  $p$ is 0.03, for Roth Conversions, and 0.48 after a correction for all 25
+  talks. The order in a level's list does not depend on its mean.
 
 ## Other topics: grouped again
 

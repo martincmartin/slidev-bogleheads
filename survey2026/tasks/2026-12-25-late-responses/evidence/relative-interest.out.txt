@@ -1,0 +1,28 @@
+mean interest over all 25 talks: Foundational and accessible 1.21, Foundations + intermediate 1.50, Mostly intermediate/deeper 1.49, Advanced 1.40
+
+relative to the own mean: F, F+I, MI, A | F less F+I, p, p corrected
+RMDs                     +0.37  -0.32  +0.30  +0.48 | +0.69  0.080  0.83
+Medicare                 +0.22  -0.32  +0.28  +0.48 | +0.55  0.228  1.00
+Charitable Giving        -0.21  -0.73  -0.17  -0.16 | +0.53  0.230  1.00
+Emotions                 +0.22  -0.26  -0.01  -0.40 | +0.49  0.285  1.00
+Boglehead Basics         +0.51  +0.09  -0.38  -0.64 | +0.42  0.271  1.00
+Withdrawal Rates         +0.94  +0.56  +0.51  -0.05 | +0.38  0.219  1.00
+Buying a House           -0.49  -0.85  -0.90  -0.87 | +0.36  0.411  1.00
+REITs                    +0.08  -0.26  -0.31  -0.34 | +0.34  0.406  1.00
+Social Security          +0.22  -0.09  -0.01  +0.07 | +0.31  0.428  1.00
+Annuities                -0.21  -0.50  -0.22  -0.34 | +0.29  0.553  1.00
+Disability & Life Ins.   -0.21  -0.38  -0.65  -0.34 | +0.18  0.617  1.00
+TIPS                     +0.22  +0.09  +0.14  +0.36 | +0.13  0.772  1.00
+Asset Allocation         +0.22  +0.21  +0.05  -0.11 | +0.02  0.970  1.00
+Stocks                   -0.06  -0.03  -0.29  -0.28 | -0.03  0.938  1.00
+Policy Statement         -0.21  -0.15  +0.05  +0.01 | -0.06  0.878  1.00
+AI vs. Indexing          +0.37  +0.50  +0.19  +0.01 | -0.14  0.730  1.00
+Long-Term Care           -0.35  -0.09  -0.15  +0.25 | -0.26  0.536  1.00
+Resources                -0.21  +0.09  +0.14  +0.19 | -0.30  0.442  1.00
+Gold                     -0.92  -0.62  -0.65  -0.75 | -0.30  0.443  1.00
+Bonds                    +0.22  +0.62  +0.19  -0.34 | -0.40  0.249  1.00
+Tax-Loss Harvesting      -0.35  +0.09  -0.08  +0.01 | -0.44  0.220  1.00
+Cybersecurity            -0.35  +0.21  +0.24  +0.42 | -0.56  0.221  1.00
+Taxes                    +0.22  +0.91  +0.78  +0.89 | -0.69  0.064  0.78
+Roth Conversions         -0.35  +0.38  +0.46  +0.84 | -0.73  0.028  0.48
+Open Discussion          +0.08  +0.85  +0.49  +0.60 | -0.77  0.094  0.87

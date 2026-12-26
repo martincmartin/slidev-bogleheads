@@ -17,7 +17,10 @@ export interface Role {
   readonly name: string
   /** The WCAG floor, with no room light. */
   readonly wcagFloor: number
-  /** The share of the room's best contrast (black on white) that the colour must reach. */
+  /**
+   * The share of the room's best contrast (black on white) that the colour must
+   * reach.
+   */
   readonly ceilingShare: number
 }
 
@@ -41,8 +44,15 @@ export function relativeLuminance(hex: string): number {
 }
 
 /** WCAG contrast of two colours, with room light `flare` added to each. */
-export function roomContrast(first: string, second: string, flare: number): number {
-  const [high, low] = [relativeLuminance(first), relativeLuminance(second)].sort((a, b) => b - a)
+export function roomContrast(
+  first: string,
+  second: string,
+  flare: number,
+): number {
+  const [high, low] = [
+    relativeLuminance(first),
+    relativeLuminance(second),
+  ].sort((a, b) => b - a)
   return ((high ?? 0) + flare + 0.05) / ((low ?? 0) + flare + 0.05)
 }
 
@@ -59,7 +69,7 @@ export function floor(role: Role, flare: number): number {
 function linearRgb(hex: string): readonly [number, number, number] {
   const match = /^#([0-9a-f]{2})([0-9a-f]{2})([0-9a-f]{2})$/i.exec(hex)
   if (match === null) {
-    throw new TypeError(`colour must be #rrggbb, not ${hex}`)
+    throw new TypeError(`color must be #rrggbb, not ${hex}`)
   }
   const channel = (pair: string | undefined) => {
     const value = parseInt(pair ?? '', 16) / 255

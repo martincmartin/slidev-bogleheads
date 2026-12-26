@@ -16,7 +16,10 @@ export interface PieItem {
 export interface BarItem {
   readonly label: string
   readonly value: number
-  /** Drawn in the accent: an item that the slide's headline names (../docs/theme.md, "Visual style"). */
+  /**
+   * Drawn in the accent: an item that the slide's headline names
+   * (../docs/theme.md, "Visual style").
+   */
   readonly featured?: boolean
 }
 
@@ -26,12 +29,18 @@ export interface Tick {
   readonly label: string
 }
 
-/** Where `value` is on a scale from 0 to `max`, from 0 to 1. A `max` of 0 gives 0. */
+/**
+ * Where `value` is on a scale from 0 to `max`, from 0 to 1. A `max` of 0 gives
+ * 0.
+ */
 export function scaleFraction(value: number, max: number): number {
   return max > 0 ? value / max : 0
 }
 
-/** Where `value` is on a scale from 0 to `max`, as a CSS percentage, for example "50%". */
+/**
+ * Where `value` is on a scale from 0 to `max`, as a CSS percentage, for example
+ * "50%".
+ */
 export function scalePercent(value: number, max: number): string {
   return `${String(scaleFraction(value, max) * 100)}%`
 }
@@ -62,7 +71,10 @@ export interface DotRow {
   readonly points: readonly DotPoint[]
 }
 
-/** One panel of a LineGrid: a line through one value for each step of the x axis. */
+/**
+ * One panel of a LineGrid: a line through one value for each step of the x
+ * axis.
+ */
 export interface LinePanel {
   readonly label: string
   /** From the first step to the last. */
@@ -79,11 +91,21 @@ export interface Point {
  * as percentages of the scale's width and of the height of all rows. The rows
  * are equally high, and each dot is in the middle of its row.
  */
-export function joinDots(series: DotSeries, rows: readonly DotRow[], max: number): Point[] {
+export function joinDots(
+  series: DotSeries,
+  rows: readonly DotRow[],
+  max: number,
+): Point[] {
   return rows.map((row, index) => {
     const dot = row.points.find((point) => point.series === series)
-    if (dot === undefined) throw new Error(`joinDots: no dot of ${series.label} in the row ${row.label}`)
-    return { x: 100 * scaleFraction(dot.value, max), y: (100 * (index + 0.5)) / rows.length }
+    if (dot === undefined)
+      throw new Error(
+        `joinDots: no dot of ${series.label} in the row ${row.label}`,
+      )
+    return {
+      x: 100 * scaleFraction(dot.value, max),
+      y: (100 * (index + 0.5)) / rows.length,
+    }
   })
 }
 
@@ -91,13 +113,25 @@ export function joinDots(series: DotSeries, rows: readonly DotRow[], max: number
 export interface LineGeometry {
   readonly width: number
   readonly height: number
-  /** The space between each side of the plot and the first or the last point. */
+  /**
+   * The space between each side of the plot and the first or the last point.
+   */
   readonly inset: number
 }
 
-/** The points of a line: evenly spaced across the plot, with 0 at its bottom edge and `max` at its top edge. */
-export function layoutLine(values: readonly number[], max: number, geometry: LineGeometry): Point[] {
-  if (values.length < 2) throw new Error(`layoutLine needs two or more values: ${JSON.stringify(values)}`)
+/**
+ * The points of a line: evenly spaced across the plot, with 0 at its bottom
+ * edge and `max` at its top edge.
+ */
+export function layoutLine(
+  values: readonly number[],
+  max: number,
+  geometry: LineGeometry,
+): Point[] {
+  if (values.length < 2)
+    throw new Error(
+      `layoutLine needs two or more values: ${JSON.stringify(values)}`,
+    )
   const step = (geometry.width - 2 * geometry.inset) / (values.length - 1)
   return values.map((value, index) => ({
     x: geometry.inset + index * step,
@@ -111,11 +145,20 @@ export interface PieGeometry {
   readonly radius: number
   /** The width of each column of labels, left and right of the pie. */
   readonly labelWidth: number
-  /** The height that each label can use. Labels in one column are at least this far apart. */
+  /**
+   * The height that each label can use. Labels in one column are at least this
+   * far apart.
+   */
   readonly labelHeight: number
-  /** The distance from the top of a label to the middle of its heading, where the leader line ends. */
+  /**
+   * The distance from the top of a label to the middle of its heading, where
+   * the leader line ends.
+   */
   readonly headingCenter: number
-  /** The size of a value text (formatShare) is its number of characters × charWidth, by height. */
+  /**
+   * The size of a value text (formatShare) is its number of characters ×
+   * charWidth, by height.
+   */
   readonly valueText: { readonly charWidth: number; readonly height: number }
 }
 
@@ -125,7 +168,9 @@ export interface PieSlice {
   readonly side: 'left' | 'right'
   /** The top of the label. */
   readonly labelTop: number
-  /** The leader line, from the edge of the value to the heading of the label. */
+  /**
+   * The leader line, from the edge of the value to the heading of the label.
+   */
   readonly leaderStart: Point
   readonly leaderEnd: Point
   /**
@@ -146,10 +191,15 @@ const LEADER_OFFSET = 6
  * `labelHeight` to the label above it, or below the bottom: then it moves
  * down, or up. Returns one slice for each value, in the order of the values.
  */
-export function layoutPie(values: readonly number[], geometry: PieGeometry): PieSlice[] {
+export function layoutPie(
+  values: readonly number[],
+  geometry: PieGeometry,
+): PieSlice[] {
   const total = values.reduce((sum, value) => sum + value, 0)
   if (total <= 0 || values.some((value) => value < 0)) {
-    throw new Error(`layoutPie needs values of 0 or more, with a positive sum: ${JSON.stringify(values)}`)
+    throw new Error(
+      `layoutPie needs values of 0 or more, with a positive sum: ${JSON.stringify(values)}`,
+    )
   }
   const center = { x: geometry.width / 2, y: geometry.height / 2 }
   const at = (angle: number, radius: number): Point => ({
@@ -165,12 +215,15 @@ export function layoutPie(values: readonly number[], geometry: PieGeometry): Pie
     return wedge
   })
 
-  const sideOf = (middle: number): 'left' | 'right' => (middle <= Math.PI ? 'right' : 'left')
+  const sideOf = (middle: number): 'left' | 'right' =>
+    middle <= Math.PI ? 'right' : 'left'
   const labelTops = new Map<(typeof wedges)[number], number>()
   for (const side of ['left', 'right'] as const) {
     const column = wedges.filter((wedge) => sideOf(wedge.middle) === side)
     const tops = stackLabels(
-      column.map((wedge) => at(wedge.middle, geometry.radius).y - geometry.headingCenter),
+      column.map(
+        (wedge) => at(wedge.middle, geometry.radius).y - geometry.headingCenter,
+      ),
       column.map(() => geometry.labelHeight),
       0,
       geometry.height,
@@ -184,19 +237,30 @@ export function layoutPie(values: readonly number[], geometry: PieGeometry): Pie
       width: text.length * geometry.valueText.charWidth,
       height: geometry.valueText.height,
     }
-    // The half diagonal of the value box: the box fits in a circle of this radius.
+    // The half diagonal of the value box: the box fits in a circle of this
+    // radius.
     const valueReach = Math.hypot(valueBox.width, valueBox.height) / 2
     const side = sideOf(wedge.middle)
     const labelTop = labelTops.get(wedge) ?? 0
     const leaderX =
-      side === 'right' ? geometry.width - geometry.labelWidth - LEADER_OFFSET : geometry.labelWidth + LEADER_OFFSET
+      side === 'right'
+        ? geometry.width - geometry.labelWidth - LEADER_OFFSET
+        : geometry.labelWidth + LEADER_OFFSET
     const leaderEnd = { x: leaderX, y: labelTop + geometry.headingCenter }
-    const valueCenter = at(wedge.middle, geometry.radius + LEADER_OFFSET + valueReach)
-    // The value must not run into its label column: the geometry must leave room beside the pie.
+    const valueCenter = at(
+      wedge.middle,
+      geometry.radius + LEADER_OFFSET + valueReach,
+    )
+    // The value must not run into its label column: the geometry must leave
+    // room beside the pie.
     const intrusion =
       side === 'right'
-        ? valueCenter.x + valueBox.width / 2 - (geometry.width - geometry.labelWidth - LEADER_OFFSET)
-        : geometry.labelWidth + LEADER_OFFSET - (valueCenter.x - valueBox.width / 2)
+        ? valueCenter.x +
+          valueBox.width / 2 -
+          (geometry.width - geometry.labelWidth - LEADER_OFFSET)
+        : geometry.labelWidth +
+          LEADER_OFFSET -
+          (valueCenter.x - valueBox.width / 2)
     if (intrusion > 0) {
       throw new Error(
         `layoutPie: the value ${text} runs ${intrusion.toFixed(1)} px into the ${side} label column; make the radius or labelWidth smaller`,
@@ -214,7 +278,10 @@ export function layoutPie(values: readonly number[], geometry: PieGeometry): Pie
   })
 }
 
-/** The point LEADER_OFFSET past the edge of a box at `from`, on the line to `to`. */
+/**
+ * The point LEADER_OFFSET past the edge of a box at `from`, on the line to
+ * `to`.
+ */
 function boxExit(from: Point, to: Point, box: Box): Point {
   const dx = to.x - from.x
   const dy = to.y - from.y
@@ -242,12 +309,19 @@ interface Box {
  * Returns the starts in the order of `wanted`. If the labels are longer
  * than the space, they still overlap: the caller checks.
  */
-export function stackLabels(wanted: readonly number[], sizes: readonly number[], min: number, max: number): number[] {
-  if (sizes.length !== wanted.length) throw new Error('stackLabels needs one size for each label')
+export function stackLabels(
+  wanted: readonly number[],
+  sizes: readonly number[],
+  min: number,
+  max: number,
+): number[] {
+  if (sizes.length !== wanted.length)
+    throw new Error('stackLabels needs one size for each label')
   const order = wanted
     .map((start, index) => ({ start, size: sizes[index] ?? 0, index }))
     .sort((a, b) => a.start - b.start)
-  // A group of labels that touch: its members in order, and where its first label starts.
+  // A group of labels that touch: its members in order, and where its first
+  // label starts.
   interface Group {
     readonly members: {
       readonly start: number
@@ -259,12 +333,20 @@ export function stackLabels(wanted: readonly number[], sizes: readonly number[],
     size: number
   }
   const place = (group: Group): void => {
-    const mean = group.members.reduce((sum, member) => sum + member.start - member.offset, 0) / group.members.length
+    const mean =
+      group.members.reduce(
+        (sum, member) => sum + member.start - member.offset,
+        0,
+      ) / group.members.length
     group.start = Math.max(min, Math.min(mean, max - group.size))
   }
   const groups: Group[] = []
   for (const entry of order) {
-    let group: Group = { members: [{ ...entry, offset: 0 }], start: entry.start, size: entry.size }
+    let group: Group = {
+      members: [{ ...entry, offset: 0 }],
+      start: entry.start,
+      size: entry.size,
+    }
     place(group)
     // While the group before this one reaches into it, merge the two.
     for (
@@ -276,7 +358,10 @@ export function stackLabels(wanted: readonly number[], sizes: readonly number[],
       const merged: Group = {
         members: [
           ...before.members,
-          ...group.members.map((member) => ({ ...member, offset: member.offset + before.size })),
+          ...group.members.map((member) => ({
+            ...member,
+            offset: member.offset + before.size,
+          })),
         ],
         start: before.start,
         size: before.size + group.size,
@@ -288,22 +373,38 @@ export function stackLabels(wanted: readonly number[], sizes: readonly number[],
   }
   const result = new Array<number>(wanted.length)
   for (const group of groups) {
-    for (const member of group.members) result[member.index] = group.start + member.offset
+    for (const member of group.members)
+      result[member.index] = group.start + member.offset
   }
   return result
 }
 
-/** The space for the direct labels under a dot plot's last row, in CSS px. x is from the left end of the scale. */
+/**
+ * The space for the direct labels under a dot plot's last row, in CSS px. x is
+ * from the left end of the scale.
+ */
 export interface DotLabelGeometry {
-  /** The x range that a label may use: past the scale's left end, it is under the row labels, which end above it. */
+  /**
+   * The x range that a label may use: past the scale's left end, it is under
+   * the row labels, which end above it.
+   */
   readonly min: number
   readonly max: number
-  /** The least space between two labels on one line, and between a label and a leader that passes it. */
+  /**
+   * The least space between two labels on one line, and between a label and a
+   * leader that passes it.
+   */
   readonly gap: number
-  /** The height of a label, and the distance from the top of one line of labels to the next. */
+  /**
+   * The height of a label, and the distance from the top of one line of labels
+   * to the next.
+   */
   readonly labelHeight: number
   readonly linePitch: number
-  /** The distance from the dots' centre down to the top of the first line of labels: where each leader starts. */
+  /**
+   * The distance from the dots' centre down to the top of the first line of
+   * labels: where each leader starts.
+   */
   readonly leaderStart: number
   /** The most lines of labels. */
   readonly lines: number
@@ -315,7 +416,10 @@ export interface DotToLabel {
   readonly width: number
 }
 
-/** Where a dot's label goes: its line (0 is the first, under the dots) and its left edge. */
+/**
+ * Where a dot's label goes: its line (0 is the first, under the dots) and its
+ * left edge.
+ */
 export interface DotLabelPlace {
   readonly line: number
   readonly left: number
@@ -328,7 +432,8 @@ interface Segment {
 
 /** Whether two segments cross (touching ends do not count). */
 function segmentsCross(one: Segment, other: Segment): boolean {
-  const side = (a: Point, b: Point, c: Point): number => (b.x - a.x) * (c.y - a.y) - (b.y - a.y) * (c.x - a.x)
+  const side = (a: Point, b: Point, c: Point): number =>
+    (b.x - a.x) * (c.y - a.y) - (b.y - a.y) * (c.x - a.x)
   const d1 = side(other.from, other.to, one.from)
   const d2 = side(other.from, other.to, one.to)
   const d3 = side(one.from, one.to, other.from)
@@ -336,14 +441,25 @@ function segmentsCross(one: Segment, other: Segment): boolean {
   return d1 * d2 < 0 && d3 * d4 < 0
 }
 
-/** Whether a segment passes through a box, given as its left, right, top and bottom. */
-function segmentHitsBox(segment: Segment, left: number, right: number, top: number, bottom: number): boolean {
+/**
+ * Whether a segment passes through a box, given as its left, right, top and
+ * bottom.
+ */
+function segmentHitsBox(
+  segment: Segment,
+  left: number,
+  right: number,
+  top: number,
+  bottom: number,
+): boolean {
   const { from, to } = segment
   const low = Math.max(top, Math.min(from.y, to.y))
   const high = Math.min(bottom, Math.max(from.y, to.y))
   if (low > high) return false
   const xAt = (y: number): number =>
-    to.y === from.y ? from.x : from.x + ((to.x - from.x) * (y - from.y)) / (to.y - from.y)
+    to.y === from.y
+      ? from.x
+      : from.x + ((to.x - from.x) * (y - from.y)) / (to.y - from.y)
   const [x1, x2] = [xAt(low), xAt(high)]
   return Math.max(x1, x2) > left && Math.min(x1, x2) < right
 }
@@ -357,21 +473,36 @@ function segmentHitsBox(segment: Segment, left: number, right: number, top: numb
  * where the labels move least, a line down counting as `linePitch` across.
  * Throws if no layout fits. Returns the places in the order of `dots`.
  */
-export function layoutDotLabels(dots: readonly DotToLabel[], geometry: DotLabelGeometry): DotLabelPlace[] {
+export function layoutDotLabels(
+  dots: readonly DotToLabel[],
+  geometry: DotLabelGeometry,
+): DotLabelPlace[] {
   const { gap, labelHeight, linePitch, leaderStart } = geometry
   let best: { places: DotLabelPlace[]; cost: number } | undefined
-  for (let assignment = 0; assignment < geometry.lines ** dots.length; assignment++) {
-    const lineOf = dots.map((_, index) => Math.floor(assignment / geometry.lines ** index) % geometry.lines)
+  for (
+    let assignment = 0;
+    assignment < geometry.lines ** dots.length;
+    assignment++
+  ) {
+    const lineOf = dots.map(
+      (_, index) =>
+        Math.floor(assignment / geometry.lines ** index) % geometry.lines,
+    )
     const lefts = new Array<number>(dots.length)
     for (let line = 0; line < geometry.lines; line++) {
-      const members = dots.flatMap((dot, index) => (lineOf[index] === line ? [{ dot, index }] : []))
+      const members = dots.flatMap((dot, index) =>
+        lineOf[index] === line ? [{ dot, index }] : [],
+      )
       const starts = stackLabels(
         members.map(({ dot }) => dot.x - dot.width / 2 - gap / 2),
         members.map(({ dot }) => dot.width + gap),
         geometry.min - gap / 2,
         geometry.max + gap / 2,
       )
-      members.forEach(({ index }, memberIndex) => (lefts[index] = (starts[memberIndex] ?? 0) + gap / 2))
+      members.forEach(
+        ({ index }, memberIndex) =>
+          (lefts[index] = (starts[memberIndex] ?? 0) + gap / 2),
+      )
     }
     const boxes = dots.map((dot, index) => {
       const left = lefts[index] ?? 0
@@ -380,13 +511,18 @@ export function layoutDotLabels(dots: readonly DotToLabel[], geometry: DotLabelG
     })
     const leaders = dots.map((dot, index): Segment => {
       const box = boxes[index]
-      return { from: { x: dot.x, y: 0 }, to: { x: box ? (box.left + box.right) / 2 : dot.x, y: box?.top ?? 0 } }
+      return {
+        from: { x: dot.x, y: 0 },
+        to: { x: box ? (box.left + box.right) / 2 : dot.x, y: box?.top ?? 0 },
+      }
     })
     const fits = boxes.every((box, index) =>
       boxes.every(
         (other, otherIndex) =>
           otherIndex === index ||
-          ((box.right + gap <= other.left + 1e-6 || other.right + gap <= box.left + 1e-6 || box.top !== other.top) &&
+          ((box.right + gap <= other.left + 1e-6 ||
+            other.right + gap <= box.left + 1e-6 ||
+            box.top !== other.top) &&
             !segmentHitsBox(
               leaders[index] ?? { from: { x: 0, y: 0 }, to: { x: 0, y: 0 } },
               other.left - gap / 2,
@@ -396,18 +532,36 @@ export function layoutDotLabels(dots: readonly DotToLabel[], geometry: DotLabelG
             ) &&
             !segmentsCross(
               leaders[index] ?? { from: { x: 0, y: 0 }, to: { x: 0, y: 0 } },
-              leaders[otherIndex] ?? { from: { x: 0, y: 0 }, to: { x: 0, y: 0 } },
+              leaders[otherIndex] ?? {
+                from: { x: 0, y: 0 },
+                to: { x: 0, y: 0 },
+              },
             )),
       ),
     )
-    if (!fits || boxes.some((box) => box.left < geometry.min - 1e-6 || box.right > geometry.max + 1e-6)) continue
+    if (
+      !fits ||
+      boxes.some(
+        (box) =>
+          box.left < geometry.min - 1e-6 || box.right > geometry.max + 1e-6,
+      )
+    )
+      continue
     const cost = dots.reduce(
       (sum, dot, index) =>
-        sum + Math.abs((lefts[index] ?? 0) + dot.width / 2 - dot.x) + (lineOf[index] ?? 0) * linePitch,
+        sum +
+        Math.abs((lefts[index] ?? 0) + dot.width / 2 - dot.x) +
+        (lineOf[index] ?? 0) * linePitch,
       0,
     )
     if (best === undefined || cost < best.cost - 1e-9) {
-      best = { places: dots.map((_, index) => ({ line: lineOf[index] ?? 0, left: lefts[index] ?? 0 })), cost }
+      best = {
+        places: dots.map((_, index) => ({
+          line: lineOf[index] ?? 0,
+          left: lefts[index] ?? 0,
+        })),
+        cost,
+      }
     }
   }
   if (best === undefined) {
@@ -418,12 +572,20 @@ export function layoutDotLabels(dots: readonly DotToLabel[], geometry: DotLabelG
   return best.places
 }
 
-/** Whether a wedge of `sweep` radians is the whole circle (one value only), within rounding. */
+/**
+ * Whether a wedge of `sweep` radians is the whole circle (one value only),
+ * within rounding.
+ */
 function isFullCircle(sweep: number): boolean {
   return sweep >= 2 * Math.PI - 1e-9
 }
 
-function wedgePath(start: number, end: number, radius: number, at: (angle: number, radius: number) => Point): string {
+function wedgePath(
+  start: number,
+  end: number,
+  radius: number,
+  at: (angle: number, radius: number) => Point,
+): string {
   const sweep = end - start
   if (sweep <= 0) return ''
   const center = at(0, 0)
@@ -445,7 +607,10 @@ function pointText(point: Point): string {
 export interface SeriesClicks {
   /** The click that shows its dots and its label. */
   readonly dots: number
-  /** The click that joins its dots with a line, or undefined for a series that is not joined. */
+  /**
+   * The click that joins its dots with a line, or undefined for a series that
+   * is not joined.
+   */
   readonly line: number | undefined
 }
 
@@ -462,13 +627,18 @@ export function revealClicks(
 ): Map<DotSeries, SeriesClicks> {
   const shown = order.flatMap((position) => series[position - 1] ?? [])
   if (order.length !== series.length || new Set(shown).size !== series.length) {
-    throw new Error(`The reveal order must hold each of 1 to ${String(series.length)} once: ${JSON.stringify(order)}`)
+    throw new Error(
+      `The reveal order must hold each of 1 to ${String(series.length)} once: ${JSON.stringify(order)}`,
+    )
   }
   const clicks = new Map<DotSeries, SeriesClicks>()
   let click = 0
   for (const item of shown) {
     const dots = ++click
-    clicks.set(item, { dots, line: joined.includes(item) ? ++click : undefined })
+    clicks.set(item, {
+      dots,
+      line: joined.includes(item) ? ++click : undefined,
+    })
   }
   return clicks
 }

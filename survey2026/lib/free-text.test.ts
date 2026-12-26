@@ -1,10 +1,16 @@
 import assert from 'node:assert/strict'
 import { test } from 'node:test'
-import { COMMENTS, FORMAT_WRITE_INS, OTHER_TOPICS, STRUGGLES } from './free-text.ts'
+import {
+  COMMENTS,
+  FORMAT_WRITE_INS,
+  OTHER_TOPICS,
+  STRUGGLES,
+} from './free-text.ts'
 import { positiveCount } from './slides.ts'
 import { survey } from './survey-data.ts'
 
-// If one of these fails, the CSV has new answers: summarise them again (docs/survey-data.md).
+// If one of these fails, the CSV has new answers: summarise them again
+// (docs/survey-data.md).
 
 test('the other-topics grouping covers the answers in data/summary.json', () => {
   assert.equal(OTHER_TOPICS.answered, survey.otherTopicsAnswered)

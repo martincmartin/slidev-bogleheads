@@ -20,29 +20,44 @@ export interface Approach {
   readonly answer: string
   /** The number of respondents who gave this answer. */
   readonly count: number
-  /** The CSS colour of this approach in every chart: a level of the theme's ordered scale. */
+  /**
+   * The CSS colour of this approach in every chart: a level of the theme's
+   * ordered scale.
+   */
   readonly color: string
 }
 
 export interface Talk {
   readonly topic: string
   readonly shortName: string
-  /** For each approach, the number of its respondents at each interest level (INTEREST_LEVELS order). */
+  /**
+   * For each approach, the number of its respondents at each interest level
+   * (INTEREST_LEVELS order).
+   */
   readonly levelCounts: ReadonlyMap<Approach, readonly number[]>
   /** The set of TIED_TALKS that this talk is in, if any. */
   readonly tie: readonly TalkTopic[] | undefined
 }
 
-/** The survey, as objects. The counts of the free-text answers and the format write-ins are as in the summary. */
+/**
+ * The survey, as objects. The counts of the free-text answers and the format
+ * write-ins are as in the summary.
+ */
 export interface Survey extends Pick<
   Summary,
-  'otherTopicsAnswered' | 'struggleAnswered' | 'commentsAnswered' | 'formatWriteIns'
+  | 'otherTopicsAnswered'
+  | 'struggleAnswered'
+  | 'commentsAnswered'
+  | 'formatWriteIns'
 > {
   /** From the least to the most advanced. */
   readonly approaches: readonly Approach[]
   /** In the form's order. */
   readonly talks: readonly Talk[]
-  /** For each set of format options, the number of respondents who ticked exactly that set. */
+  /**
+   * For each set of format options, the number of respondents who ticked
+   * exactly that set.
+   */
   readonly formatChoices: readonly FormatChoice[]
   /** The answers to PRESENTING_QUESTION, with their counts. */
   readonly presenting: readonly ChoiceCount[]
@@ -60,11 +75,20 @@ export interface FormatChoice {
   readonly count: number
 }
 
-/** Makes the objects. Throws if the summary does not match the form: run pnpm summarize. */
+/**
+ * Makes the objects. Throws if the summary does not match the form: run pnpm
+ * summarize.
+ */
 export function loadSurvey(summary: Summary): Survey {
   const mismatch = (what: string): Error =>
-    new Error(`data/summary.json does not match lib/survey-form.ts (${what}). Run pnpm summarize.`)
-  const expectSame = (what: string, found: readonly string[], declared: readonly string[]): void => {
+    new Error(
+      `data/summary.json does not match lib/survey-form.ts (${what}). Run pnpm summarize.`,
+    )
+  const expectSame = (
+    what: string,
+    found: readonly string[],
+    declared: readonly string[],
+  ): void => {
     if (!sameStrings(found, declared)) throw mismatch(what)
   }
   expectSame(
@@ -83,8 +107,10 @@ export function loadSurvey(summary: Summary): Survey {
     TALKS.map((talk) => talk.topic),
   )
   const rowsMatch = (rows: readonly (readonly number[])[]): boolean =>
-    rows.length === APPROACH_ANSWERS.length && rows.every((row) => row.length === INTEREST_LEVELS.length)
-  if (!summary.talks.every((talk) => rowsMatch(talk.levelCounts))) throw mismatch('level counts')
+    rows.length === APPROACH_ANSWERS.length &&
+    rows.every((row) => row.length === INTEREST_LEVELS.length)
+  if (!summary.talks.every((talk) => rowsMatch(talk.levelCounts)))
+    throw mismatch('level counts')
   const approaches = summary.approaches.map((approach, index) => ({
     answer: approach.answer,
     count: approach.count,
@@ -95,7 +121,12 @@ export function loadSurvey(summary: Summary): Survey {
     return {
       topic: talkTopic.topic,
       shortName: talkTopic.shortName,
-      levelCounts: new Map(approaches.map((approach, approachIndex) => [approach, levelCounts[approachIndex] ?? []])),
+      levelCounts: new Map(
+        approaches.map((approach, approachIndex) => [
+          approach,
+          levelCounts[approachIndex] ?? [],
+        ]),
+      ),
       tie: TIED_TALKS.find((tie) => tie.includes(talkTopic)),
     }
   })
@@ -107,11 +138,21 @@ export function loadSurvey(summary: Summary): Survey {
     }),
     count: choice.count,
   }))
-  if (summary.presenting.length !== PRESENTING_ANSWERS.length) throw mismatch('presenting answers')
-  if (summary.planning.length !== PLANNING_ANSWERS.length) throw mismatch('planning answers')
-  const withCounts = (choices: readonly Choice[], counts: readonly number[]): ChoiceCount[] =>
+  if (summary.presenting.length !== PRESENTING_ANSWERS.length)
+    throw mismatch('presenting answers')
+  if (summary.planning.length !== PLANNING_ANSWERS.length)
+    throw mismatch('planning answers')
+  const withCounts = (
+    choices: readonly Choice[],
+    counts: readonly number[],
+  ): ChoiceCount[] =>
     choices.map((choice, index) => ({ choice, count: counts[index] ?? 0 }))
-  const { otherTopicsAnswered, struggleAnswered, commentsAnswered, formatWriteIns } = summary
+  const {
+    otherTopicsAnswered,
+    struggleAnswered,
+    commentsAnswered,
+    formatWriteIns,
+  } = summary
   return {
     approaches,
     talks,
@@ -125,8 +166,14 @@ export function loadSurvey(summary: Summary): Survey {
   }
 }
 
-function sameStrings(left: readonly string[], right: readonly string[]): boolean {
-  return left.length === right.length && left.every((value, index) => value === right[index])
+function sameStrings(
+  left: readonly string[],
+  right: readonly string[],
+): boolean {
+  return (
+    left.length === right.length &&
+    left.every((value, index) => value === right[index])
+  )
 }
 
 /**
@@ -158,15 +205,22 @@ export interface RankedTalk {
  * a set of TIED_TALKS whose talks are next to each other in the ranking. If
  * another talk is between them, they are not a tie, and the scores decide.
  */
-export function rankTalks(talks: readonly Talk[], approaches: readonly Approach[]): RankedTalk[] {
+export function rankTalks(
+  talks: readonly Talk[],
+  approaches: readonly Approach[],
+): RankedTalk[] {
   const ranked = talks
     .map((talk) => ({ talk, score: meanScore(talk, approaches) }))
     .sort((left, right) => right.score - left.score)
-  for (const tie of new Set(talks.flatMap((talk) => (talk.tie === undefined ? [] : [talk.tie])))) {
+  for (const tie of new Set(
+    talks.flatMap((talk) => (talk.tie === undefined ? [] : [talk.tie])),
+  )) {
     const start = ranked.findIndex((entry) => entry.talk.tie === tie)
     const tied = ranked.slice(start, start + tie.length)
     if (!tied.every((entry) => entry.talk.tie === tie)) continue
-    tied.sort((left, right) => talks.indexOf(left.talk) - talks.indexOf(right.talk))
+    tied.sort(
+      (left, right) => talks.indexOf(left.talk) - talks.indexOf(right.talk),
+    )
     ranked.splice(start, tie.length, ...tied)
   }
   return ranked
@@ -179,8 +233,13 @@ export function rankTalks(talks: readonly Talk[], approaches: readonly Approach[
  * below 0, to the basic ones.
  */
 export function levelSkew(talk: Talk, approaches: readonly Approach[]): number {
-  const respondents = approaches.reduce((sum, approach) => sum + approach.count, 0)
-  const middle = approaches.reduce((sum, approach, step) => sum + step * approach.count, 0) / respondents
+  const respondents = approaches.reduce(
+    (sum, approach) => sum + approach.count,
+    0,
+  )
+  const middle =
+    approaches.reduce((sum, approach, step) => sum + step * approach.count, 0) /
+    respondents
   let product = 0
   let squares = 0
   approaches.forEach((approach, step) => {

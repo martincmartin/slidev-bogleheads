@@ -20,7 +20,8 @@ import { meanScore, rankTalks } from './survey.ts'
 
 // The SHA-256 of data/summary.json for which someone last checked each
 // number in the titles and the notes, and ran pnpm level-differences.
-const CHECKED_SUMMARY = 'e4f1ebd2e04e63f6c0794537a59e8c0c9f8b53ba64624a8ccb8ff18d87daab1f'
+const CHECKED_SUMMARY =
+  'e4f1ebd2e04e63f6c0794537a59e8c0c9f8b53ba64624a8ccb8ff18d87daab1f'
 
 test('the titles and the notes were checked against this data/summary.json', () => {
   const hash = createHash('sha256')
@@ -34,7 +35,9 @@ test('the titles and the notes were checked against this data/summary.json', () 
 })
 
 test('"Most want depth beyond the basics": the two deepest approaches have more than half', () => {
-  const deepest = survey.approaches.slice(-2).reduce((sum, approach) => sum + approach.count, 0)
+  const deepest = survey.approaches
+    .slice(-2)
+    .reduce((sum, approach) => sum + approach.count, 0)
   assert.ok(2 * deepest > respondentCount(survey))
 })
 
@@ -47,14 +50,26 @@ test('"Taxes and open discussion top the list"', () => {
 })
 
 test("the level slide's notes: each level's own order", () => {
-  const [foundational, foundations, mostly, advanced] = survey.approaches.map((approach) =>
-    rankTalks(survey.talks, [approach]).sort((one, other) => other.score - one.score),
+  const [foundational, foundations, mostly, advanced] = survey.approaches.map(
+    (approach) =>
+      rankTalks(survey.talks, [approach]).sort(
+        (one, other) => other.score - one.score,
+      ),
   )
   assert.ok(foundational && foundations && mostly && advanced)
-  const names = (ranked: typeof mostly): string[] => ranked.map((entry) => entry.talk.shortName)
-  assert.deepEqual(names(foundational).slice(0, 2), ['Withdrawal Rates', 'Boglehead Basics'])
+  const names = (ranked: typeof mostly): string[] =>
+    ranked.map((entry) => entry.talk.shortName)
+  assert.deepEqual(names(foundational).slice(0, 2), [
+    'Withdrawal Rates',
+    'Boglehead Basics',
+  ])
   assert.deepEqual(names(foundations).slice(0, 2), ['Taxes', 'Open Discussion'])
-  assert.deepEqual(names(mostly).slice(0, 4), ['Taxes', 'Withdrawal Rates', 'Open Discussion', 'Roth Conversions'])
+  assert.deepEqual(names(mostly).slice(0, 4), [
+    'Taxes',
+    'Withdrawal Rates',
+    'Open Discussion',
+    'Roth Conversions',
+  ])
   assert.deepEqual(names(advanced).slice(0, 2), ['Taxes', 'Roth Conversions'])
 })
 
@@ -63,7 +78,12 @@ test('"Different levels prefer different talks", and "want" in "What we heard": 
   const steps = [rows[0], rows.at(-1)].map((row) => {
     assert.ok(row)
     const values = row.points.map((point) => point.value)
-    return [row.label, values.slice(1).map((value, index) => Math.sign(value - (values[index] ?? 0)))]
+    return [
+      row.label,
+      values
+        .slice(1)
+        .map((value, index) => Math.sign(value - (values[index] ?? 0))),
+    ]
   })
   assert.deepEqual(steps, [
     ['Roth Conversions', [1, 1, 1]],
@@ -77,14 +97,19 @@ test('the level slide shows seven talks because the sixth and the seventh tie, a
     lastRows.map((talk) => talk.shortName),
     ['RMDs', 'Cybersecurity', 'Boglehead Basics'],
   )
-  const [sixth, seventh] = lastRows.map((talk) => meanScore(talk, survey.approaches))
+  const [sixth, seventh] = lastRows.map((talk) =>
+    meanScore(talk, survey.approaches),
+  )
   assert.equal(sixth, seventh)
 })
 
 test('withdrawal rates and Roth conversions are third and fourth, listed as a tie, and their scores are close', () => {
   const [third, fourth] = rankTalks(survey.talks, survey.approaches).slice(2, 4)
   assert.ok(third && fourth)
-  assert.deepEqual([third.talk.shortName, fourth.talk.shortName], ['Withdrawal Rates', 'Roth Conversions'])
+  assert.deepEqual(
+    [third.talk.shortName, fourth.talk.shortName],
+    ['Withdrawal Rates', 'Roth Conversions'],
+  )
   assert.ok(Math.abs(third.score - fourth.score) < 0.05)
 })
 
@@ -92,10 +117,15 @@ test('"Many other ideas are about life changes": after estate planning, most men
   const [first, ...others] = OTHER_TOPICS.themes
   assert.ok(first)
   assert.equal(first.name, 'Estate planning')
-  const mentions = (themes: typeof others): number => themes.reduce((sum, theme) => sum + theme.count, 0)
-  assert.ok(2 * mentions(others.filter((theme) => theme.lifeChange)) > mentions(others))
+  const mentions = (themes: typeof others): number =>
+    themes.reduce((sum, theme) => sum + theme.count, 0)
+  assert.ok(
+    2 * mentions(others.filter((theme) => theme.lifeChange)) > mentions(others),
+  )
   assert.deepEqual(
-    others.filter((theme) => theme.count > 2).map((theme) => [theme.name, theme.count]),
+    others
+      .filter((theme) => theme.count > 2)
+      .map((theme) => [theme.name, theme.count]),
     [['Health and aging', 4]],
   )
 })

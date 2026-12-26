@@ -29,6 +29,20 @@ background: ''
 
 # Keep the talk, add the <span class="accent">conversation</span>
 
+<!-- handout
+
+Thanks to all of you who took time to answer the survey. The biggest theme is
+that people want discussions among the audience, be it open discussions, themed
+discussions or shorter presentations followed by half-hour discussions.
+
+-->
+
+<!--
+- open discussions
+- themed discussions
+- shorter talks with longer discussions
+-->
+
 ---
 
 # Most want <span class="accent">depth</span> beyond the basics
@@ -42,8 +56,12 @@ Preferred level of a talk. Share of all {{ respondentCount(survey) }} who answer
 
 <PieChart :items="approachItems(survey)" />
 
-<!--
-85 of you answered the survey. Thank you. You are probably the more engaged members, so keep that in mind for all of the results. The first question: how deep should a talk go?
+<!-- handout
+
+85 of you answered the survey. Thank you. You are probably the more engaged
+members, so keep that in mind for all of the results. The first question is what
+experience levels our talks should cover, from basic to intermediate to
+advanced.
 
 [click] 7 of you want mostly the foundations.
 
@@ -51,7 +69,12 @@ Preferred level of a talk. Share of all {{ respondentCount(survey) }} who answer
 
 [click] Half of you, 44, want a brief recap of the basics, then depth.
 
-[click] And 17 want advanced material. So seven in ten of us want depth beyond the basics.
+[click] And 17 want advanced material.
+
+-->
+
+<!--
+85 answered survey.
 -->
 
 ---
@@ -105,43 +128,133 @@ Average interest of all {{ respondentCount(survey) }}. A talk left blank counts 
 }
 </style>
 
-<!--
-Each bar is the average interest in a talk, from "unlikely" to "definitely". Tax planning is first. And second is not a talk at all: the open discussion, where members bring their own questions. So two separate questions in the survey point the same way: you want time to talk with each other. The format slide comes back to that. Withdrawal rates and Roth conversions are a tie for third, and AI is fifth, with RMDs, cybersecurity and Medicare right behind it. With 85 answers, gaps this small are noise.
+<!-- handout
 
-[click] At the bottom: charitable giving, annuities, insurance, gold and buying a house. Annuities split the room: 15 of you would definitely come, but 25 are unlikely to. The Boglehead basics are just above these five. They are low because most of the room is past them, not because they do not matter. The next slide shows who does want them.
+Each bar is the average interest in a topic, from "unlikely" to attend to
+"definitely". Tax planning is first. And second is not a topic, but rather a
+format, the open discussion. Withdrawal rates and Roth conversions tie for
+third, and AI is fifth, with RMDs, cybersecurity and Medicare right behind it.
+
+[click] At the bottom: charitable giving, annuities, insurance, gold and buying
+a house. Annuities split the room, as 15 of you would definitely come, but 25
+are unlikely to. REITs and the Boglehead basics are just above these five.
+
+-->
+
+<!--
+speaker notes.
 -->
 
 ---
-# The seven most wanted talks: in the 2026 data, the sixth and the seventh tie exactly.
-top: 7
-contrasts: 1
+top: 5
+# A page for each highlight: the second click takes the first one away.
+handoutPages: [1, 2]
 ---
 
-# Different levels prefer <span class="accent">different talks</span>
+# Top five talks by level
 
 <script setup lang="ts">
 import { survey } from './lib/survey-data.ts'
 import { peopleText } from './lib/labels.ts'
-import { MAX_INTEREST_SCORE, interestPanels, INTEREST_TICKS } from './lib/slides.ts'
+import { favoritesByLevel } from './lib/slides.ts'
+import { ROTH_CONVERSIONS, WITHDRAWAL_RATES } from './lib/survey-form.ts'
 
-// Here, not in the text: Markdown makes a link of "survey.approaches.at".
-const [least, most] = [survey.approaches[0], survey.approaches.at(-1)].map((level) => peopleText(level?.count ?? 0))
+// One click for each.
+const highlights = [ROTH_CONVERSIONS, WITHDRAWAL_RATES]
 </script>
 
-Average interest at each level, from Foundational ({{ least }}) to Advanced ({{ most }}).
-
-<LineGrid
-  class="level-lines"
-  :panels="interestPanels(survey, $frontmatter.top, $frontmatter.contrasts)"
-  :max="MAX_INTEREST_SCORE"
-  :ticks="INTEREST_TICKS"
-  :ends="['Foundational', 'Advanced']" />
+<div class="favorites">
+  <div v-for="list in favoritesByLevel(survey, $frontmatter.top, highlights)" :key="list.name" class="favorites-level" :style="{ borderColor: list.color }">
+    <div class="favorites-name">{{ list.name }}</div>
+    <div>{{ peopleText(list.count) }}</div>
+    <div v-for="(talks, part) in [list.favorites, list.others]" :key="part" class="favorites-talks">
+      <template v-for="talk in talks" :key="talk.label">
+        <span class="favorites-rank">{{ talk.rank }}.</span>
+        <span :class="{ 'favorites-distinct': talk.distinct }">
+          <span v-if="talk.highlightClick > 0" v-click="talk.highlightClick" class="favorites-highlight">{{ talk.label }}</span>
+          <template v-else>{{ talk.label }}</template>
+        </span>
+      </template>
+    </div>
+  </div>
+  <div class="favorites-key">non-bold: Global top five from previous slide<br><b>bold: Not in the global top five</b></div>
+</div>
 
 <style>
-.level-lines {
-  --chart-heading-size: 17px;
+.favorites {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  column-gap: 1.25rem;
+  margin-top: 1.5rem;
+  font-size: 18px;
+  line-height: 1.25;
+}
+.favorites-level {
+  border-top: 6px solid;
+  padding-top: 0.4rem;
+}
+/* A highlight shows only on its own click. Before and after it, the talk looks like the others. */
+.favorites-highlight.slidev-vclick-hidden {
+  opacity: 1 !important;
+}
+.favorites-highlight.slidev-vclick-current {
+  color: var(--palette-accent);
+}
+/* At the bottom left of the slide: the values are the slide's padding. */
+.favorites-key {
+  position: absolute;
+  bottom: 2.5rem;
+  left: 3.5rem;
+}
+.favorites-name {
+  min-height: 2.5em;
+  font-weight: 600;
+}
+.favorites-talks {
+  display: grid;
+  grid-template-columns: 1.6em 1fr;
+  gap: 0.5rem 0.4em;
+  margin-top: 1rem;
+}
+/* Between a level's own top talks and the rest of the overall top talks. */
+.favorites-talks + .favorites-talks {
+  margin-top: 0.7rem;
+  border-top: 2px dashed var(--palette-neutral);
+  padding-top: 0.7rem;
+}
+.favorites-rank {
+  text-align: right;
+  font-variant-numeric: tabular-nums;
+}
+.favorites-distinct {
+  font-weight: 600;
 }
 </style>
+
+<!-- handout
+
+Are those new to Bogleheads interested in different topics than those only
+interested in advanced nuances? On this slide, each column lists the top five
+requested by that level. Any talks in the global top five, i.e. the ones from
+the previous slide, that didn't make a given level's top five are shown under
+it.
+
+The four levels had much in common. The global top five filled three or four of
+each level's top five. However, there were some differences.
+
+[click] Roth conversions were the second most anticipated out of all 25 topics
+for those preferring advanced talks, but twentieth for those preferring
+foundational and accessible talks.
+
+[click] On the other hand, Safe Withdrawal Rates was the single most anticipated
+topic for those preferring foundational and accessible talks, but came
+fourteenth for those preferring advanced talks.
+
+-->
+
+<!--
+speaker notes
+-->
 
 ---
 
@@ -172,7 +285,13 @@ Number of people who named each theme. {{ survey.otherTopicsAnswered }} of {{ re
 </style>
 
 <!--
-27 people wrote in other topics. Estate planning is at the top, from seven people, only because we left it off the form: we covered it recently, in a two-part talk of five hours. Next is health and aging, from four people. No other topic came from more than two, but many start from a change in life: retiring, early or not, becoming single after a death or divorce, and moving to a state with lower taxes. The questions that people are struggling with point the same way: several start from a change in life.
+27 people wrote in other topics. Estate planning is at the top, from seven
+people, only because we left it off the form: we covered it recently, in a
+two-part talk of five hours. Next is health and aging, from four people. No
+other topic came from more than two, but many start from a change in life:
+retiring, early or not, becoming single after a death or divorce, and moving to
+a state with lower taxes. The questions that people are struggling with point
+the same way: several start from a change in life.
 -->
 
 ---
@@ -212,11 +331,19 @@ Share of the {{ formatAnswered(survey) }} people who answered. Each could choose
 <!--
 Nine in ten of us want the talk with a Q&A. That stays the core of the meeting.
 
-[click] But nearly six in ten also want time where members talk with each other: a group discussion of situations you send in anonymously, or an open roundtable.
+[click] But nearly six in ten also want time where members talk with each other:
+a group discussion of situations you send in anonymously, or an open roundtable.
 
-[click] And the write-ins point the same way. Two of them ask for 30 minutes of Q&A or discussion, not 15: after a 45-minute talk, or after a 1-hour video or talk. The third asks for discussions built on scenarios. So one idea: a talk of 45 to 60 minutes, then 30 minutes of discussion.
+[click] And the write-ins point the same way. Two of them ask for 30 minutes of
+Q&A or discussion, not 15: after a 45-minute talk, or after a 1-hour video or
+talk. The third asks for discussions built on scenarios. So one idea: a talk of
+45 to 60 minutes, then 30 minutes of discussion.
 
-[click] 22 of you offered a question of your own to share with the group, and most of you also chose the group discussion. That is enough for an anonymous discussion session. Most of the questions match talks already on the list: asset allocation, Medicare, withdrawals and when to retire, and taxes. Several start from a change in life.
+[click] 22 of you offered a question of your own to share with the group, and
+most of you also chose the group discussion. That is enough for an anonymous
+discussion session. Most of the questions match talks already on the list: asset
+allocation, Medicare, withdrawals and when to retire, and taxes. Several start
+from a change in life.
 -->
 
 ---
@@ -253,13 +380,20 @@ import { TALK_FORMAT } from './lib/survey-form.ts'
 </style>
 
 <!--
-[click] First, what to talk about. Taxes and the open discussion lead. Roth conversions appeal more to the advanced levels, and the Boglehead basics to the basic ones.
+[click] First, what to talk about. Taxes and the open discussion lead. Roth
+conversions appeal more to the advanced levels, and the Boglehead basics to the
+basic ones.
 
-[click] Second, how to meet. Nine in ten want the talk to stay, and nearly six in ten also want time to talk with each other. The write-ins suggest a shorter talk and 30 minutes of discussion.
+[click] Second, how to meet. Nine in ten want the talk to stay, and nearly six
+in ten also want time to talk with each other. The write-ins suggest a shorter
+talk and 30 minutes of discussion.
 
-[click] Third, who. 30 of you offered a question of your own, or to present or lead a discussion. That is 30 possible talks or discussions, from us.
+[click] Third, who. 30 of you offered a question of your own, or to present or
+lead a discussion. That is 30 possible talks or discussions, from us.
 
-[click] And fourth, what lasts after the meeting. Several of you wrote, without being asked, that you rely on the slides and notes when you cannot come. So presenters: please share your slides.
+[click] And fourth, what lasts after the meeting. Several of you wrote, without
+being asked, that you rely on the slides and notes when you cannot come. So
+presenters: please share your slides.
 -->
 
 ---
@@ -271,7 +405,8 @@ import { COMMENTS } from './lib/free-text.ts'
 <PhraseCloud :phrases="COMMENTS.thanks" />
 
 <!--
-Many of you used the last box to thank the organizers and the speakers. Thank you, too: for coming, and for answering.
+Many of you used the last box to thank the organizers and the speakers. Thank
+you, too: for coming, and for answering.
 
 And some of you wrote that the Boglehead approach has worked for you.
 -->
@@ -357,9 +492,15 @@ import { positiveCount, positiveText, respondentCount } from './lib/slides.ts'
 </style>
 
 <!--
-Thank you to everyone who said yes or maybe. And 26 of you might help plan the programs, with 20 more happy to suggest ideas. The organizers will follow up.
+Thank you to everyone who said yes or maybe. And 26 of you might help plan the
+programs, with 20 more happy to suggest ideas. The organizers will follow up.
 
-[click] Several of you wrote that you have learned a lot and want to give back, but do not know enough to give a talk. You probably are not alone. A talk does not have to be 90 polished minutes. It can be 45. You can lead a discussion: that takes a good question, not expertise. Or share what you have learned and what you still wonder about: what would you tell your younger self, before your first meeting? And if you are busy now, we will check in again next year.
+[click] Several of you wrote that you have learned a lot and want to give back,
+but do not know enough to give a talk. You probably are not alone. A talk does
+not have to be 90 polished minutes. It can be 45. You can lead a discussion:
+that takes a good question, not expertise. Or share what you have learned and
+what you still wonder about: what would you tell your younger self, before your
+first meeting? And if you are busy now, we will check in again next year.
 -->
 
 ---
@@ -368,6 +509,54 @@ class: fin
 ---
 
 # fin
+
+<!--
+speaker notes
+-->
+
+---
+# A backup slide, after the end.
+handoutHidden: true
+# The seven most wanted talks: in the 2026 data, the sixth and the seventh tie exactly.
+top: 7
+contrasts: 1
+---
+
+# Different levels prefer <span class="accent">different talks</span>
+
+<script setup lang="ts">
+import { survey } from './lib/survey-data.ts'
+import { peopleText } from './lib/labels.ts'
+import { MAX_INTEREST_SCORE, interestPanels, INTEREST_TICKS } from './lib/slides.ts'
+
+// Here, not in the text: Markdown makes a link of "survey.approaches.at".
+const [least, most] = [survey.approaches[0], survey.approaches.at(-1)].map((level) => peopleText(level?.count ?? 0))
+</script>
+
+Average interest at each level, from Foundational ({{ least }}) to Advanced ({{ most }}).
+
+<LineGrid
+  class="level-lines"
+  :panels="interestPanels(survey, $frontmatter.top, $frontmatter.contrasts)"
+  :max="MAX_INTEREST_SCORE"
+  :ticks="INTEREST_TICKS"
+  :ends="['Foundational', 'Advanced']" />
+
+<style>
+.level-lines {
+  --chart-heading-size: 17px;
+}
+</style>
+
+<!-- handout
+
+
+
+-->
+
+<!--
+speaker notes
+-->
 
 ---
 # A backup slide, after the end: the same talks as on the slide with the line charts.
@@ -397,19 +586,5 @@ Average interest of each group, from the talk that skews most advanced to the mo
 </DotPlot>
 
 <!--
-These are the seven most wanted talks overall, and Boglehead Basics. The talks at the top of the list appeal more to the advanced levels, and those at the bottom more to the basic ones.
-
-[click] Foundational, 7 people: withdrawal rates first, then the Boglehead basics.
-
-[click] This line joins their dots, to compare with the advanced group at the end. With only seven people, take its bends as rough.
-
-[click] Foundations plus intermediate, 17 people: taxes and the open discussion lead.
-
-[click] Mostly intermediate, the largest group, 44 people: taxes at the top, then withdrawal rates, the open discussion and Roth conversions, almost level.
-
-[click] Advanced, 17 people, also put taxes first, with Roth conversions close behind.
-
-[click] Now join the advanced group's dots, and the two lines cross. In the top row, the more advanced the group, the more it wants Roth conversions. In the bottom row, the order is exactly reversed: the more advanced the group, the less it wants the basics. The rows between are less certain, because with groups this small, those differences could be chance.
-
-If asked about Medicare: it is eighth overall, level with RMDs and cybersecurity.
+speaker notes
 -->

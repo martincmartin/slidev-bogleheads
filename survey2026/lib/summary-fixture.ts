@@ -1,7 +1,13 @@
 // A Summary for tests: the form's answers, with counts that each test gives.
 
 import type { Summary } from './summary.ts'
-import { APPROACH_ANSWERS, INTEREST_LEVELS, PLANNING_ANSWERS, PRESENTING_ANSWERS, TALKS } from './survey-form.ts'
+import {
+  APPROACH_ANSWERS,
+  INTEREST_LEVELS,
+  PLANNING_ANSWERS,
+  PRESENTING_ANSWERS,
+  TALKS,
+} from './survey-form.ts'
 
 /** No respondent at any interest level: a row of level counts. */
 export const NO_LEVELS: readonly number[] = INTEREST_LEVELS.map(() => 0)
@@ -27,7 +33,9 @@ export function makeSummary(
     planning: PLANNING_ANSWERS.map(() => 0),
     talks: TALKS.map((talk, talkIndex) => ({
       topic: talk.topic,
-      levelCounts: APPROACH_ANSWERS.map((_answer, approachIndex) => levelCounts(talkIndex, approachIndex)),
+      levelCounts: APPROACH_ANSWERS.map((_answer, approachIndex) =>
+        levelCounts(talkIndex, approachIndex),
+      ),
     })),
     ...fields,
   }
