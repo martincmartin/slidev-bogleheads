@@ -1,7 +1,9 @@
 {
   // The spelling check of the text that people see: ~/Develop/slidev/AGENTS.md, "Spelling".
   "version": "0.2",
-  "language": "en-US",
+  // US English, the British spellings and typos that cspell accepts, and the
+  // "deck-" patterns: the package slidev-cspell, which other talks share.
+  "import": ["slidev-cspell/cspell.json"],
   "files": ["slides.md", "lib/**/*.ts", "components/**/*.vue"],
   "ignorePaths": ["**/*.test.ts"],
   "words": [
@@ -16,53 +18,13 @@
     "slidev",
     "vclick"
   ],
-  // British spellings that cspell accepts as US English. It reports the others itself.
-  "flagWords": [
-    "cancelled",
-    "cancelling",
-    "centre",
-    "centred",
-    "centres",
-    "coloured",
-    "counsellor",
-    "enrol",
-    "enrolment",
-    "favour",
-    "favoured",
-    "favours",
-    "flavour",
-    "flavours",
-    "focussed",
-    "fulfil",
-    "fulfils",
-    "grey",
-    "honour",
-    "humour",
-    "judgement",
-    "labelled",
-    "labelling",
-    "labour",
-    "litre",
-    "maths",
-    "metre",
-    "modelled",
-    "modelling",
-    "practising",
-    "programme",
-    "programmes",
-    "rigour",
-    "signalled",
-    "skilful",
-    "totalled",
-    "totalling"
-  ],
   "overrides": [
     // Nobody sees the comments in the code.
     { "filename": "**/*.{ts,vue}", "ignoreRegExpList": ["CStyleComment"] },
     // The favicon is an SVG in a data URL, and a style block shows no text.
     {
       "filename": "slides.md",
-      "ignoreRegExpList": ["/^favicon:.*$/gm", "/<style>[^]*?<\\/style>/g"]
+      "ignoreRegExpList": ["/^favicon:.*$/gm", "deck-styles"]
     }
   ]
 }

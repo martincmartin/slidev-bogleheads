@@ -41,6 +41,7 @@
     "playwright": "1.65.1",
     "playwright-chromium": "^1.65.1",
     "prettier": "^3.10.1",
+    "slidev-cspell": "github:martincmartin/slidev-tools#ad4edb55c3923fcaaf09fa1a7a61c1d5aee188dd&path:/cspell",
     "slidev-prettier": "github:martincmartin/slidev-tools#b2fe2e5700fe7523a88a288aa3f1ffba233578ff&path:/prettier",
     "typescript": "npm:@typescript/typescript6@^6.0.2",
     "typescript-eslint": "^8.73.0",

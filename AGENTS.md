@@ -13,7 +13,7 @@ Slidev talks for the Boston Bogleheads, and the theme that they share.
 - Before you propose or edit text that a viewer or a reader sees: "Text that
   people see" below, and the `public-writing` skill.
 - Before you make a new talk, or change a talk's handout or its settings: "The
-  handout" and "The formatter" below.
+  handout", "The formatter" and "The spelling rules" below.
 - Before you edit a deck: the `slidev-practices` skill.
 - Before you write TypeScript: the `typescript-practices` skill.
 - Before you start work that changes files, make a worktree, or commit:
@@ -83,6 +83,16 @@ format on save. `survey2026/` is the example (`.prettierrc.json` and
 `.vscode/settings.json`), and the steps are in the plugin's
 [README](https://github.com/martincmartin/slidev-tools/tree/main/prettier). To
 change it, do as for the handout tool.
+
+## The spelling rules
+
+Each talk checks its spelling with cspell (`pnpm check:spelling`) and the shared
+rules, `slidev-cspell`: US English, the British spellings that cspell accepts, and
+patterns for the parts of a deck that do not show. A new talk adds the package,
+pinned to a commit, and a `cspell.json` that imports it. `survey2026/` is the
+example, and the steps are in the package's
+[README](https://github.com/martincmartin/slidev-tools/tree/main/cspell). To
+change a rule, do as for the handout tool.
 
 ## Layout
 

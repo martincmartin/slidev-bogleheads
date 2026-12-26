@@ -45,7 +45,8 @@ build, for example on GitHub Pages.
   `tasks/` is not formatted: its records do not change.
 - `pnpm check:spelling`: cspell, in US English, on the deck and on the code that
   holds the labels (`cspell.json`). Put a correct word that it does not know,
-  such as a name, in `words`.
+  such as a name, in `words`. The British spellings that it refuses are in the
+  shared rules, `slidev-cspell` (`../AGENTS.md`, "The spelling rules").
 - `pnpm typecheck`: `tsc` (TypeScript 7) for `lib/`, `scripts/` and
   `vite.config.ts`, and `vue-tsc` for `components/`
   (`tsconfig.components.json`).
