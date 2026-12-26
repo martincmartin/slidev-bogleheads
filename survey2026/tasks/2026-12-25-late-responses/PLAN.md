@@ -327,7 +327,8 @@ a life change.
   something. 14 of the 22 also chose the group discussion.
 - Across both free-text questions, several answers are about a spouse or
   family who would have to take over the finances. It is on no slide: the
-  struggle answers stay private.
+  struggle answers stay private. (Changed 2026-12-26: see "The themes of the
+  struggle questions".)
 - Format: 84 answered. The talk 89% (75), a discussion format 58% (49; was
   63%), the panel 58% (49). No new write-in.
 - Presenting: 4 yes, 10 maybe. Planning: 4 yes, 22 maybe, 20 with ideas.
@@ -363,3 +364,47 @@ a life change.
   neutral. Rejected: "Planning for a surviving spouse" (a death only) and
   "Suddenly single" (the usual phrase in financial planning, but it can
   sound flip).
+
+## The themes of the struggle questions, 2026-12-26
+
+The user asked for a slide after the format slide with the themes of the 22
+real questions, as a share of the 22. It shows no answer, only themes
+(`STRUGGLES.themes` in `lib/free-text.ts`). This changes the decision of
+2026-11-17 that these answers are on no slide, not even in our own words. Each
+theme has three or more people, so it points to no one.
+
+- The counts, judged by hand: the portfolio 11, retiring and drawing down 6,
+  estate and gifting 4, a spouse who is not involved in the finances 3.
+- A question is in each theme that it names. Four are in two themes: three in
+  the portfolio and retiring (they ask how to position or adjust the portfolio
+  for retirement, or about asset location and RMDs), and one in the portfolio
+  and the spouse. So the four themes cover 20 of the 22.
+- The other two are a general one on taxes, and one on advisors and their
+  fees. The user left out both themes. Taxes are named in 5 of the 22, always
+  with another theme except in that one.
+- Also left out by the user: that many of the questions ask how to act in
+  one situation, not for an explanation of a topic.
+- The user then asked for percentages on the topics slide too. Its bars are now
+  shares of the 27 answers, not numbers of people. Both slides give the answers
+  as a share of all responses (32% and 26%), where the decision of 2026-11-17
+  was to give counts. The topics slide says "of responses", and the new slide
+  gives the count too ("22 out of 85"): neither is a share of the membership,
+  because the people who answered can be the more engaged ones.
+- The line on the format slide that 22 people offered a question is gone: the
+  new slide replaces it.
+
+## What the levels have in common, 2026-12-26
+
+The user: to say that beginners and advanced members want different talks
+undermines the community, and is wrong. Three or four of the top five talks of
+every level are in the top five of all respondents: Foundational 3, Foundations +
+intermediate 4, Mostly intermediate 4, Advanced 3. By chance it would be one.
+Against the top five of everyone else, without the level's own votes, it is 2,
+3, 4 and 3. (Foundational has 7 people, and its third is Taxes, which ties with
+six other talks for fifth.) The differences are in a few talks.
+
+- "What we heard" now says that all levels are interested in most of the same
+  topics, although a few skew. This replaces "Different levels want different
+  talks".
+- The two backup slides are now titled "A few talks skew basic or advanced", not
+  "Different levels prefer different talks".

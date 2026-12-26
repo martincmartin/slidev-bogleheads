@@ -109,3 +109,6 @@ the slide: it asks a different question.
 - 2026-12-25: the CSV `04e6a006…` (85 responses, 27 answers): all answers
   grouped again. The user asked to drop the themes that one person named,
   and to give their number in a line under the chart: `tasks/2026-12-25-late-responses/PLAN.md`.
+- 2026-12-26: the bars are now shares of the answers, not numbers of people, and
+  the line under the title gives the answers as a share of all responses:
+  `tasks/2026-12-25-late-responses/PLAN.md`.

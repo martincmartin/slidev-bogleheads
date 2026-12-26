@@ -10,7 +10,7 @@ import {
   type Tick,
 } from './charts.ts'
 import { approachName } from './labels.ts'
-import type { OtherTopics } from './free-text.ts'
+import type { OtherTopics, Struggles } from './free-text.ts'
 import {
   FORMAT_OPTIONS,
   INTEREST_LEVELS,
@@ -49,6 +49,11 @@ export function respondentCount(survey: Survey): number {
   return sumCounts(survey.approaches)
 }
 
+/** A number of respondents as a share of all of them, for example "30%". */
+export function respondentShare(survey: Survey, count: number): string {
+  return formatShare(count, respondentCount(survey))
+}
+
 /**
  * One bar for each theme of the other topics, with its number of respondents.
  */
@@ -57,6 +62,17 @@ export function otherTopicItems(topics: OtherTopics): BarItem[] {
     label: `${theme.name} — ${theme.description}`,
     value: theme.count,
     featured: theme.lifeChange,
+  }))
+}
+
+/**
+ * One bar for each theme of the struggle questions, with its number of
+ * respondents.
+ */
+export function struggleItems(struggles: Struggles): BarItem[] {
+  return struggles.themes.map((theme) => ({
+    label: theme.name,
+    value: theme.count,
   }))
 }
 
@@ -78,31 +94,12 @@ function formatCount(
   )
 }
 
-/**
- * A number of respondents as a share of those who answered the format question,
- * for example "60%".
- */
-function formatAnsweredShare(survey: Survey, count: number): string {
-  return formatShare(count, formatAnswered(survey))
-}
-
 /** The number of respondents who ticked a format option. */
 export function formatOptionCount(
   survey: Survey,
   option: FormatOption,
 ): number {
   return formatCount(survey, (options) => options.includes(option))
-}
-
-/**
- * The share of the respondents to the format question who ticked `option`, for
- * example "90%".
- */
-export function formatOptionShare(
-  survey: Survey,
-  option: FormatOption,
-): string {
-  return formatAnsweredShare(survey, formatOptionCount(survey, option))
 }
 
 /**
@@ -131,7 +128,7 @@ export function formatDiscussionCount(survey: Survey): number {
  * option, for example "60%".
  */
 export function formatDiscussionShare(survey: Survey): string {
-  return formatAnsweredShare(survey, formatDiscussionCount(survey))
+  return formatShare(formatDiscussionCount(survey), formatAnswered(survey))
 }
 
 /** The number of respondents with a "Yes" or "Maybe" answer. */

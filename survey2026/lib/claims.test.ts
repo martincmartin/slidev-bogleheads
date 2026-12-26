@@ -7,6 +7,7 @@ import { readFileSync } from 'node:fs'
 import { test } from 'node:test'
 import { OTHER_TOPICS } from './free-text.ts'
 import {
+  favoritesByLevel,
   featuredTalks,
   formatAnswered,
   formatDiscussionCount,
@@ -73,7 +74,14 @@ test("the level slide's notes: each level's own order", () => {
   assert.deepEqual(names(advanced).slice(0, 2), ['Taxes', 'Roth Conversions'])
 })
 
-test('"Different levels prefer different talks", and "want" in "What we heard": the levels are in opposite orders on the first and the last row of the level slide', () => {
+test('"What we heard" and the level slide: at least three of the top five talks of every level are in the top five of all respondents', () => {
+  for (const { name, favorites } of favoritesByLevel(survey, 5)) {
+    const shared = favorites.filter((favorite) => !favorite.distinct)
+    assert.ok(shared.length >= 3, name)
+  }
+})
+
+test('"A few talks skew basic or advanced": the levels are in opposite orders on the first and the last row of the backup slides', () => {
   const { rows } = interestByLevel(survey, 7, 1)
   const steps = [rows[0], rows.at(-1)].map((row) => {
     assert.ok(row)

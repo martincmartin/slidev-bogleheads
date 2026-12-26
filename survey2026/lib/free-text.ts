@@ -93,9 +93,19 @@ export const OTHER_TOPICS: OtherTopics = {
   singles: 5,
 }
 
+/** A theme of the answers to STRUGGLE_QUESTION. */
+export interface StruggleTheme {
+  readonly name: string
+  /**
+   * The number of respondents whose question is in this theme. One question can
+   * be in two themes, or in none.
+   */
+  readonly count: number
+}
+
 /**
  * The answers to STRUGGLE_QUESTION, judged by hand. The answers themselves stay
- * off the slides.
+ * off the slides: a slide shows only the themes.
  */
 export interface Struggles {
   /** The number of answers judged. It must equal Survey.struggleAnswered. */
@@ -105,6 +115,11 @@ export interface Struggles {
    * example).
    */
   readonly questions: number
+  /**
+   * The themes of the real questions that a slide shows, most named first. The
+   * user left out two: taxes, and advisors.
+   */
+  readonly themes: readonly StruggleTheme[]
   /**
    * The respondents who would present or lead a discussion (yes or maybe) when
    * this was judged. It must equal the survey's count.
@@ -122,6 +137,24 @@ export interface Struggles {
 export const STRUGGLES: Struggles = {
   answered: 25,
   questions: 22,
+  themes: [
+    {
+      name: 'Nuts and bolts of what to hold, and where — Rebalancing, changing asset allocation, which funds in pre-tax vs. Roth vs. taxable accounts',
+      count: 11,
+    },
+    {
+      name: 'Retiring and drawing down — Whether to retire early, how to draw down assets, health insurance before Medicare',
+      count: 6,
+    },
+    {
+      name: 'Estate and gifting — Transferring wealth while minimizing taxes',
+      count: 4,
+    },
+    {
+      name: 'Uninvolved spouse — Making sure they’re taken care of',
+      count: 3,
+    },
+  ],
   volunteers: 14,
   offering: 30,
 }

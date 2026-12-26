@@ -131,9 +131,10 @@ Average interest of all {{ respondentCount(survey) }}. A talk left blank counts 
 <!-- handout
 
 Each bar is the average interest in a topic, from "unlikely" to attend to
-"definitely". Tax planning is first. And second is not a topic, but rather a
-format, the open discussion. Withdrawal rates and Roth conversions tie for
-third, and AI is fifth, with RMDs, cybersecurity and Medicare right behind it.
+"definitely". Tax planning is first. The biggest takeaway is that second is not
+a topic at all, but rather open discussion. Withdrawal rates and Roth
+conversions tie for third, and AI is fifth, with RMDs, cybersecurity and
+Medicare right behind it.
 
 [click] At the bottom: charitable giving, annuities, insurance, gold and buying
 a house. Annuities split the room, as 15 of you would definitely come, but 25
@@ -151,7 +152,7 @@ top: 5
 handoutPages: [1, 2]
 ---
 
-# Top five talks by level
+# Top five talks <span class="accent">by level</span>
 
 <script setup lang="ts">
 import { survey } from './lib/survey-data.ts'
@@ -233,9 +234,9 @@ const highlights = [ROTH_CONVERSIONS, WITHDRAWAL_RATES]
 
 <!-- handout
 
-Are those new to Bogleheads interested in different topics than those only
-interested in advanced nuances? On this slide, each column lists the top five
-requested by that level. Any talks in the global top five, i.e. the ones from
+Are those who are new to Bogleheads typically interested in different topics
+than our more advanced members? On this slide, each column lists the top five
+requested by a given level. Any talks in the global top five, i.e. the ones from
 the previous slide, that didn't make a given level's top five are shown under
 it.
 
@@ -263,12 +264,12 @@ speaker notes
 <script setup lang="ts">
 import { survey } from './lib/survey-data.ts'
 import { OTHER_TOPICS } from './lib/free-text.ts'
-import { otherTopicItems, respondentCount } from './lib/slides.ts'
+import { otherTopicItems, respondentShare } from './lib/slides.ts'
 </script>
 
-Number of people who named each theme. {{ survey.otherTopicsAnswered }} of {{ respondentCount(survey) }} wrote in topics.
+Share of the {{ OTHER_TOPICS.answered }} answers ({{ respondentShare(survey, OTHER_TOPICS.answered) }} of responses). An answer can fall into more than one group.
 
-<BarChart class="topics-chart" :items="otherTopicItems(OTHER_TOPICS)" />
+<BarChart class="topics-chart" :items="otherTopicItems(OTHER_TOPICS)" value-format="share" :total="OTHER_TOPICS.answered" />
 
 <p class="chart-note topics-note">Another {{ OTHER_TOPICS.singles }} topics came from one person each.</p>
 
@@ -284,14 +285,19 @@ Number of people who named each theme. {{ survey.otherTopicsAnswered }} of {{ re
 }
 </style>
 
-<!--
+<!-- handout
+
 27 people wrote in other topics. Estate planning is at the top, from seven
-people, only because we left it off the form: we covered it recently, in a
+people, only because we left it off the form. We covered it recently, in a
 two-part talk of five hours. Next is health and aging, from four people. No
 other topic came from more than two, but many start from a change in life:
 retiring, early or not, becoming single after a death or divorce, and moving to
-a state with lower taxes. The questions that people are struggling with point
-the same way: several start from a change in life.
+a state with lower taxes.
+
+-->
+
+<!--
+speaker notes
 -->
 
 ---
@@ -300,7 +306,7 @@ the same way: several start from a change in life.
 
 <script setup lang="ts">
 import { survey } from './lib/survey-data.ts'
-import { FORMAT_WRITE_INS, STRUGGLES } from './lib/free-text.ts'
+import { FORMAT_WRITE_INS } from './lib/free-text.ts'
 import { peopleText } from './lib/labels.ts'
 import { formatAnswered, formatDiscussionShare, formatItems } from './lib/slides.ts'
 </script>
@@ -316,7 +322,6 @@ Share of the {{ formatAnswered(survey) }} people who answered. Each could choose
     <li v-for="idea in FORMAT_WRITE_INS.ideas" :key="idea">{{ idea }}</li>
   </ul>
 </div>
-<p v-click class="chart-note format-note">{{ peopleText(STRUGGLES.questions) }} offered a question of their own for the group to discuss.</p>
 
 <style>
 .format-note {
@@ -328,40 +333,62 @@ Share of the {{ formatAnswered(survey) }} people who answered. Each could choose
 }
 </style>
 
-<!--
+<!-- handout
+
 Nine in ten of us want the talk with a Q&A. That stays the core of the meeting.
 
 [click] But nearly six in ten also want time where members talk with each other:
 a group discussion of situations you send in anonymously, or an open roundtable.
 
-[click] And the write-ins point the same way. Two of them ask for 30 minutes of
-Q&A or discussion, not 15: after a 45-minute talk, or after a 1-hour video or
-talk. The third asks for discussions built on scenarios. So one idea: a talk of
-45 to 60 minutes, then 30 minutes of discussion.
+[click] All three write-ins wanted more discussion as well. Two wanted a shorter
+talk followed by extended discussions, and a third wanted scenario-based
+discussions.
 
-[click] 22 of you offered a question of your own to share with the group, and
-most of you also chose the group discussion. That is enough for an anonymous
-discussion session. Most of the questions match talks already on the list: asset
-allocation, Medicare, withdrawals and when to retire, and taxes. Several start
-from a change in life.
+-->
+
+<!--
+speaker notes
 -->
 
 ---
 
-# What we heard
+# Topics you are <span class="accent">currently struggling with</span>
 
 <script setup lang="ts">
 import { survey } from './lib/survey-data.ts'
 import { STRUGGLES } from './lib/free-text.ts'
-import { formatDiscussionShare, formatOptionShare, respondentCount } from './lib/slides.ts'
-import { TALK_FORMAT } from './lib/survey-form.ts'
+import { respondentCount, respondentShare, struggleItems } from './lib/slides.ts'
+</script>
+
+{{ respondentShare(survey, STRUGGLES.questions) }} of you ({{ STRUGGLES.questions }} out of {{ respondentCount(survey) }}) provided a topic. Bars are shares of those {{ STRUGGLES.questions }}. Some fit two groups.
+
+<BarChart :items="struggleItems(STRUGGLES)" value-format="share" :total="STRUGGLES.questions" />
+
+<!-- handout
+
+
+
+-->
+
+<!--
+speaker notes
+-->
+
+---
+
+# What we <span class="accent">heard</span>
+
+<script setup lang="ts">
+import { survey } from './lib/survey-data.ts'
+import { STRUGGLES } from './lib/free-text.ts'
+import { respondentCount, respondentShare } from './lib/slides.ts'
 </script>
 
 <ol class="heard">
-  <li v-click>Taxes and open discussion lead. Different levels want different talks.</li>
-  <li v-click>Keep the talk ({{ formatOptionShare(survey, TALK_FORMAT) }}), and add time to talk with each other ({{ formatDiscussionShare(survey) }}).</li>
-  <li v-click>{{ STRUGGLES.offering }} of {{ respondentCount(survey) }} offered a question or a talk. We're our own best resource.</li>
-  <li v-click>Keep posting slides and notes. For those who can't come, and for later.</li>
+  <li v-click>Most people want more discussion!</li>
+  <li v-click>People of all levels are interested in most of the same topics, although a few topics skew more basic or advanced.</li>
+  <li v-click>{{ respondentShare(survey, STRUGGLES.offering) }} ({{ STRUGGLES.offering }} of {{ respondentCount(survey) }}) offered a question or a talk. We're our own best resource.</li>
+  <li v-click>We'll organize open discussions and topic-led discussions, as well as the most requested talks.</li>
 </ol>
 
 <style>
@@ -379,21 +406,14 @@ import { TALK_FORMAT } from './lib/survey-form.ts'
 }
 </style>
 
+<!-- handout
+
+
+
+-->
+
 <!--
-[click] First, what to talk about. Taxes and the open discussion lead. Roth
-conversions appeal more to the advanced levels, and the Boglehead basics to the
-basic ones.
-
-[click] Second, how to meet. Nine in ten want the talk to stay, and nearly six
-in ten also want time to talk with each other. The write-ins suggest a shorter
-talk and 30 minutes of discussion.
-
-[click] Third, who. 30 of you offered a question of your own, or to present or
-lead a discussion. That is 30 possible talks or discussions, from us.
-
-[click] And fourth, what lasts after the meeting. Several of you wrote, without
-being asked, that you rely on the slides and notes when you cannot come. So
-presenters: please share your slides.
+speaker notes
 -->
 
 ---
@@ -436,6 +456,8 @@ import { positiveCount, positiveText, respondentCount } from './lib/slides.ts'
     </div>
   </div>
 </div>
+
+<div class="volunteer-note">If you gave us your name and email, we’ll be in touch.</div>
 
 <div v-click class="volunteer-note">
   <div class="volunteer-lead">Pick your size:</div>
@@ -522,7 +544,7 @@ top: 7
 contrasts: 1
 ---
 
-# Different levels prefer <span class="accent">different talks</span>
+# A few talks skew <span class="accent">basic or advanced</span>
 
 <script setup lang="ts">
 import { survey } from './lib/survey-data.ts'
@@ -568,7 +590,7 @@ contrasts: 1
 reveal: [1, 2, 3, 4]
 ---
 
-# Different levels prefer <span class="accent">different talks</span>
+# A few talks skew <span class="accent">basic or advanced</span>
 
 <script setup lang="ts">
 import { survey } from './lib/survey-data.ts'

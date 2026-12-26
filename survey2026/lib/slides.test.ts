@@ -12,6 +12,7 @@ import {
   otherTopicItems,
   positiveCount,
   positiveText,
+  struggleItems,
   talkExtremes,
 } from './slides.ts'
 import { NO_LEVELS, makeSummary } from './summary-fixture.ts'
@@ -186,6 +187,23 @@ test('otherTopicItems gives a bar for each theme, with its name and description,
   assert.deepEqual(items, [
     { label: 'Wills — And trusts', value: 2, featured: true },
     { label: 'Bonds — Ladders', value: 1, featured: false },
+  ])
+})
+
+test('struggleItems gives a bar for each theme, in order, with its number of respondents', () => {
+  const items = struggleItems({
+    answered: 4,
+    questions: 3,
+    themes: [
+      { name: 'Portfolio', count: 2 },
+      { name: 'Estate', count: 1 },
+    ],
+    volunteers: 0,
+    offering: 3,
+  })
+  assert.deepEqual(items, [
+    { label: 'Portfolio', value: 2 },
+    { label: 'Estate', value: 1 },
   ])
 })
 

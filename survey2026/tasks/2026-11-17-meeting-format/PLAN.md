@@ -205,3 +205,6 @@ the struggle answers and the volunteers.
 - 2026-12-25: the slide's headline is now "Keep the talk, add member
   discussion", so that it is clear why the panel is not in the accent:
   `tasks/2026-12-25-late-responses/PLAN.md`.
+- 2026-12-26: the user put the themes of the struggle questions, with their
+  shares, on a slide of their own after the format slide. The answers stay off
+  the slides: `tasks/2026-12-25-late-responses/PLAN.md`.
